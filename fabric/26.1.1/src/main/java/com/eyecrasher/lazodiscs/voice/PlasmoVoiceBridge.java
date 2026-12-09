@@ -695,10 +695,11 @@ public final class PlasmoVoiceBridge {
 
                                                 stopped.set(true);
 
+                                                boolean completed = !wasManual && playback.completed().getAsBoolean();
                                                 cleanup.run();
 
                                                 if (!wasManual) {
-                                                    notifyFinished.accept(playback.completed().getAsBoolean());
+                                                    notifyFinished.accept(completed);
                                                 }
                                             });
 
@@ -1000,10 +1001,8 @@ public final class PlasmoVoiceBridge {
                     return new AudioFrameResult.Provided(encrypted);
                 }
 
-                AudioTrackState state = playback.track().getState();
-                if (state == AudioTrackState.FINISHED
-                        || (state == AudioTrackState.INACTIVE
-                                && playback.track().getPosition() > 0L)) {
+                // Give the decoder time to report any failure after the final buffered frame.
+                if (playback.track().getState() == AudioTrackState.FINISHED) {
                     return AudioFrameResult.Finished.INSTANCE;
                 }
                 return new AudioFrameResult.Provided(null);

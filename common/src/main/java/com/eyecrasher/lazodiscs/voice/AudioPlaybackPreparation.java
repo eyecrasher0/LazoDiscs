@@ -31,13 +31,20 @@ public final class AudioPlaybackPreparation {
     public static BooleanSupplier startObserved(AudioPlayer player, AudioTrack track,
                                                 Consumer<FriendlyException> playbackFailure,
                                                 BooleanSupplier cancelled) throws InterruptedException {
-        AtomicBoolean completed = new AtomicBoolean();
-        prepare(player, track, playbackFailure, cancelled, completed);
-        return completed::get;
+        AtomicBoolean drained = new AtomicBoolean();
+        AtomicBoolean probed = new AtomicBoolean();
+        prepare(player, track, playbackFailure, cancelled, drained);
+        return () -> {
+            // LavaPlayer can deliver the buffer terminator before the decoder reports an error.
+            // FINISHED is published by the executor after that error callback has returned.
+            if (track.getState() != AudioTrackState.FINISHED || !drained.get()) return false;
+            if (PlaybackProbe.ENABLED && probed.compareAndSet(false, true)) PlaybackProbe.completed(track);
+            return true;
+        };
     }
 
     private static void prepare(AudioPlayer player, AudioTrack track, Consumer<FriendlyException> playbackFailure,
-                                BooleanSupplier cancelled, AtomicBoolean completed) throws InterruptedException {
+                                BooleanSupplier cancelled, AtomicBoolean drained) throws InterruptedException {
         Object gate = new Object();
         FriendlyException[] failure = {null};
         boolean[] ready = {false};
@@ -46,15 +53,17 @@ public final class AudioPlaybackPreparation {
                 if (ended != track || reason != AudioTrackEndReason.FINISHED) return;
                 synchronized (gate) {
                     if (failure[0] != null) return;
-                    if (completed != null) completed.set(true);
-                    if (PlaybackProbe.ENABLED) PlaybackProbe.completed(ended);
+                    if (drained != null) drained.set(true);
+                    else if (PlaybackProbe.ENABLED) PlaybackProbe.completed(ended);
                 }
             }
 
             @Override public void onTrackException(AudioPlayer source, AudioTrack failedTrack, FriendlyException error) {
+                if (failedTrack != track) return;
                 boolean notify;
                 synchronized (gate) {
                     failure[0] = error;
+                    if (drained != null) drained.set(false);
                     notify = ready[0];
                 }
                 if (notify && playbackFailure != null) {
@@ -104,7 +113,7 @@ public final class AudioPlaybackPreparation {
             if (!prepared || interrupted) {
                 player.removeListener(listener);
                 player.destroy();
-            } else if (playbackFailure == null && completed == null && !PlaybackProbe.ENABLED) {
+            } else if (playbackFailure == null && drained == null && !PlaybackProbe.ENABLED) {
                 player.removeListener(listener);
             }
         }

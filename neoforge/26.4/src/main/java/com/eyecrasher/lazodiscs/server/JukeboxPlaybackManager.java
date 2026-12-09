@@ -73,6 +73,7 @@ public final class JukeboxPlaybackManager {
                             + "and allowPlaybackOnSablePlatforms is disabled in config.",
                     disc.title(),
                     pos.toShortString());
+            stopRecordedSong(level, pos);
             VanillaRecordStopper.stopAt(level, pos);
             return;
         }
@@ -118,7 +119,11 @@ public final class JukeboxPlaybackManager {
                             disc,
                             source,
                             new java.util.concurrent.atomic.AtomicBoolean(dynamicPosition)));
-            // Stop vanilla record sound that may have started from the original music disc.
+            if (level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukebox
+                    && !jukebox.getSongPlayer().isPlaying()) {
+                jukebox.tryForcePlaySong();
+            }
+            // Clear any sound left by the previous disc, including after loading a saved jukebox.
             VanillaRecordStopper.stopAt(level, pos);
             LazoDiscs.LOGGER.info(
                     "Started LazoDisc '{}' at {} ({}, dynamicPosition={})",
@@ -127,6 +132,8 @@ public final class JukeboxPlaybackManager {
                     reason,
                     dynamicPosition);
         } catch (Throwable e) {
+            retireAt(level, pos, "start-failed");
+            stopRecordedSong(level, pos);
             LazoDiscs.LOGGER.warn(
                     "Failed to start LazoDisc at {}: {}", pos.toShortString(), e.toString());
         }
@@ -145,14 +152,23 @@ public final class JukeboxPlaybackManager {
                     current.disc().title(),
                     pos.toShortString(),
                     completed ? "track-ended" : "playback-failed");
-            if (completed && level.hasChunkAt(pos) && isValidJukebox(level, pos)
+            if (level.hasChunkAt(pos) && isValidJukebox(level, pos)
                     && level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukebox
                     && current.disc().equals(DiscDataUtil.read(jukebox.getTheItem()).orElse(null))) {
-                if (JukeboxBlockEntity.isInPlaylistMode(level, pos)
+                if (completed && JukeboxBlockEntity.isInPlaylistMode(level, pos)
                         && jukebox instanceof LazoDiscJukeboxAccess access) {
                     access.lazodiscs$advancePlaylist(true);
+                } else {
+                    jukebox.getSongPlayer().stop(level, jukebox.getBlockState());
                 }
             }
+        }
+    }
+
+    private void stopRecordedSong(ServerLevel level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukebox
+                && DiscDataUtil.hasCustomDisc(jukebox.getTheItem())) {
+            jukebox.getSongPlayer().stop(level, jukebox.getBlockState());
         }
     }
 

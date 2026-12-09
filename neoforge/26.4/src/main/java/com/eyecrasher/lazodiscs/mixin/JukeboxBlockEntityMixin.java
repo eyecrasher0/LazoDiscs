@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.gen.Invoker;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -29,9 +30,21 @@ public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
     @Inject(method = "tickWithRecord", at = @At("HEAD"), cancellable = true)
     private static void lazodiscs$deferPlaylistUntilAudioEnds(
             Level level, BlockPos pos, BlockState state, JukeboxBlockEntity jukebox, CallbackInfo ci) {
-        // A recorded disc completes when its Voice audio ends, regardless of the carrier's length.
-        if (level instanceof ServerLevel && DiscDataUtil.hasCustomDisc(jukebox.getTheItem())) {
+        // Leave a failed or completed recording idle until the disc changes or is replayed.
+        if (level instanceof ServerLevel && !jukebox.getSongPlayer().isPlaying()
+                && DiscDataUtil.hasCustomDisc(jukebox.getTheItem())) {
             ci.cancel();
+        }
+    }
+
+    @Redirect(method = "onSongChanged", at = @At(value = "INVOKE", target =
+            "Lnet/minecraft/world/level/block/entity/JukeboxBlockEntity;tryToAdvancePlaylist(Z)V"),
+            require = 1)
+    private void lazodiscs$deferPlaylistUntilRecordingEnds(
+            JukeboxBlockEntity jukebox, boolean replayCurrent) {
+        // The playback manager advances recordings only after natural audio completion.
+        if (!DiscDataUtil.hasCustomDisc(jukebox.getTheItem())) {
+            lazodiscs$advancePlaylist(replayCurrent);
         }
     }
 

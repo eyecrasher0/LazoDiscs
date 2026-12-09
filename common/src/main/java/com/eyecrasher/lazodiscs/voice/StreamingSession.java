@@ -93,8 +93,9 @@ public final class StreamingSession implements AutoCloseable {
                 lastFrame = System.nanoTime();
                 return;
             }
-            if (failure != null) { finish(failure, false); return; }
             var state = opened.track().getState();
+            // Read the decoder state before its failure, which is reported before FINISHED.
+            if (failure != null) { finish(failure, false); return; }
             if (state == AudioTrackState.FINISHED || state == AudioTrackState.INACTIVE) {
                 finish(sequence == 0 ? LazoDiscsText.audioNoFrames() : null, false);
             } else if (System.nanoTime() - lastFrame > TimeUnit.SECONDS.toNanos(30)) finish(LazoDiscsText.trackStuck(30000), false);

@@ -5,6 +5,7 @@ This exercises loader dependencies, Mixin application, item decoding and the ser
 Voice adapter. It is not a client listening or full gameplay test.
 """
 import argparse,fcntl,hashlib,http.server,importlib.util,io,json,os,re,shutil,socket,subprocess,tempfile,threading,time,urllib.request,uuid,wave,zipfile
+from collections import deque
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 HARNESS_SHA256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
@@ -92,14 +93,14 @@ def main():
     playlist=mc=='26.4'
     test_hopper=variant and mc in ('1.20.4','1.20.6','1.21.2','1.21.3')
     positive_paths=['/first.wav','/second.wav','/short.wav']
-    if playlist:positive_paths.extend(('/playlistA.wav','/playlistB.wav'))
+    if playlist:positive_paths.extend(('/playlistA.wav','/playlistB.wav','/playlistLoop.wav','/nativeHopper.wav'))
     if test_hopper:positive_paths.append('/hopper.wav')
     playback_discs={path:str(uuid.uuid4()) for path in positive_paths}
     returned_loaders=set();retired_discs={};observed_barriers=set();playback_events={}
     barrier_message='LazoDiscs-smoke-'+uuid.uuid4().hex
     replacement_barrier='LazoDiscs-replacement-'+uuid.uuid4().hex
     response_barriers={disc:'LazoDiscs-response-'+uuid.uuid4().hex for disc in (cold_disc,cancelled_disc)}
-    barriers=(barrier_message,replacement_barrier,*response_barriers.values())
+    pending_barriers=deque()
     with wave.open(io.BytesIO(audio.AudioFixture.audio)) as wav:
         fixture_seconds=wav.getnframes()/wav.getframerate()
         expected_timecode=round(fixture_seconds*1000)-20
@@ -113,7 +114,7 @@ def main():
         def do_GET(self):
             requested.append(self.path)
             path=self.path
-            if path in ('/short.wav','/hopper.wav'):
+            if path in ('/short.wav','/hopper.wav','/playlistLoop.wav'):
                 self.audio=short_wav.getvalue()
             if path=='/cancelled.wav':
                 cancelled_requested.set()
@@ -156,8 +157,12 @@ def main():
                     if retired_match:retired_discs.setdefault(retired_match[1],len(lines))
                     returned_match=re.search(r'LazoDiscs smoke loader returned ([0-9a-f-]{36})',line)
                     if returned_match:returned_loaders.add(returned_match[1])
-                    for barrier in barriers:
-                        if any(speaker+' '+barrier in line for speaker in ('[Server]','<Server>')):observed_barriers.add(barrier)
+                    if pending_barriers:
+                        barrier=pending_barriers[0]
+                        announcement=any(speaker+' '+barrier in line for speaker in ('[Server]','<Server>'))
+                        # Legacy Quad renders server announcements as their untranslated key.
+                        if announcement or (test_hopper and line.rstrip().endswith('[Not Secure] chat.type.announcement')):
+                            observed_barriers.add(pending_barriers.popleft())
                     playback=re.search(r'LazoDiscs smoke (registered source|provided frame) ([0-9a-f-]{36})',line)
                     if playback:playback_events.setdefault(playback[2],[]).append((playback[1],len(lines)))
                     finished=re.search(r'LazoDiscs smoke completed (/\w+\.wav) at (\d+) ms',line)
@@ -181,6 +186,9 @@ def main():
                 raise RuntimeError(f'Plugin/audio startup emitted an error: {log}')
             external_startup_errors+=1
         def send(command):process.stdin.write(command+'\n');process.stdin.flush()
+        def send_barrier(barrier):
+            pending_barriers.append(barrier)
+            send('say '+barrier)
         def assert_clean_playback():
             output=''.join(lines[playback_start_line:])
             if any(token in output for token in failure_tokens):raise RuntimeError(f'Playback emitted a runtime error: {log}')
@@ -213,14 +221,14 @@ def main():
             # Old jukebox NBT readers retain their existing item if RecordItem is absent.
             # An explicit empty compound makes every generation actually clear the slot.
             send('data modify block 0 80 0 RecordItem set value {}')
-            send('say '+barrier)
+            send_barrier(barrier)
             wait_for(lambda:disc in retired_discs and disc in returned_loaders and barrier in observed_barriers,
                      10,f'Server did not acknowledge retiring {path} from an empty jukebox')
             if responses:raise RuntimeError(f'{path} responded before the server retired it: {log}')
             response_gate.set()
             wait_for(lambda:bool(responses),30,f'Retired HTTP response did not return for {path}')
             response_barrier=response_barriers[disc]
-            send('say '+response_barrier)
+            send_barrier(response_barrier)
             wait_for(lambda:response_barrier in observed_barriers,10,f'Server did not acknowledge released {path}')
             # Let the late opened decoder be disposed before any new playback can warm the archive.
             settle=time.monotonic()+2
@@ -258,13 +266,37 @@ def main():
             if '/playlistA.wav' not in completed or list(completed).index('/playlistA.wav')>=list(completed).index('/playlistB.wav'):
                 raise RuntimeError(f'The native jukebox advanced without completing the first recording: {log}')
             send('setblock 3 80 0 minecraft:air')
+            send('setblock 6 81 0 minecraft:chest')
+            send('item replace block 6 81 0 container.0 with '+disc_item('/playlistLoop.wav'))
+            send('setblock 6 80 0 minecraft:jukebox')
+            wait_for(lambda:completed.get('/playlistLoop.wav')==[980,980],10,
+                     'A recording did not replay with its empty native playlist chest')
+            send('setblock 6 80 0 minecraft:air')
+            send('setblock 8 79 0 minecraft:hopper')
+            send('setblock 8 80 0 minecraft:jukebox')
+            send('setblock 8 81 0 minecraft:hopper[facing=down]')
+            send('item replace block 8 81 0 container.0 with '+disc_item('/nativeHopper.wav'))
+            wait_for(lambda:completed.get('/nativeHopper.wav')==[expected_timecode],12,
+                     'The powered jukebox failed to hold its recording until EOF')
+            marker='LazoDiscs-hopper-'+uuid.uuid4().hex
+            pending_barriers.append(marker)
+            command=('execute if data block 8 79 0 Items[{id:"minecraft:music_disc_cat"}] run say '+marker)
+            deadline=time.monotonic()+4
+            while marker not in observed_barriers and time.monotonic()<deadline:
+                send(command)
+                time.sleep(.25)
+            wait_for(lambda:marker in observed_barriers,1,
+                     'The output hopper did not receive the disc after natural completion')
         send('data get block 0 80 0');time.sleep(2);send('stop')
         code=process.wait(timeout=60);reader.join(timeout=5)
         if code:raise RuntimeError(f'Mod server exited {code}: {log}')
         assert_clean_playback();assert_retired_playback()
         expected_completed={'/first.wav':[expected_timecode],'/second.wav':[expected_timecode],'/short.wav':[980]*short_repeats}
         if test_hopper:expected_completed['/hopper.wav']=[980,980]
-        if playlist:expected_completed.update({p:[expected_timecode] for p in ('/playlistA.wav','/playlistB.wav')})
+        if playlist:
+            expected_completed.update({p:[expected_timecode] for p in ('/playlistA.wav','/playlistB.wav')})
+            expected_completed['/playlistLoop.wav']=[980,980]
+            expected_completed['/nativeHopper.wav']=[expected_timecode]
         if completed!=expected_completed:
             raise RuntimeError(f'Unexpected complete playbacks: {completed!r}, see {log}')
         if hashlib.sha256(Path(__file__).read_bytes()).hexdigest()!=HARNESS_SHA256:raise RuntimeError('Harness changed during verification; rerun')
@@ -275,8 +307,8 @@ def main():
                 'cold_disc':cold_disc,'command_barrier':barrier_message,'cancelled_disc':cancelled_disc,'replacement_barrier':replacement_barrier,'cancelled_requests':requested.count('/cancelled.wav'),'retired_loaders':sorted(returned_loaders),'completed_playbacks':2,'fixture_seconds':fixture_seconds,
                 'response_barriers':response_barriers,'playback_discs':playback_discs,
                 'expected_timecode_ms':expected_timecode,'final_timecodes_ms':completed,'exit':code,'log':str(log),
-                'variant_jukebox':variant['id'] if variant else None,'playlist_verified':playlist,'variant_hopper_verified':bool(test_hopper),
-                'scope':'Real final-JAR loader startup; observed empty-slot retirement and loader return while cold/replacement HTTP responses remain held; retired UUID source/frame observations after release with three positive source/frame controls; two full natural playbacks, one short duration control and clean shutdown'}
+                'variant_jukebox':variant['id'] if variant else None,'playlist_verified':playlist,'playlist_loop_verified':playlist,'native_hopper_verified':playlist,'variant_hopper_verified':bool(test_hopper),
+                'scope':'Real loader startup, observed cancellation of held HTTP requests, natural track completion, source and audio frame probes, applicable jukebox loop, hopper and playlist controls, and clean shutdown'}
         (folder/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
     finally:
         cold_release.set();cancelled_release.set()
