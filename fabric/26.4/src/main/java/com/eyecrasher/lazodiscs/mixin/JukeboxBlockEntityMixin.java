@@ -23,6 +23,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(JukeboxBlockEntity.class)
 public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
+    @Unique private boolean lazodiscs$recordingFailed;
+
+    @Override
+    public boolean lazodiscs$recordingFailed() {
+        return lazodiscs$recordingFailed;
+    }
+
+    @Override
+    public void lazodiscs$markRecordingFailed() {
+        lazodiscs$recordingFailed = true;
+    }
+
     @Override
     @Invoker("tryToAdvancePlaylist")
     public abstract void lazodiscs$advancePlaylist(boolean replayCurrent);
@@ -30,9 +42,9 @@ public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
     @Inject(method = "tickWithRecord", at = @At("HEAD"), cancellable = true)
     private static void lazodiscs$deferPlaylistUntilAudioEnds(
             Level level, BlockPos pos, BlockState state, JukeboxBlockEntity jukebox, CallbackInfo ci) {
-        // Leave a failed or completed recording idle until the disc changes or is replayed.
-        if (level instanceof ServerLevel && !jukebox.getSongPlayer().isPlaying()
-                && DiscDataUtil.hasCustomDisc(jukebox.getTheItem())) {
+        // A failed recording stays idle, even in a playlist with an empty chest.
+        if (level instanceof ServerLevel && jukebox instanceof LazoDiscJukeboxAccess access
+                && access.lazodiscs$recordingFailed()) {
             ci.cancel();
         }
     }
@@ -50,6 +62,7 @@ public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
 
     @Inject(method = "setTheItem", at = @At("RETURN"))
     private void lazodiscs$setTheItem(ItemStack stack, CallbackInfo ci) {
+        lazodiscs$recordingFailed = false;
         JukeboxBlockEntity self = (JukeboxBlockEntity) (Object) this;
         lazodiscs$changed(self.getTheItem(), "setTheItem");
     }
@@ -71,6 +84,7 @@ public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
 
     @Inject(method = "loadAdditional", at = @At("RETURN"))
     private void lazodiscs$loadAdditional(ValueInput input, CallbackInfo ci) {
+        lazodiscs$recordingFailed = false;
         lazodiscs$resync("loadAdditional");
     }
 

@@ -159,7 +159,7 @@ public final class JukeboxPlaybackManager {
                         && jukebox instanceof LazoDiscJukeboxAccess access) {
                     access.lazodiscs$advancePlaylist(true);
                 } else {
-                    jukebox.getSongPlayer().stop(level, jukebox.getBlockState());
+                    stopRecordedSong(level, jukebox, !completed);
                 }
             }
         }
@@ -168,8 +168,15 @@ public final class JukeboxPlaybackManager {
     private void stopRecordedSong(ServerLevel level, BlockPos pos) {
         if (level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukebox
                 && DiscDataUtil.hasCustomDisc(jukebox.getTheItem())) {
-            jukebox.getSongPlayer().stop(level, jukebox.getBlockState());
+            stopRecordedSong(level, jukebox, true);
         }
+    }
+
+    private void stopRecordedSong(ServerLevel level, JukeboxBlockEntity jukebox, boolean failed) {
+        if (failed && jukebox instanceof LazoDiscJukeboxAccess access) {
+            access.lazodiscs$markRecordingFailed();
+        }
+        jukebox.getSongPlayer().stop(level, jukebox.getBlockState());
     }
 
     public void stopAt(ServerLevel level, BlockPos pos, String reason) {

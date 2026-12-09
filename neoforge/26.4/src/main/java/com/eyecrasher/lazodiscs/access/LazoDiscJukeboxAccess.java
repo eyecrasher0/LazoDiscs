@@ -6,4 +6,8 @@ public interface LazoDiscJukeboxAccess {
     void lazodiscs$setLazoDiscItem(ItemStack stack);
 
     void lazodiscs$advancePlaylist(boolean replayCurrent);
+
+    boolean lazodiscs$recordingFailed();
+
+    void lazodiscs$markRecordingFailed();
 }

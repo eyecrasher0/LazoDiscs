@@ -421,9 +421,9 @@ public final class LavaPcmFeeder {
     public record ResolvedTrack(String title, String author, String url, long lengthMs) {}
 
     public record StreamingPlayback(AudioPlayer player, AudioTrack track,
-                                    java.util.function.BooleanSupplier completed) implements AutoCloseable {
+                                    AudioPlaybackPreparation.Completion completed) implements AutoCloseable {
         public StreamingPlayback(AudioPlayer player, AudioTrack track) {
-            this(player, track, () -> false);
+            this(player, track, AudioPlaybackPreparation.Completion.unobserved(track));
         }
 
         @Override

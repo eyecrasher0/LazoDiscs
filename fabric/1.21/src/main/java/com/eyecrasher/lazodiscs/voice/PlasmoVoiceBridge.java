@@ -5,7 +5,6 @@ import com.eyecrasher.lazodiscs.compat.SablePositionCompat;
 import com.eyecrasher.lazodiscs.config.LazoDiscsConfig;
 import com.eyecrasher.lazodiscs.data.CustomDiscData;
 import com.eyecrasher.lazodiscs.text.LazoDiscsText;
-import com.sedmelluq.discord.lavaplayer.track.AudioTrackState;
 import com.sedmelluq.discord.lavaplayer.track.playback.AudioFrame;
 
 import net.minecraft.ChatFormatting;
@@ -1002,7 +1001,7 @@ public final class PlasmoVoiceBridge {
                 }
 
                 // Give the decoder time to report any failure after the final buffered frame.
-                if (playback.track().getState() == AudioTrackState.FINISHED) {
+                if (playback.completed().decoderFinished()) {
                     return AudioFrameResult.Finished.INSTANCE;
                 }
                 return new AudioFrameResult.Provided(null);

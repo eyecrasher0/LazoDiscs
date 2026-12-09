@@ -4,6 +4,8 @@ import com.eyecrasher.lazodiscs.data.CustomDiscData;
 import com.eyecrasher.lazodiscs.LazoDiscs;
 import com.eyecrasher.lazodiscs.text.LazoDiscsText;
 import com.sedmelluq.discord.lavaplayer.track.AudioTrackState;
+import com.sedmelluq.discord.lavaplayer.track.InternalAudioTrack;
+import com.sedmelluq.discord.lavaplayer.track.playback.AudioTrackExecutor;
 import com.sedmelluq.discord.lavaplayer.track.AudioTrack;
 import com.sedmelluq.discord.lavaplayer.player.AudioPlayer;
 import com.sedmelluq.discord.lavaplayer.player.event.AudioEventAdapter;
@@ -71,7 +73,8 @@ public final class StreamingSession implements AutoCloseable {
                         @Override public void onTrackStuck(AudioPlayer player, AudioTrack track, long threshold) { failure = LazoDiscsText.trackStuck(threshold); }
                     });
                     lastFrame = System.nanoTime();
-                    sender = scheduler.scheduleAtFixedRate(() -> tick(disc.id()), 0, 20, TimeUnit.MILLISECONDS);
+                    AudioTrackExecutor decoder = ((InternalAudioTrack) opened.track()).getActiveExecutor();
+                    sender = scheduler.scheduleAtFixedRate(() -> tick(disc.id(), decoder), 0, 20, TimeUnit.MILLISECONDS);
                 }
             } catch (InterruptedException interrupted) {
                 Thread.currentThread().interrupt();
@@ -81,7 +84,7 @@ public final class StreamingSession implements AutoCloseable {
         }, () -> finish(LazoDiscsText.audioLoadBusy(), false));
         if (closed.get()) load.cancel(false);
     }
-    private void tick(UUID disc) {
+    private void tick(UUID disc, AudioTrackExecutor decoder) {
         if (closed.get()) return;
         try {
             var opened = playback;
@@ -93,10 +96,10 @@ public final class StreamingSession implements AutoCloseable {
                 lastFrame = System.nanoTime();
                 return;
             }
-            var state = opened.track().getState();
+            var state = decoder.getState();
             // Read the decoder state before its failure, which is reported before FINISHED.
             if (failure != null) { finish(failure, false); return; }
-            if (state == AudioTrackState.FINISHED || state == AudioTrackState.INACTIVE) {
+            if (state == AudioTrackState.FINISHED) {
                 finish(sequence == 0 ? LazoDiscsText.audioNoFrames() : null, false);
             } else if (System.nanoTime() - lastFrame > TimeUnit.SECONDS.toNanos(30)) finish(LazoDiscsText.trackStuck(30000), false);
         } catch (Exception | LinkageError error) { fail(error); }

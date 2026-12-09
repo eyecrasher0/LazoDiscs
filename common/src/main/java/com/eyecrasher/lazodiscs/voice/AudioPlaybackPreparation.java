@@ -28,23 +28,47 @@ public final class AudioPlaybackPreparation {
         prepare(player, track, playbackFailure, cancelled, null);
     }
 
-    public static BooleanSupplier startObserved(AudioPlayer player, AudioTrack track,
-                                                Consumer<FriendlyException> playbackFailure,
-                                                BooleanSupplier cancelled) throws InterruptedException {
+    public static Completion startObserved(AudioPlayer player, AudioTrack track,
+                                           Consumer<FriendlyException> playbackFailure,
+                                           BooleanSupplier cancelled) throws InterruptedException {
         AtomicBoolean drained = new AtomicBoolean();
-        AtomicBoolean probed = new AtomicBoolean();
-        prepare(player, track, playbackFailure, cancelled, drained);
-        return () -> {
-            // LavaPlayer can deliver the buffer terminator before the decoder reports an error.
-            // FINISHED is published by the executor after that error callback has returned.
-            if (track.getState() != AudioTrackState.FINISHED || !drained.get()) return false;
-            if (PlaybackProbe.ENABLED && probed.compareAndSet(false, true)) PlaybackProbe.completed(track);
-            return true;
-        };
+        AudioTrackExecutor decoder = prepare(player, track, playbackFailure, cancelled, drained);
+        // LavaPlayer detaches the active executor when it consumes the buffer terminator.
+        // The captured executor reports FINISHED after delivering any decoder error.
+        return new Completion(track, () -> decoder.getState() == AudioTrackState.FINISHED, drained);
     }
 
-    private static void prepare(AudioPlayer player, AudioTrack track, Consumer<FriendlyException> playbackFailure,
-                                BooleanSupplier cancelled, AtomicBoolean drained) throws InterruptedException {
+    public static final class Completion implements BooleanSupplier {
+        private final AudioTrack track;
+        private final BooleanSupplier decoderFinished;
+        private final AtomicBoolean drained;
+        private final AtomicBoolean probed = new AtomicBoolean();
+
+        private Completion(AudioTrack track, BooleanSupplier decoderFinished, AtomicBoolean drained) {
+            this.track = track;
+            this.decoderFinished = decoderFinished;
+            this.drained = drained;
+        }
+
+        public static Completion unobserved(AudioTrack track) {
+            return new Completion(track, () -> track.getState() == AudioTrackState.FINISHED, new AtomicBoolean());
+        }
+
+        public boolean decoderFinished() {
+            return decoderFinished.getAsBoolean();
+        }
+
+        @Override
+        public boolean getAsBoolean() {
+            if (!decoderFinished() || !drained.get()) return false;
+            if (PlaybackProbe.ENABLED && probed.compareAndSet(false, true)) PlaybackProbe.completed(track);
+            return true;
+        }
+    }
+
+    private static AudioTrackExecutor prepare(AudioPlayer player, AudioTrack track,
+                                              Consumer<FriendlyException> playbackFailure,
+                                              BooleanSupplier cancelled, AtomicBoolean drained) throws InterruptedException {
         Object gate = new Object();
         FriendlyException[] failure = {null};
         boolean[] ready = {false};
@@ -77,6 +101,7 @@ public final class AudioPlaybackPreparation {
         player.addListener(listener);
         boolean prepared = false;
         boolean interrupted = false;
+        AudioTrackExecutor decoder;
         try {
             player.playTrack(track);
             long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(30);
@@ -89,6 +114,7 @@ public final class AudioPlaybackPreparation {
                         // Do not consume the first frame: callers still use the original AudioPlayer API.
                         ready[0] = true;
                         prepared = true;
+                        decoder = executor;
                         break;
                     }
                     if (track.getState() == AudioTrackState.FINISHED) {
@@ -109,6 +135,7 @@ public final class AudioPlaybackPreparation {
                 }
             }
             if (interrupted) throw new InterruptedException("Audio preparation was interrupted");
+            return decoder;
         } finally {
             if (!prepared || interrupted) {
                 player.removeListener(listener);

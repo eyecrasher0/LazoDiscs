@@ -26,7 +26,8 @@ def main():
     parser.add_argument('--vanilla-jukebox',action='store_true',help='Exercise the optional integration build without the variant mod')
     args=parser.parse_args();mc=args.minecraft;platform=args.platform
     target=next(r for r in json.loads((ROOT/'compatibility.json').read_text())['entries'] if (r['platform'],r['minecraft'])==(platform,mc))
-    folder=(args.work_root/platform/mc).resolve();folder.mkdir(parents=True,exist_ok=True)
+    fixture_name=mc+'-vanilla' if args.vanilla_jukebox else mc
+    folder=(args.work_root/platform/fixture_name).resolve();folder.mkdir(parents=True,exist_ok=True)
     lock=(folder/'test.lock').open('a')
     fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
     if (folder/'result.json').exists():

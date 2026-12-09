@@ -5,7 +5,6 @@ import com.eyecrasher.lazodiscs.compat.SablePositionCompat;
 import com.eyecrasher.lazodiscs.config.LazoDiscsConfig;
 import com.eyecrasher.lazodiscs.data.CustomDiscData;
 import com.eyecrasher.lazodiscs.text.LazoDiscsText;
-import com.sedmelluq.discord.lavaplayer.track.AudioTrackState;
 import com.sedmelluq.discord.lavaplayer.track.playback.AudioFrame;
 
 import net.minecraft.ChatFormatting;
@@ -642,7 +641,10 @@ public final class PlasmoVoiceBridge {
                         return;
                     }
 
-                    level.getServer().execute(() -> onFinished.accept(completed));
+                    // Queue rejection can report completion within the caller's start operation.
+                    // Queue even on the server thread so the jukebox can register its source first.
+                    var gameServer = level.getServer();
+                    gameServer.schedule(gameServer.wrapRunnable(() -> onFinished.accept(completed)));
                 };
 
         Future<?> task =
@@ -1002,7 +1004,7 @@ public final class PlasmoVoiceBridge {
                 }
 
                 // Give the decoder time to report any failure after the final buffered frame.
-                if (playback.track().getState() == AudioTrackState.FINISHED) {
+                if (playback.completed().decoderFinished()) {
                     return AudioFrameResult.Finished.INSTANCE;
                 }
                 return new AudioFrameResult.Provided(null);

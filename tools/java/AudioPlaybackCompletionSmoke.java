@@ -51,6 +51,7 @@ public final class AudioPlaybackCompletionSmoke {
     private static final class Decoder {
         private AudioTrackState state = AudioTrackState.PLAYING;
         private AudioEventListener listener;
+        private boolean detached;
         private int errors;
 
         private final AudioFrameBuffer buffer = proxy(AudioFrameBuffer.class, (self, method, args) -> {
@@ -58,13 +59,19 @@ public final class AudioPlaybackCompletionSmoke {
             throw new AssertionError(method);
         });
         private final AudioTrackExecutor executor = proxy(AudioTrackExecutor.class, (self, method, args) -> {
-            if (method.getName().equals("getAudioBuffer")) return buffer;
-            throw new AssertionError(method);
+            return switch (method.getName()) {
+                case "getAudioBuffer" -> buffer;
+                case "getState" -> state;
+                default -> throw new AssertionError(method);
+            };
         });
         private final InternalAudioTrack track = proxy(InternalAudioTrack.class, (self, method, args) -> {
             return switch (method.getName()) {
-                case "getState" -> state;
-                case "getActiveExecutor" -> executor;
+                case "getState" -> detached ? AudioTrackState.INACTIVE : state;
+                case "getActiveExecutor" -> {
+                    require(!detached, "The track detached its decoder when the buffer drained");
+                    yield executor;
+                }
                 default -> throw new AssertionError(method);
             };
         });
@@ -83,6 +90,7 @@ public final class AudioPlaybackCompletionSmoke {
 
         private void end(AudioTrackEndReason reason) {
             listener.onEvent(new TrackEndEvent(player, track, reason));
+            detached = true;
         }
     }
 }
