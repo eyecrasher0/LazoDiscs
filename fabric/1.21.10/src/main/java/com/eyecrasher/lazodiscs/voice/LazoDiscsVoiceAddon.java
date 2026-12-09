@@ -11,7 +11,7 @@ import su.plo.voice.api.server.PlasmoVoiceServer;
 @Addon(
         id = "lazodiscs",
         name = "LazoDiscs",
-        version = "1.0.8+1.21.10",
+        version = "1.0.9+1.21.10",
         authors = {"EyeCrasher"})
 public final class LazoDiscsVoiceAddon implements AddonInitializer {
     private final YoutubeLoginLogFilter youtubeLoginLogs = new YoutubeLoginLogFilter(message -> LazoDiscs.LOGGER.warn("{}", message));

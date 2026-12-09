@@ -72,10 +72,10 @@
     "sha512": "b121ee00b13804d6850cdf506f9b216348a76ee8c1998492062d1b3d09f7ee921c89153449fd9d8ad907d1b8efb660a9cf4c540c20dc0ae892e0f567ac6541fe"
   },
   "1.20.1": {
-    "id": "rvI2dfzR",
-    "version": "0.92.12+1.20.1",
-    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/rvI2dfzR/fabric-api-0.92.12%2B1.20.1.jar",
-    "sha512": "de9da2344043b3e9ef9fb7dbfff5f2577b06000c4f73f2a37959a80123141169084cece19133bd299b45feaaa4648bdaca2ea085684888cc8c55cc9134a477ca"
+    "id": "yrEIcolH",
+    "version": "0.92.13+1.20.1",
+    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/yrEIcolH/fabric-api-0.92.13%2B1.20.1.jar",
+    "sha512": "fbb0b2f252a5495a65a14f0a12ae850584b0504b0690aaf10442a22c518e1563456605b892889f334ac3b5c78d215c70ddb50483a463f59682689ad8997bf3ff"
   },
   "1.20.2": {
     "id": "8GVp7wDk",
@@ -114,10 +114,10 @@
     "sha512": "11732c4e36c3909360a24aa42a44da89048706cf10aaafa0404d7153cbc7395ff68a130f7b497828d6932740e004416b692650c3fbcc1f32babd7cb6eb9791d8"
   },
   "1.21.1": {
-    "id": "5SwzqWUu",
-    "version": "0.116.18+1.21.1",
-    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/5SwzqWUu/fabric-api-0.116.18%2B1.21.1.jar",
-    "sha512": "9f721c253ae2e9823cb548e8ec132c9928f80a65184e9b8dcfc489a8d632df20cbfea1e65ff8a4333bdb295c41fbe2228b43e4d41c7355d42ed4637a785840a1"
+    "id": "xAFIszFy",
+    "version": "0.116.19+1.21.1",
+    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/xAFIszFy/fabric-api-0.116.19%2B1.21.1.jar",
+    "sha512": "f63299c1af20f56938b34cfdd800dceb867906cd02c4c9ff05181c5f2bf4b4511febe4e0ff47541ed22684db560974b4de93952c11cc5ea77165a7c614f26b82"
   },
   "1.21.2": {
     "id": "UEjZZNue",
@@ -174,39 +174,45 @@
     "sha512": "5e64c53391dfd1c059777d671c52be17a4e27a29d9bd7340ea9e3f55ce7a770b38db0a15e0966e981ee8c1b9372fb89543a278521624689268acebb85bd5c6e9"
   },
   "1.21.11": {
-    "id": "6qAuTtLR",
-    "version": "0.141.6+1.21.11",
-    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/6qAuTtLR/fabric-api-0.141.6%2B1.21.11.jar",
-    "sha512": "852d3682c4f353fd0ca86546af8578513e8bcf628377fa9d49c556bc59c5024c69ab56c92fc6dfba11fed19e4316a3f5636e7e07fd3d96f7043b531aef59b637"
+    "id": "aBAd8A8F",
+    "version": "0.141.7+1.21.11",
+    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/aBAd8A8F/fabric-api-0.141.7%2B1.21.11.jar",
+    "sha512": "23758d496268e905b228311dd61fe1c5409323f5ae703d618bce47f50553d1bd882aec218a831079ebf98702646a5f1e12a2c50746a6a1e04c0ddccd8f267487"
   },
   "26.1": {
-    "id": "3dM0X6ou",
-    "version": "0.155.3+26.1.2",
-    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/3dM0X6ou/fabric-api-0.155.3%2B26.1.2.jar",
-    "sha512": "fa0308b42e9cd0dc3ff946f246d199d74547e0c946d7e3c9780a2537155307baf25129f69bd1349273babf879ffb4608b7e4af0740938f9c0f7b371b1c67d6ca"
+    "id": "1Tj1Vv5F",
+    "version": "0.155.4+26.1.2",
+    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/1Tj1Vv5F/fabric-api-0.155.4%2B26.1.2.jar",
+    "sha512": "db6bf7e28e8f1fb26bcd17408f82f747f61556b77a4b2635aa67fb22815523dba1bdfd1e05d8be126c154a4dc3e9988ab56adbdf06481a7d3168289981e3c60b"
   },
   "26.1.1": {
-    "id": "3dM0X6ou",
-    "version": "0.155.3+26.1.2",
-    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/3dM0X6ou/fabric-api-0.155.3%2B26.1.2.jar",
-    "sha512": "fa0308b42e9cd0dc3ff946f246d199d74547e0c946d7e3c9780a2537155307baf25129f69bd1349273babf879ffb4608b7e4af0740938f9c0f7b371b1c67d6ca"
+    "id": "1Tj1Vv5F",
+    "version": "0.155.4+26.1.2",
+    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/1Tj1Vv5F/fabric-api-0.155.4%2B26.1.2.jar",
+    "sha512": "db6bf7e28e8f1fb26bcd17408f82f747f61556b77a4b2635aa67fb22815523dba1bdfd1e05d8be126c154a4dc3e9988ab56adbdf06481a7d3168289981e3c60b"
   },
   "26.1.2": {
-    "id": "3dM0X6ou",
-    "version": "0.155.3+26.1.2",
-    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/3dM0X6ou/fabric-api-0.155.3%2B26.1.2.jar",
-    "sha512": "fa0308b42e9cd0dc3ff946f246d199d74547e0c946d7e3c9780a2537155307baf25129f69bd1349273babf879ffb4608b7e4af0740938f9c0f7b371b1c67d6ca"
+    "id": "1Tj1Vv5F",
+    "version": "0.155.4+26.1.2",
+    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/1Tj1Vv5F/fabric-api-0.155.4%2B26.1.2.jar",
+    "sha512": "db6bf7e28e8f1fb26bcd17408f82f747f61556b77a4b2635aa67fb22815523dba1bdfd1e05d8be126c154a4dc3e9988ab56adbdf06481a7d3168289981e3c60b"
   },
   "26.2": {
-    "id": "ewUK83HI",
-    "version": "0.161.0+26.2",
-    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/ewUK83HI/fabric-api-0.161.0%2B26.2.jar",
-    "sha512": "2502fa5ade78e9a120b3747bc1a9a2167d6671743bea45bf115d3174c94121aeda87c549446d1a604a9c11fb828de17a551e3514ce42f3e93069dd14bdaee55b"
+    "id": "cSTVVyPF",
+    "version": "0.161.1+26.2",
+    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/cSTVVyPF/fabric-api-0.161.1%2B26.2.jar",
+    "sha512": "621b358bee5b9ffd09d70f8a540d78a2383bd3accff0345b1adb9596ea6364fd55aa420ee7624375b2904423e0bcca71c7e5f5776c29fcc1bf8a7a0495b55444"
   },
   "26.3": {
     "id": "Zns5SSRA",
     "version": "0.166.2+26.3",
     "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/Zns5SSRA/fabric-api-0.166.2%2B26.3.jar",
     "sha512": "fb686a9fa923248328107a12498229d6951e316257f18b7d0e4cbd6885ba447ed50a44076a8a5ba47cfe2043b329db3587ab000aeab1face26b2587a5d4ba6b5"
+  },
+  "26.4": {
+    "id": "QTMtwM7B",
+    "version": "0.169.3+26.4",
+    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/QTMtwM7B/fabric-api-0.169.3%2B26.4.jar",
+    "sha512": "4c9ff353ab454881448714bbbeceff68578822fb18455b6f2cd980ab43b3398b00a4bae06957c7f9bdc9ae3b800f27968530100f810eb194cb45cb32245b2f55"
   }
 }

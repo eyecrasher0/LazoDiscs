@@ -12,6 +12,12 @@ def read(url):
     request=urllib.request.Request(url,headers={'User-Agent':'LazoDiscs/1.0.8 (https://github.com/eyecrasher0/LazoDiscs)'})
     with urllib.request.urlopen(request,timeout=45) as response:return json.load(response)
 def resolve():
+    manifest_path=ROOT/'compatibility.json'
+    previous=json.loads(manifest_path.read_text())
+    minecraft_versions=previous.get('requestedMinecraftVersions',MC)
+    previous_entries={(row['platform'],row['minecraft']):row for row in previous['entries']}
+    release_exclusions={(row['platform'],row['minecraft']):row for row in previous['excluded']
+                        if row['reason']=='No LazoDiscs 26.4 distribution for this platform'}
     voice=read('https://api.modrinth.com/v2/project/plasmo-voice/version')
     projects={name:read(f'https://fill.papermc.io/v3/projects/{name}') for name in ['paper','folia']}
     available={name:{v for group in project['versions'].values() for v in group} for name,project in projects.items()}
@@ -20,7 +26,11 @@ def resolve():
     overrides=json.loads((ROOT/'compatibility-policy.json').read_text())['voiceOverrides']
     entries=[];excluded=[]
     for platform in ['fabric','forge','neoforge','paper','spigot','purpur','folia']:
-        for mc in MC:
+        for mc in minecraft_versions:
+            key=(platform,mc)
+            if key in release_exclusions:
+                excluded.append(release_exclusions[key])
+                continue
             loader=platform if platform in ['fabric','forge','neoforge'] else 'paper'
             candidates=[v for v in voice if loader in v['loaders'] and mc in v['game_versions'] and v['version_type']=='release']
             modern=[v for v in candidates if v['version_number'].split('-')[-1].startswith('2.')]
@@ -52,10 +62,15 @@ def resolve():
             if platform in ['fabric','forge'] and mc=='1.16.5': java=8
             if mc in ['1.17','1.17.1'] and (platform=='fabric' or generation=='1'): java=16
             if platform in ['paper','spigot','purpur'] and mc=='1.16.5': java=16
-            entries.append({'platform':platform,'minecraft':mc,'java':java,'voice':{'id':row['id'],'version':row['version_number'],'generation':int(generation),'url':file['url'],'sha512':file['hashes']['sha512']},'clientLazoDiscsRequired':generation=='1'})
-    result={'release':'1.0.8','asOf':datetime.date.today().isoformat(),'requestedMinecraftVersions':MC,'entries':entries,'excluded':excluded}
-    (ROOT/'compatibility.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    print('Requested versions:',len(MC))
+            entry={'platform':platform,'minecraft':mc,'java':java,'voice':{'id':row['id'],'version':row['version_number'],'generation':int(generation),'url':file['url'],'sha512':file['hashes']['sha512']},'clientLazoDiscsRequired':generation=='1'}
+            existing=previous_entries.get(key,{})
+            for field in ('lazodiscsRelease','moreJukeboxVariants'):
+                if field in existing:
+                    entry[field]=existing[field]
+            entries.append(entry)
+    result={**previous,'asOf':datetime.date.today().isoformat(),'requestedMinecraftVersions':minecraft_versions,'entries':entries,'excluded':excluded}
+    manifest_path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    print('Requested versions:',len(minecraft_versions))
     for platform in ['fabric','forge','neoforge','paper','spigot','purpur','folia']:
         rows=[r for r in entries if r['platform']==platform]
         print(platform,len(rows),'Voice 1:',[r['minecraft'] for r in rows if r['voice']['generation']==1])

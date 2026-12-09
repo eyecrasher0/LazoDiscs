@@ -22,6 +22,7 @@ def main():
     parser.add_argument('--platform',choices=['fabric','forge','neoforge'],required=True);parser.add_argument('--minecraft',required=True)
     parser.add_argument('--java',required=True);parser.add_argument('--installer-java',default=None)
     parser.add_argument('--output-root',type=Path,default=ROOT/'build-matrix');parser.add_argument('--work-root',type=Path,default=ROOT/'build-matrix/mod-servers')
+    parser.add_argument('--vanilla-jukebox',action='store_true',help='Exercise the optional integration build without the variant mod')
     args=parser.parse_args();mc=args.minecraft;platform=args.platform
     target=next(r for r in json.loads((ROOT/'compatibility.json').read_text())['entries'] if (r['platform'],r['minecraft'])==(platform,mc))
     folder=(args.work_root/platform/mc).resolve();folder.mkdir(parents=True,exist_ok=True)
@@ -57,12 +58,20 @@ def main():
         if marker.is_file():receipt.write_text(json.dumps(expected_install,indent=2)+'\n')
     if not marker.is_file():raise RuntimeError(f'Loader installation failed: {marker}')
     mods=run/'mods';mods.mkdir(exist_ok=True)
-    artifact=args.output_root.resolve()/'release'/f'lazodiscs-{platform}-1.0.8+{mc}.jar'
+    mod_version=re.search(r"^version = '([^']+)'",build,re.M)[1]
+    artifact=args.output_root.resolve()/'release'/f'lazodiscs-{platform}-{mod_version}.jar'
     artifact_bytes=artifact.read_bytes();(mods/'LazoDiscs.jar').write_bytes(artifact_bytes);digest=hashlib.sha256(artifact_bytes).hexdigest()
     voice=target['voice'];audio.download(voice['url'],mods/'PlasmoVoice.jar','sha512',voice['sha512'])
     if platform=='fabric':
         api=json.loads((ROOT/'fabric-api-lock.json').read_text())[mc]
         audio.download(api['url'],mods/'FabricApi.jar','sha512',api['sha512'])
+    variant=target.get('moreJukeboxVariants') if not args.vanilla_jukebox else None
+    if variant:
+        audio.download(variant['url'],mods/'MoreJukeboxVariants.jar','sha512',variant['sha512'])
+        for dependency in variant.get('requires',[]):
+            audio.download(dependency['url'],mods/('variant-dependency-'+dependency['id']+'.jar'),
+                           'sha512',dependency['sha512'])
+    jukebox=variant['jukeboxBlock'] if variant else 'minecraft:jukebox'
     (run/'eula.txt').write_text('eula=true\n')
     with socket.socket() as available:available.bind(('127.0.0.1',0));port=available.getsockname()[1]
     # A reused recorded world preloads mod classes and can hide first-load races.
@@ -80,7 +89,12 @@ def main():
     requested=[];cold_requested=threading.Event();cold_release=threading.Event();cold_responses=[]
     cancelled_requested=threading.Event();cancelled_release=threading.Event();cancelled_responses=[]
     cold_disc=str(uuid.uuid4());cancelled_disc=str(uuid.uuid4())
-    playback_discs={path:str(uuid.uuid4()) for path in ('/first.wav','/second.wav','/short.wav')}
+    playlist=mc=='26.4'
+    test_hopper=variant and mc in ('1.20.4','1.20.6','1.21.2','1.21.3')
+    positive_paths=['/first.wav','/second.wav','/short.wav']
+    if playlist:positive_paths.extend(('/playlistA.wav','/playlistB.wav'))
+    if test_hopper:positive_paths.append('/hopper.wav')
+    playback_discs={path:str(uuid.uuid4()) for path in positive_paths}
     returned_loaders=set();retired_discs={};observed_barriers=set();playback_events={}
     barrier_message='LazoDiscs-smoke-'+uuid.uuid4().hex
     replacement_barrier='LazoDiscs-replacement-'+uuid.uuid4().hex
@@ -99,7 +113,7 @@ def main():
         def do_GET(self):
             requested.append(self.path)
             path=self.path
-            if path=='/short.wav':
+            if path in ('/short.wav','/hopper.wav'):
                 self.audio=short_wav.getvalue()
             if path=='/cancelled.wav':
                 cancelled_requested.set()
@@ -111,17 +125,22 @@ def main():
                 if not cold_release.wait(30):
                     self.send_error(504)
                     return
-            if path in ('/cold.wav','/first.wav','/second.wav','/short.wav','/cancelled.wav'):
+            if path in positive_paths or path in ('/cold.wav','/cancelled.wav'):
                 self.path='/test.wav'
             super().do_GET()
             if path=='/cold.wav':cold_responses.append(time.monotonic())
             if path=='/cancelled.wav':cancelled_responses.append(time.monotonic())
     fixture_http=http.server.ThreadingHTTPServer(('127.0.0.1',0),Fixture);threading.Thread(target=fixture_http.serve_forever,daemon=True).start()
     legacy=mc.startswith(('1.16.','1.17','1.18','1.19')) or mc in ['1.20','1.20.1','1.20.2','1.20.3','1.20.4']
-    def recording(path,disc_id):
+    def recording_data(path,disc_id):
         url=f'http://127.0.0.1:{fixture_http.server_port}{path}'
-        disc='{url:"'+url+'",title:"Runtime fixture",range:64,volume:1.0f,id:"'+disc_id+'"}'
+        return '{url:"'+url+'",title:"Runtime fixture",range:64,volume:1.0f,id:"'+disc_id+'"}'
+    def recording(path,disc_id):
+        disc=recording_data(path,disc_id)
         return '{id:"minecraft:music_disc_cat",Count:1b,tag:{lazodiscs:'+disc+'}}' if legacy else '{id:"minecraft:music_disc_cat",count:1,components:{"minecraft:custom_data":{lazodiscs:'+disc+'}}}'
+    def disc_item(path):
+        data='{lazodiscs:'+recording_data(path,playback_discs[path])+'}'
+        return 'minecraft:music_disc_cat'+(data if legacy else '[minecraft:custom_data='+data+']')
     lines=[];completed={};ready=threading.Event();log=folder/'console.log'
     command=[args.java,'-XX:ActiveProcessorCount=2','-Xms512M','-Xmx1536M','-Dlazodiscs.testPlayback=true',*launch,'--nogui']
     print('Running',platform,mc,'log:',log,flush=True)
@@ -179,12 +198,13 @@ def main():
             if not condition():raise RuntimeError(f'{problem}: {log}')
         def insert(path,disc):
             send('data merge block 0 80 0 {RecordItem:'+recording(path,disc)+'}')
-        def require_playback(path,timecode):
+        def require_playback(path,timecode,repeats=1):
             disc=playback_discs[path]
             insert(path,disc)
-            wait_for(lambda:path in completed,30,f'Decoded playback did not complete for {path}')
-            if completed[path]!=[timecode]:
-                raise RuntimeError(f'Unexpected decoded timecodes for {path}: {completed[path]}, expected {[timecode]}')
+            wait_for(lambda:len(completed.get(path,()))>=repeats,30,
+                     f'Decoded playback did not complete {repeats} times for {path}')
+            if completed[path]!=[timecode]*repeats:
+                raise RuntimeError(f'Unexpected decoded timecodes for {path}: {completed[path]}, expected {[timecode]*repeats}')
             wait_for(lambda:{kind for kind,_ in playback_events.get(disc,())}=={'registered source','provided frame'},
                      5,f'Playback observer missed registration or audio for {path}')
         def cancel_held(path,disc,requested,response_gate,responses,barrier):
@@ -209,7 +229,7 @@ def main():
             assert_retired_playback()
         send('forceload add 0 0')
         time.sleep(1)
-        send('setblock 0 80 0 minecraft:jukebox')
+        send('setblock 0 80 0 '+jukebox)
         # The very first decoder must be cancelled cold, not after a successful track
         # has already loaded every codec/control class from Forge's shared archive.
         cancel_held('/cold.wav',cold_disc,cold_requested,cold_release,cold_responses,barrier_message)
@@ -217,14 +237,36 @@ def main():
         cancel_held('/cancelled.wav',cancelled_disc,cancelled_requested,cancelled_release,cancelled_responses,replacement_barrier)
         require_playback('/second.wav',expected_timecode)
         send('data modify block 0 80 0 RecordItem set value {}')
-        require_playback('/short.wav',980)
-        send('data get block 0 80 0');time.sleep(1);send('stop')
+        short_repeats=2 if target.get('moreJukeboxVariants') else 1
+        require_playback('/short.wav',980,short_repeats)
+        send('data modify block 0 80 0 RecordItem set value {}')
+        if test_hopper:
+            send('setblock 4 80 0 '+jukebox)
+            send('setblock 4 81 0 minecraft:hopper[facing=down]')
+            send('item replace block 4 81 0 container.0 with '+disc_item('/hopper.wav'))
+            wait_for(lambda:completed.get('/hopper.wav')==[980,980],30,
+                     'Hopper-inserted recording did not complete twice')
+            send('setblock 4 79 0 minecraft:hopper')
+            disc=playback_discs['/hopper.wav']
+            wait_for(lambda:disc in retired_discs,10,'Hopper extraction did not empty the variant jukebox')
+        if playlist:
+            send('setblock 3 81 0 minecraft:chest')
+            for slot,path in enumerate(('/playlistA.wav','/playlistB.wav')):
+                send(f'item replace block 3 81 0 container.{slot} with '+disc_item(path))
+            send('setblock 3 80 0 minecraft:jukebox')
+            wait_for(lambda:'/playlistB.wav' in completed,30,'Native chest playlist did not complete the second recording')
+            if '/playlistA.wav' not in completed or list(completed).index('/playlistA.wav')>=list(completed).index('/playlistB.wav'):
+                raise RuntimeError(f'The native jukebox advanced without completing the first recording: {log}')
+            send('setblock 3 80 0 minecraft:air')
+        send('data get block 0 80 0');time.sleep(2);send('stop')
         code=process.wait(timeout=60);reader.join(timeout=5)
         if code:raise RuntimeError(f'Mod server exited {code}: {log}')
         assert_clean_playback();assert_retired_playback()
-        expected_completed={'/first.wav':[expected_timecode],'/second.wav':[expected_timecode],'/short.wav':[980]}
+        expected_completed={'/first.wav':[expected_timecode],'/second.wav':[expected_timecode],'/short.wav':[980]*short_repeats}
+        if test_hopper:expected_completed['/hopper.wav']=[980,980]
+        if playlist:expected_completed.update({p:[expected_timecode] for p in ('/playlistA.wav','/playlistB.wav')})
         if completed!=expected_completed:
-            raise RuntimeError(f'Expected only the three complete control playbacks: {log}')
+            raise RuntimeError(f'Unexpected complete playbacks: {completed!r}, see {log}')
         if hashlib.sha256(Path(__file__).read_bytes()).hexdigest()!=HARNESS_SHA256:raise RuntimeError('Harness changed during verification; rerun')
         if hashlib.sha256((ROOT/'paper/26.3/tools/integration.py').read_bytes()).hexdigest()!=HTTP_FIXTURE_SHA256:raise RuntimeError('HTTP fixture changed during verification; rerun')
         result={'platform':platform,'minecraft':mc,'sha256':digest,'voice':voice['version'],'voice_sha512':hashlib.sha512((mods/'PlasmoVoice.jar').read_bytes()).hexdigest(),'fresh_world':world,'ready':True,'audio_requests':requested,
@@ -233,6 +275,7 @@ def main():
                 'cold_disc':cold_disc,'command_barrier':barrier_message,'cancelled_disc':cancelled_disc,'replacement_barrier':replacement_barrier,'cancelled_requests':requested.count('/cancelled.wav'),'retired_loaders':sorted(returned_loaders),'completed_playbacks':2,'fixture_seconds':fixture_seconds,
                 'response_barriers':response_barriers,'playback_discs':playback_discs,
                 'expected_timecode_ms':expected_timecode,'final_timecodes_ms':completed,'exit':code,'log':str(log),
+                'variant_jukebox':variant['id'] if variant else None,'playlist_verified':playlist,'variant_hopper_verified':bool(test_hopper),
                 'scope':'Real final-JAR loader startup; observed empty-slot retirement and loader return while cold/replacement HTTP responses remain held; retired UUID source/frame observations after release with three positive source/frame controls; two full natural playbacks, one short duration control and clean shutdown'}
         (folder/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
     finally:

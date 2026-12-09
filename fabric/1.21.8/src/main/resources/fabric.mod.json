@@ -33,6 +33,7 @@
     "plasmovoice": ">=2.1.17"
   },
   "suggests": {
+    "quad-lolmjnv": "*",
     "sophisticatedcore": "*",
     "sophisticatedbackpacks": "*",
     "sable": "*"

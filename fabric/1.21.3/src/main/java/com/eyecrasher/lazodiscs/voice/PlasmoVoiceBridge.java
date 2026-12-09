@@ -107,6 +107,14 @@ public final class PlasmoVoiceBridge {
 
     public PlayingVoiceSource startStaticSource(
             ServerLevel level, BlockPos pos, CustomDiscData disc, Runnable onFinished) {
+        return startObservedStaticSource(level, pos, disc, completed -> {
+            if (onFinished != null) onFinished.run();
+        });
+    }
+
+    public PlayingVoiceSource startObservedStaticSource(
+            ServerLevel level, BlockPos pos, CustomDiscData disc,
+            java.util.function.Consumer<Boolean> onFinished) {
         return startStreamingSource(level, pos, disc, onFinished);
     }
 
@@ -541,7 +549,7 @@ public final class PlasmoVoiceBridge {
     }
 
     private PlayingVoiceSource startStreamingSource(
-            ServerLevel level, BlockPos pos, CustomDiscData disc, Runnable onFinished) {
+            ServerLevel level, BlockPos pos, CustomDiscData disc, java.util.function.Consumer<Boolean> onFinished) {
         PlasmoVoiceServer server = voiceServer;
         ServerSourceLine line = discsLine;
 
@@ -624,8 +632,8 @@ public final class PlasmoVoiceBridge {
                     }
                 };
 
-        Runnable notifyFinished =
-                () -> {
+        java.util.function.Consumer<Boolean> notifyFinished =
+                completed -> {
                     if (onFinished == null) {
                         return;
                     }
@@ -634,7 +642,7 @@ public final class PlasmoVoiceBridge {
                         return;
                     }
 
-                    level.getServer().execute(onFinished);
+                    level.getServer().execute(() -> onFinished.accept(completed));
                 };
 
         Future<?> task =
@@ -690,7 +698,7 @@ public final class PlasmoVoiceBridge {
                                                 cleanup.run();
 
                                                 if (!wasManual) {
-                                                    notifyFinished.run();
+                                                    notifyFinished.accept(playback.completed().getAsBoolean());
                                                 }
                                             });
 
@@ -724,7 +732,7 @@ public final class PlasmoVoiceBridge {
                                 cleanup.run();
 
                                 if (!manualStop.get()) {
-                                    notifyFinished.run();
+                                    notifyFinished.accept(false);
                                 }
                             } finally {
                                 if (manualStop.get()) PlaybackProbe.loaderReturned(disc.id());
@@ -734,7 +742,7 @@ public final class PlasmoVoiceBridge {
                             stopped.set(true);
                             cleanup.run();
                             notifyLoadFailure(level, pos, disc, LazoDiscsText.audioLoadBusy());
-                            if (!manualStop.get()) notifyFinished.run();
+                            if (!manualStop.get()) notifyFinished.accept(false);
                         });
 
         taskRef.set(task);

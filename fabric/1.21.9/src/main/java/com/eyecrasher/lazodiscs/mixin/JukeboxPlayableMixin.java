@@ -17,7 +17,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.JukeboxPlayable;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.JukeboxBlock;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Optional;
 
-@Mixin(JukeboxPlayable.class)
+@Mixin(value = JukeboxPlayable.class, priority = 1100)
 public abstract class JukeboxPlayableMixin {
     /**
      * Custom LazoDiscs are still based on vanilla music disc items, but vanilla would normally play
@@ -51,7 +50,7 @@ public abstract class JukeboxPlayableMixin {
         }
 
         BlockState blockstate = level.getBlockState(pos);
-        if (!blockstate.is(Blocks.JUKEBOX) || blockstate.getValue(JukeboxBlock.HAS_RECORD)) {
+        if (!(blockstate.getBlock() instanceof JukeboxBlock) || blockstate.getValue(JukeboxBlock.HAS_RECORD)) {
             return;
         }
 

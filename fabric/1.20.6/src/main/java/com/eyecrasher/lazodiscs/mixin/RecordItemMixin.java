@@ -18,9 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.RecordItem;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.JukeboxBlock;
-import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
@@ -31,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Optional;
 
-@Mixin(RecordItem.class)
+@Mixin(value = RecordItem.class, priority = 1100)
 public abstract class RecordItemMixin {
 
     /**
@@ -56,7 +54,7 @@ public abstract class RecordItemMixin {
 
         BlockState blockstate = level.getBlockState(pos);
 
-        if (!blockstate.is(Blocks.JUKEBOX) || blockstate.getValue(JukeboxBlock.HAS_RECORD)) {
+        if (!(blockstate.getBlock() instanceof JukeboxBlock) || blockstate.getValue(JukeboxBlock.HAS_RECORD)) {
             return;
         }
 
@@ -76,7 +74,7 @@ public abstract class RecordItemMixin {
                 return;
             }
 
-            if (!(level.getBlockEntity(pos) instanceof JukeboxBlockEntity)) {
+            if (!(level.getBlockEntity(pos) instanceof LazoDiscJukeboxAccess jukebox)) {
                 cir.setReturnValue(InteractionResult.FAIL);
                 return;
             }
@@ -84,22 +82,12 @@ public abstract class RecordItemMixin {
             ItemStack record = stack.copyWithCount(1);
             if (!player.getAbilities().instabuild) stack.shrink(1);
 
-            if (level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukebox) {
-
-                if (jukebox instanceof LazoDiscJukeboxAccess access) {
-                    access.lazodiscs$setLazoDiscItem(record);
-                } else {
-                    jukebox.setRecordWithoutPlaying(record);
-                }
-
-                if (level instanceof ServerLevel serverLevel) {
-                    LazoDiscs.playback()
-                            .onJukeboxItemChanged(serverLevel, pos, record, "lazodiscsInsert");
-                }
-
-                level.gameEvent(
-                        GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, blockstate));
+            jukebox.lazodiscs$setLazoDiscItem(record);
+            if (level instanceof ServerLevel serverLevel) {
+                LazoDiscs.playback()
+                        .onJukeboxItemChanged(serverLevel, pos, record, "lazodiscsInsert");
             }
+            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, blockstate));
 
             player.awardStat(Stats.PLAY_RECORD);
 

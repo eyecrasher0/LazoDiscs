@@ -1,5 +1,12 @@
 # LazoDiscs Changelog
 
+## 1.0.9
+
+- Add Minecraft 26.4 builds for Fabric and NeoForge with Plasmo Voice 2.2.0.
+- Play LazoDiscs recordings in Minecraft 26.4 chest playlists. The jukebox advances when the recorded audio finishes.
+- Repeat a recording while the same disc remains in the jukebox on the supported Fabric ports. Removing the disc stops playback.
+- Support wooden jukeboxes from More Jukebox/Noteblock Variants where that mod has a matching Fabric release.
+
 ## 1.0.8
 
 - Suppress the vanilla song of a recorded disc when a player, hopper or dropper inserts it into a jukebox on Bukkit and legacy Paper. Hoppers and droppers use Minecraft's native item transfer.

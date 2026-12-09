@@ -43,6 +43,8 @@ LazoBoombox has different requirements: if you use that add-on, install LazoBoom
 
 ## Compatibility notes
 
+[LazoDiscs 1.0.9](docs/compatibility-1.0.9.md) supports Minecraft 26.4 on Fabric and NeoForge, including native chest playlists. The guide also lists the Fabric versions with looping and More Jukebox/Noteblock Variants support.
+
 Use Voice 2 where the compatibility guide lists it. Some older server builds use Voice 1. If YouTube requires a sign-in, try another link.
 
 Signed links remain intact on discs. Access cookies are isolated per recording load and are not saved on discs. Spotify matching requires equal song titles after known display labels are removed; a different song with a longer title is rejected.
@@ -95,6 +97,8 @@ LazoDiscs позволяет записать свою музыку на обы�
 У дополнения LazoBoombox другие требования: для него LazoBoombox, LazoDiscs и Plasmo Voice нужно установить и на сервер, и на клиенты игроков.
 
 ### Совместимость
+
+[LazoDiscs 1.0.9](docs/compatibility-1.0.9.md) поддерживает Minecraft 26.4 на Fabric и NeoForge, включая плейлисты из сундуков. В инструкции перечислены версии Fabric с повтором записи и поддержкой More Jukebox/Noteblock Variants.
 
 Используй Voice 2 там, где он указан в таблице. Для некоторых старых сборок нужен Voice 1. Если YouTube требует входа, попробуй другую ссылку.
 

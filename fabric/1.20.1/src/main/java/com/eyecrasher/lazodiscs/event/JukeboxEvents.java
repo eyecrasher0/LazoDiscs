@@ -12,7 +12,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.JukeboxBlock;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 
 import java.util.HashMap;
@@ -26,7 +26,7 @@ public final class JukeboxEvents {
     public static void register() {
         PlayerBlockBreakEvents.AFTER.register(
                 (world, player, pos, state, blockEntity) -> {
-                    if (world instanceof ServerLevel level && state.is(Blocks.JUKEBOX)) {
+                    if (world instanceof ServerLevel level && (state.getBlock() instanceof JukeboxBlock)) {
                         LazoDiscs.playback().stopAt(level, pos, "block-break");
                     }
                 });

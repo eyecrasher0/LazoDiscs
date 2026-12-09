@@ -39,7 +39,8 @@
     "26.1.1",
     "26.1.2",
     "26.2",
-    "26.3"
+    "26.3",
+    "26.4"
   ],
   "entries": [
     {
@@ -205,11 +206,21 @@
       "voice": {
         "id": "rFDDAPes",
         "version": "fabric-1.20.1-2.1.17",
-        "generation": 2,
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/rFDDAPes/plasmovoice-fabric-1.20.1-2.1.17.jar",
-        "sha512": "33e8768c1997291539e6cc10b4ab7d7b4169680559956e9d9f9aa30e18c09150ac2e2f3e19a9c170e3302e1fd702650c1ee0a89938155c16853a78e90ad79ad2"
+        "sha512": "33e8768c1997291539e6cc10b4ab7d7b4169680559956e9d9f9aa30e18c09150ac2e2f3e19a9c170e3302e1fd702650c1ee0a89938155c16853a78e90ad79ad2",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "mem2c8Og",
+        "version": "1.2.3",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/mem2c8Og/MoreJukeboxNoteblockVariants-1.2.3%2B1.20.1-Fabric.jar",
+        "sha512": "0ab80a2e3c90e628477350f415d3fb8c2f47b40f924f7548aad379286e35e7788d0cae8274a54807d8a2f3934a261501b0454bfabd45f345a6f473d8c2f5783a",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
@@ -244,11 +255,30 @@
       "voice": {
         "id": "VsQ7zzMT",
         "version": "fabric-1.20.4-2.1.17",
-        "generation": 2,
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/VsQ7zzMT/plasmovoice-fabric-1.20.4-2.1.17.jar",
-        "sha512": "b96dbd4895fb9ac167895794e20ee4d81e21ac1bafd2e2e5db007010d601346b8b42d460e4c60f9f0a26c5fb67e36ef53b486ae82164f013e04f34322afa4d59"
+        "sha512": "b96dbd4895fb9ac167895794e20ee4d81e21ac1bafd2e2e5db007010d601346b8b42d460e4c60f9f0a26c5fb67e36ef53b486ae82164f013e04f34322afa4d59",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "FEbuRZ6f",
+        "version": "1.0.2",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/FEbuRZ6f/MoreJukeboxNoteblockVariants-1.0.2%2B1.20.4-Fabric.jar",
+        "sha512": "611eed3e9ca7bfdb22f68f92f7fe525007366c512b7c32ac732f41156b6b7f561cf2a513b2e6d8c7ca5c60da1ccd4e5835600a839df05aa7fb6856431eb87d00",
+        "projectId": "CLgavC7x",
+        "requires": [
+          {
+            "projectId": "7jzrCiK0",
+            "id": "13NoFEPW",
+            "version": "1.2.9+1.20.4-Fabric",
+            "url": "https://cdn.modrinth.com/data/7jzrCiK0/versions/13NoFEPW/Quad-1.2.9%2B1.20.4-Fabric.jar",
+            "sha512": "e4e4db5a37ad56cf50ed425742db23ae649666a2ba61afa2cdae8bdd17630616ec3aa8517835744cafa3696f5a7d7c04c2ce03f97e6d8df34518375cbbd6d346"
+          }
+        ],
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
@@ -270,37 +300,76 @@
       "voice": {
         "id": "CwMlzZgx",
         "version": "fabric-1.20.6-2.0.10",
-        "generation": 2,
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/CwMlzZgx/plasmovoice-fabric-1.20.6-2.0.10.jar",
-        "sha512": "19b7968af6099ce3eb9e7c9033d46fddef447aaef47bd6ba3ae1624d60f54f608cb5977b308bfca2f128807e70f99a30f05787c6f09db1d53cc07f663343cf61"
+        "sha512": "19b7968af6099ce3eb9e7c9033d46fddef447aaef47bd6ba3ae1624d60f54f608cb5977b308bfca2f128807e70f99a30f05787c6f09db1d53cc07f663343cf61",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "wqGU4oQb",
+        "version": "1.0.2",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/wqGU4oQb/MoreJukeboxNoteblockVariants-1.0.2%2B1.20.6-Fabric.jar",
+        "sha512": "556be756fec173921c6a26c024facf32d41b23dd6e95b5eeebe73a81bcf502d6082f5172e8615809a276d840672cba4cda73d84fb620070e2c197a7e6ffa7333",
+        "projectId": "CLgavC7x",
+        "requires": [
+          {
+            "projectId": "7jzrCiK0",
+            "id": "Zc4PgsGV",
+            "version": "1.2.9+1.20.6-Fabric",
+            "url": "https://cdn.modrinth.com/data/7jzrCiK0/versions/Zc4PgsGV/Quad-1.2.9%2B1.20.6-Fabric.jar",
+            "sha512": "5b75d74b67dd59db7aa4a7333067a011166f3426233a169b5ea2217264cebc87fe7255e4c9867d5eaae4ff71f17193b12ee1aa8739b3da04716eeb10b1ae49c7"
+          }
+        ],
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
       "minecraft": "1.21",
       "java": 21,
       "voice": {
-        "id": "6Q2QmcUp",
-        "version": "fabric-1.21.1-2.1.17",
-        "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/6Q2QmcUp/plasmovoice-fabric-1.21.1-2.1.17.jar",
-        "sha512": "64e609532300865bc0388392f287fc0e62b030b2f3e637d058b88ee52967d515b6b018990149d65d7768f3ca8e94f007fcb3588b7dd49c5b5949f5ccefba6bba"
+        "id": "QNs5Yt0q",
+        "version": "fabric-1.21.1-2.2.0",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/QNs5Yt0q/plasmovoice-fabric-1.21.1-2.2.0.jar",
+        "sha512": "a28b7775ad0babb8566bca1478c5475a74c3963d29188fa18aaa94dc736922f067fde763cc9702b1538f1e5f15b6e515b4cabf534d1120bcef107c586721fc86",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "3oRGOnhg",
+        "version": "1.2.3",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/3oRGOnhg/MoreJukeboxNoteblockVariants-1.2.3%2B1.21%28.1%29-Fabric.jar",
+        "sha512": "a00713602227304a052bd2e8795b9c0e06712613d0bf28a76c76fab0ffc98602e96b52ec647463709be34a69a08d5c24573cb2fd0ddc84e53856ee0aefc2c3c0",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
       "minecraft": "1.21.1",
       "java": 21,
       "voice": {
-        "id": "6Q2QmcUp",
-        "version": "fabric-1.21.1-2.1.17",
-        "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/6Q2QmcUp/plasmovoice-fabric-1.21.1-2.1.17.jar",
-        "sha512": "64e609532300865bc0388392f287fc0e62b030b2f3e637d058b88ee52967d515b6b018990149d65d7768f3ca8e94f007fcb3588b7dd49c5b5949f5ccefba6bba"
+        "id": "QNs5Yt0q",
+        "version": "fabric-1.21.1-2.2.0",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/QNs5Yt0q/plasmovoice-fabric-1.21.1-2.2.0.jar",
+        "sha512": "a28b7775ad0babb8566bca1478c5475a74c3963d29188fa18aaa94dc736922f067fde763cc9702b1538f1e5f15b6e515b4cabf534d1120bcef107c586721fc86",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "3oRGOnhg",
+        "version": "1.2.3",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/3oRGOnhg/MoreJukeboxNoteblockVariants-1.2.3%2B1.21%28.1%29-Fabric.jar",
+        "sha512": "a00713602227304a052bd2e8795b9c0e06712613d0bf28a76c76fab0ffc98602e96b52ec647463709be34a69a08d5c24573cb2fd0ddc84e53856ee0aefc2c3c0",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
@@ -309,11 +378,30 @@
       "voice": {
         "id": "ZgaGmbtf",
         "version": "fabric-1.21.3-2.1.8",
-        "generation": 2,
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/ZgaGmbtf/plasmovoice-fabric-1.21.3-2.1.8.jar",
-        "sha512": "e3fc7c1b9412d995ad3d77fb53faf1e1682fe2fbabee084ccec9864a03698961996400834eb41abca0399b299f11d62a6bb04c568a4aa07bc85c92192c352658"
+        "sha512": "e3fc7c1b9412d995ad3d77fb53faf1e1682fe2fbabee084ccec9864a03698961996400834eb41abca0399b299f11d62a6bb04c568a4aa07bc85c92192c352658",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "Q1JBEoHS",
+        "version": "1.0.3",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/Q1JBEoHS/MoreJukeboxNoteblockVariants-1.0.3%2B1.21.3-Fabric.jar",
+        "sha512": "ba17b9bf5cb23c8295c131dd2757022d6664e30c46b474dc2a94c0c0651aeab1aa858cd23303876ff88c26f2d34e3d6f1a2af5a659bb03d0f6b51a2d0a41e4b4",
+        "projectId": "CLgavC7x",
+        "requires": [
+          {
+            "projectId": "7jzrCiK0",
+            "id": "4oqSVhwd",
+            "version": "1.2.11+1.21.4-Fabric",
+            "url": "https://cdn.modrinth.com/data/7jzrCiK0/versions/4oqSVhwd/Quad-1.2.11%2B1.21.4-Fabric.jar",
+            "sha512": "c67be7be7429a1ade0c1a4f3e27794b8083d054039cb2cea255ae7ca10e486cf04b9abf33d2b5566e0a8f2c485c1bbf76919725c19d7b6412671e79cec0cbda4"
+          }
+        ],
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
@@ -322,24 +410,53 @@
       "voice": {
         "id": "ZgaGmbtf",
         "version": "fabric-1.21.3-2.1.8",
-        "generation": 2,
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/ZgaGmbtf/plasmovoice-fabric-1.21.3-2.1.8.jar",
-        "sha512": "e3fc7c1b9412d995ad3d77fb53faf1e1682fe2fbabee084ccec9864a03698961996400834eb41abca0399b299f11d62a6bb04c568a4aa07bc85c92192c352658"
+        "sha512": "e3fc7c1b9412d995ad3d77fb53faf1e1682fe2fbabee084ccec9864a03698961996400834eb41abca0399b299f11d62a6bb04c568a4aa07bc85c92192c352658",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "Q1JBEoHS",
+        "version": "1.0.3",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/Q1JBEoHS/MoreJukeboxNoteblockVariants-1.0.3%2B1.21.3-Fabric.jar",
+        "sha512": "ba17b9bf5cb23c8295c131dd2757022d6664e30c46b474dc2a94c0c0651aeab1aa858cd23303876ff88c26f2d34e3d6f1a2af5a659bb03d0f6b51a2d0a41e4b4",
+        "projectId": "CLgavC7x",
+        "requires": [
+          {
+            "projectId": "7jzrCiK0",
+            "id": "pcrdo5Cr",
+            "version": "1.2.14+1.21.4-Fabric",
+            "url": "https://cdn.modrinth.com/data/7jzrCiK0/versions/pcrdo5Cr/quad-1.2.14%2B1.21.4-fabric.jar",
+            "sha512": "216b97854845b3814642b550d423f0b9a76b5c9bb20748c1e6b3518908a7e435e65f1f67f892209db07a3ec21177cd655c04c07a54d45eadf9166297e5db8493"
+          }
+        ],
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
       "minecraft": "1.21.4",
       "java": 21,
       "voice": {
-        "id": "zueqcgC8",
-        "version": "fabric-1.21.4-2.1.17",
-        "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/zueqcgC8/plasmovoice-fabric-1.21.4-2.1.17.jar",
-        "sha512": "6dc5b023fdb267429fbd7fd8e8832256b5ec7a77a3387668ef56721572bd6adfff450e8ab7bc2ef8da0babe85f7f9624dc68ef1994127e1059a5d089c0e5c9c2"
+        "id": "TmyHJJwh",
+        "version": "fabric-1.21.4-2.2.0",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/TmyHJJwh/plasmovoice-fabric-1.21.4-2.2.0.jar",
+        "sha512": "cf5e4575a663cf4f6d5fbeb895fbd20cd9cccc8875c33a0b17f7d14938d18ec33df44f020a86b0b4c023c098d94b348ac19db43101261022946e87c717101dc7",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "rvHLtUHO",
+        "version": "1.2.3",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/rvHLtUHO/MoreJukeboxNoteblockVariants-1.2.3%2B1.21.4-Fabric.jar",
+        "sha512": "547b1416ecc81cdae4654721878505ccc983705b54063f8148255ad25d89976bd8944927981189e0d0486b05c41ecda65188a679a736c477ea6b7535e3ae1c44",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
@@ -348,50 +465,90 @@
       "voice": {
         "id": "fzenktTg",
         "version": "fabric-1.21.5-2.1.8",
-        "generation": 2,
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/fzenktTg/plasmovoice-fabric-1.21.5-2.1.8.jar",
-        "sha512": "49500b8b72cc02dbfb6d60f17e08ee7862ba6b633974f9a6b29dc2294a56e77af1701e563b3faaf9d47aacb0307d5231b17de84c0f247615c2ba929aa15785ad"
+        "sha512": "49500b8b72cc02dbfb6d60f17e08ee7862ba6b633974f9a6b29dc2294a56e77af1701e563b3faaf9d47aacb0307d5231b17de84c0f247615c2ba929aa15785ad",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "vcAHfLZz",
+        "version": "1.2.3",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/vcAHfLZz/MoreJukeboxNoteblockVariants-1.2.3%2B1.21.5%28-11%29-Fabric.jar",
+        "sha512": "c7b9b72d8e268442b5bf475d77c8d66d58c31150fcf1a65b72bcf5389b8ba3185a131c61f721c9eedd0b4b406ab0b7ed2190342bd442a650bda977fb31de9fa7",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
       "minecraft": "1.21.6",
       "java": 21,
       "voice": {
-        "id": "FoUzQj6E",
-        "version": "fabric-1.21.6-2.1.17",
-        "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/FoUzQj6E/plasmovoice-fabric-1.21.6-2.1.17.jar",
-        "sha512": "fadcddaa8ffa9206027308c3075408b630fffc6e3b9f2bfc7ca0524042deb5f6207dd5a28800dd9af23bc5b7fbf119b2e53deae0b722455bc7c6d69534588334"
+        "id": "kB5M6L1C",
+        "version": "fabric-1.21.6-2.2.0",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/kB5M6L1C/plasmovoice-fabric-1.21.6-2.2.0.jar",
+        "sha512": "626c4eec8fe5c7ee281ee57bcaa2b61ae75bfaedbe98886cac6bd2c063f1ca7ccdc69e7afa067a997e9c01d5fd6b518cfddc76503bd864530c067e5dfea24161",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "vcAHfLZz",
+        "version": "1.2.3",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/vcAHfLZz/MoreJukeboxNoteblockVariants-1.2.3%2B1.21.5%28-11%29-Fabric.jar",
+        "sha512": "c7b9b72d8e268442b5bf475d77c8d66d58c31150fcf1a65b72bcf5389b8ba3185a131c61f721c9eedd0b4b406ab0b7ed2190342bd442a650bda977fb31de9fa7",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
       "minecraft": "1.21.7",
       "java": 21,
       "voice": {
-        "id": "FoUzQj6E",
-        "version": "fabric-1.21.6-2.1.17",
-        "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/FoUzQj6E/plasmovoice-fabric-1.21.6-2.1.17.jar",
-        "sha512": "fadcddaa8ffa9206027308c3075408b630fffc6e3b9f2bfc7ca0524042deb5f6207dd5a28800dd9af23bc5b7fbf119b2e53deae0b722455bc7c6d69534588334"
+        "id": "kB5M6L1C",
+        "version": "fabric-1.21.6-2.2.0",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/kB5M6L1C/plasmovoice-fabric-1.21.6-2.2.0.jar",
+        "sha512": "626c4eec8fe5c7ee281ee57bcaa2b61ae75bfaedbe98886cac6bd2c063f1ca7ccdc69e7afa067a997e9c01d5fd6b518cfddc76503bd864530c067e5dfea24161",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "vcAHfLZz",
+        "version": "1.2.3",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/vcAHfLZz/MoreJukeboxNoteblockVariants-1.2.3%2B1.21.5%28-11%29-Fabric.jar",
+        "sha512": "c7b9b72d8e268442b5bf475d77c8d66d58c31150fcf1a65b72bcf5389b8ba3185a131c61f721c9eedd0b4b406ab0b7ed2190342bd442a650bda977fb31de9fa7",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
       "minecraft": "1.21.8",
       "java": 21,
       "voice": {
-        "id": "FoUzQj6E",
-        "version": "fabric-1.21.6-2.1.17",
-        "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/FoUzQj6E/plasmovoice-fabric-1.21.6-2.1.17.jar",
-        "sha512": "fadcddaa8ffa9206027308c3075408b630fffc6e3b9f2bfc7ca0524042deb5f6207dd5a28800dd9af23bc5b7fbf119b2e53deae0b722455bc7c6d69534588334"
+        "id": "kB5M6L1C",
+        "version": "fabric-1.21.6-2.2.0",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/kB5M6L1C/plasmovoice-fabric-1.21.6-2.2.0.jar",
+        "sha512": "626c4eec8fe5c7ee281ee57bcaa2b61ae75bfaedbe98886cac6bd2c063f1ca7ccdc69e7afa067a997e9c01d5fd6b518cfddc76503bd864530c067e5dfea24161",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "vcAHfLZz",
+        "version": "1.2.3",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/vcAHfLZz/MoreJukeboxNoteblockVariants-1.2.3%2B1.21.5%28-11%29-Fabric.jar",
+        "sha512": "c7b9b72d8e268442b5bf475d77c8d66d58c31150fcf1a65b72bcf5389b8ba3185a131c61f721c9eedd0b4b406ab0b7ed2190342bd442a650bda977fb31de9fa7",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
@@ -400,11 +557,21 @@
       "voice": {
         "id": "W5v3VgoJ",
         "version": "fabric-1.21.9-2.1.8",
-        "generation": 2,
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/W5v3VgoJ/plasmovoice-fabric-1.21.9-2.1.8.jar",
-        "sha512": "1e9f2e423725d4357b84e42ad3ed4370a48345e40c61ffad12968509f0e4ea16f018673910da0e82cadb30823b4f2b29cf0d14cf890a3799888d782377f5a68c"
+        "sha512": "1e9f2e423725d4357b84e42ad3ed4370a48345e40c61ffad12968509f0e4ea16f018673910da0e82cadb30823b4f2b29cf0d14cf890a3799888d782377f5a68c",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "vcAHfLZz",
+        "version": "1.2.3",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/vcAHfLZz/MoreJukeboxNoteblockVariants-1.2.3%2B1.21.5%28-11%29-Fabric.jar",
+        "sha512": "c7b9b72d8e268442b5bf475d77c8d66d58c31150fcf1a65b72bcf5389b8ba3185a131c61f721c9eedd0b4b406ab0b7ed2190342bd442a650bda977fb31de9fa7",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
@@ -413,76 +580,136 @@
       "voice": {
         "id": "W5v3VgoJ",
         "version": "fabric-1.21.9-2.1.8",
-        "generation": 2,
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/W5v3VgoJ/plasmovoice-fabric-1.21.9-2.1.8.jar",
-        "sha512": "1e9f2e423725d4357b84e42ad3ed4370a48345e40c61ffad12968509f0e4ea16f018673910da0e82cadb30823b4f2b29cf0d14cf890a3799888d782377f5a68c"
+        "sha512": "1e9f2e423725d4357b84e42ad3ed4370a48345e40c61ffad12968509f0e4ea16f018673910da0e82cadb30823b4f2b29cf0d14cf890a3799888d782377f5a68c",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "vcAHfLZz",
+        "version": "1.2.3",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/vcAHfLZz/MoreJukeboxNoteblockVariants-1.2.3%2B1.21.5%28-11%29-Fabric.jar",
+        "sha512": "c7b9b72d8e268442b5bf475d77c8d66d58c31150fcf1a65b72bcf5389b8ba3185a131c61f721c9eedd0b4b406ab0b7ed2190342bd442a650bda977fb31de9fa7",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
       "minecraft": "1.21.11",
       "java": 21,
       "voice": {
-        "id": "eK4Sv4pO",
-        "version": "fabric-1.21.11-2.1.17",
-        "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/eK4Sv4pO/plasmovoice-fabric-1.21.11-2.1.17.jar",
-        "sha512": "a9d4d0f6a51d69b420656463225cca34ebac79982d514aca90ebef604ce850865579d47962043d1db78998c076d40d70cf965c54c392e93c71a9364bf7aa99f3"
+        "id": "7UH24tCF",
+        "version": "fabric-1.21.11-2.2.0",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/7UH24tCF/plasmovoice-fabric-1.21.11-2.2.0.jar",
+        "sha512": "9a59054aabdec9912f74be81a8330737a03f384458231e3b60459dac3dbaf659d409142972cbfd7eaf7de16c63696f976f0dcc3757ad8f28a751b2dace260eab",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "vcAHfLZz",
+        "version": "1.2.3",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/vcAHfLZz/MoreJukeboxNoteblockVariants-1.2.3%2B1.21.5%28-11%29-Fabric.jar",
+        "sha512": "c7b9b72d8e268442b5bf475d77c8d66d58c31150fcf1a65b72bcf5389b8ba3185a131c61f721c9eedd0b4b406ab0b7ed2190342bd442a650bda977fb31de9fa7",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
       "minecraft": "26.1",
       "java": 25,
       "voice": {
-        "id": "AWrwR3ci",
-        "version": "fabric-26.1-2.1.17",
-        "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/AWrwR3ci/plasmovoice-fabric-26.1-2.1.17.jar",
-        "sha512": "2c15ec6e2ffcf07ce09691152decdd2436051d6cd2eb629e8801a341572c2fe104d2bcfdebe40af1d998bb1e613b18a976e275529b81304d3ed0f7665375cf13"
+        "id": "IULLv9ZU",
+        "version": "fabric-26.1-2.2.0",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/IULLv9ZU/plasmovoice-fabric-26.1-2.2.0.jar",
+        "sha512": "7e701735ad842d1b4f745a11153c5960d3debc560919e84bf147894dfa68a4a7fadf23139bc5c028c7c9b3ab56d5246d38b10f97cc14aee87c91de856084d6b4",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "ViSGQrRK",
+        "version": "1.2.4",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/ViSGQrRK/MoreJukeboxNoteblockVariants-1.2.4%2B26.1%282%29-Fabric.jar",
+        "sha512": "f52d6701146de0e6f0ca5cfa77234efdb548eefe79f6594d0db788cb3336794b8e0dc29233f951229f4c5f9a1655e5d8aa3da73509529344e8ddd5e38974c667",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
       "minecraft": "26.1.1",
       "java": 25,
       "voice": {
-        "id": "AWrwR3ci",
-        "version": "fabric-26.1-2.1.17",
-        "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/AWrwR3ci/plasmovoice-fabric-26.1-2.1.17.jar",
-        "sha512": "2c15ec6e2ffcf07ce09691152decdd2436051d6cd2eb629e8801a341572c2fe104d2bcfdebe40af1d998bb1e613b18a976e275529b81304d3ed0f7665375cf13"
+        "id": "IULLv9ZU",
+        "version": "fabric-26.1-2.2.0",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/IULLv9ZU/plasmovoice-fabric-26.1-2.2.0.jar",
+        "sha512": "7e701735ad842d1b4f745a11153c5960d3debc560919e84bf147894dfa68a4a7fadf23139bc5c028c7c9b3ab56d5246d38b10f97cc14aee87c91de856084d6b4",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "ViSGQrRK",
+        "version": "1.2.4",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/ViSGQrRK/MoreJukeboxNoteblockVariants-1.2.4%2B26.1%282%29-Fabric.jar",
+        "sha512": "f52d6701146de0e6f0ca5cfa77234efdb548eefe79f6594d0db788cb3336794b8e0dc29233f951229f4c5f9a1655e5d8aa3da73509529344e8ddd5e38974c667",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
       "minecraft": "26.1.2",
       "java": 25,
       "voice": {
-        "id": "AWrwR3ci",
-        "version": "fabric-26.1-2.1.17",
-        "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/AWrwR3ci/plasmovoice-fabric-26.1-2.1.17.jar",
-        "sha512": "2c15ec6e2ffcf07ce09691152decdd2436051d6cd2eb629e8801a341572c2fe104d2bcfdebe40af1d998bb1e613b18a976e275529b81304d3ed0f7665375cf13"
+        "id": "IULLv9ZU",
+        "version": "fabric-26.1-2.2.0",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/IULLv9ZU/plasmovoice-fabric-26.1-2.2.0.jar",
+        "sha512": "7e701735ad842d1b4f745a11153c5960d3debc560919e84bf147894dfa68a4a7fadf23139bc5c028c7c9b3ab56d5246d38b10f97cc14aee87c91de856084d6b4",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "ViSGQrRK",
+        "version": "1.2.4",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/ViSGQrRK/MoreJukeboxNoteblockVariants-1.2.4%2B26.1%282%29-Fabric.jar",
+        "sha512": "f52d6701146de0e6f0ca5cfa77234efdb548eefe79f6594d0db788cb3336794b8e0dc29233f951229f4c5f9a1655e5d8aa3da73509529344e8ddd5e38974c667",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
       "minecraft": "26.2",
       "java": 25,
       "voice": {
-        "id": "lmQvyHuY",
-        "version": "fabric-26.2-2.1.17",
-        "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/lmQvyHuY/plasmovoice-fabric-26.2-2.1.17.jar",
-        "sha512": "653fb434622343ca3758f46ad6fac6de73120aeb5e842bc258170b2c66c44a146401bd487c9213926a4eecc34506a0978245f8b8ddd38d304cef49f231599c88"
+        "id": "fGa0X7hd",
+        "version": "fabric-26.2-2.2.0",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/fGa0X7hd/plasmovoice-fabric-26.2-2.2.0.jar",
+        "sha512": "774c3e6ae1f299bbb171a111ff82c0bacee7f180a5023d20223bb163d2749be3dc44a91f4daaaff6242b5f1b069b8504268ef52a2480e4081a746a88b766edfc",
+        "generation": 2
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9",
+      "moreJukeboxVariants": {
+        "id": "ViSGQrRK",
+        "version": "1.2.4",
+        "url": "https://cdn.modrinth.com/data/CLgavC7x/versions/ViSGQrRK/MoreJukeboxNoteblockVariants-1.2.4%2B26.1%282%29-Fabric.jar",
+        "sha512": "f52d6701146de0e6f0ca5cfa77234efdb548eefe79f6594d0db788cb3336794b8e0dc29233f951229f4c5f9a1655e5d8aa3da73509529344e8ddd5e38974c667",
+        "projectId": "CLgavC7x",
+        "modId": "quad-lolmjnv",
+        "jukeboxBlock": "quad-lolmjnv:acacia_jukebox"
+      }
     },
     {
       "platform": "fabric",
@@ -2355,6 +2582,34 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false
+    },
+    {
+      "platform": "fabric",
+      "minecraft": "26.4",
+      "java": 25,
+      "voice": {
+        "id": "YLuuqbp0",
+        "version": "fabric-26.4-2.2.0",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/YLuuqbp0/plasmovoice-fabric-26.4-2.2.0.jar",
+        "sha512": "3a4b7f6be385eaf6e75c811085db798fb73031ac160ce0eb435a05ecefcbd4ec765062894c4a75d09016fced3867b8089c99d0c5c8cf7905ff21535545cab5e2",
+        "generation": 2
+      },
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9"
+    },
+    {
+      "platform": "neoforge",
+      "minecraft": "26.4",
+      "java": 25,
+      "voice": {
+        "id": "R7qWJSjm",
+        "version": "neoforge-26.4-2.2.0",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/R7qWJSjm/plasmovoice-neoforge-26.4-2.2.0.jar",
+        "sha512": "fd5f03a1c2e02c54eff6503705805886ed00b6848af43d6676b1f380458dd3bde62e7f62046565567a846b81fd37d6d13389a6e31d6804f02d06e3bb03fdfff6",
+        "generation": 2
+      },
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.9"
     }
   ],
   "excluded": [
@@ -2797,6 +3052,32 @@
       "platform": "folia",
       "minecraft": "26.1.1",
       "reason": "No official server distribution"
+    },
+    {
+      "platform": "paper",
+      "minecraft": "26.4",
+      "reason": "No LazoDiscs 26.4 distribution for this platform"
+    },
+    {
+      "platform": "purpur",
+      "minecraft": "26.4",
+      "reason": "No LazoDiscs 26.4 distribution for this platform"
+    },
+    {
+      "platform": "spigot",
+      "minecraft": "26.4",
+      "reason": "No LazoDiscs 26.4 distribution for this platform"
+    },
+    {
+      "platform": "folia",
+      "minecraft": "26.4",
+      "reason": "No LazoDiscs 26.4 distribution for this platform"
+    },
+    {
+      "platform": "forge",
+      "minecraft": "26.4",
+      "reason": "No LazoDiscs 26.4 distribution for this platform"
     }
-  ]
+  ],
+  "latestRelease": "1.0.9"
 }

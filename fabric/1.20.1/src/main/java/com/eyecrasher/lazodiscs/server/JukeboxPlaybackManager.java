@@ -12,7 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.JukeboxBlock;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -105,11 +105,11 @@ public final class JukeboxPlaybackManager {
 
             var sourceRef = new java.util.concurrent.atomic.AtomicReference<PlayingVoiceSource>();
             var source =
-                    PlasmoVoiceBridge.INSTANCE.startStaticSource(
+                    PlasmoVoiceBridge.INSTANCE.startObservedStaticSource(
                             level,
                             pos,
                             disc,
-                            () -> finishAt(level, pos, sourceRef.get(), "track-ended"));
+                            completed -> finishAt(level, pos, sourceRef.get(), completed));
             sourceRef.set(source);
             active.put(
                     sourceKey,
@@ -132,7 +132,7 @@ public final class JukeboxPlaybackManager {
     }
 
     private void finishAt(
-            ServerLevel level, BlockPos pos, PlayingVoiceSource source, String reason) {
+            ServerLevel level, BlockPos pos, PlayingVoiceSource source, boolean completed) {
         SourceKey sourceKey = new SourceKey(level.dimension(), pos.immutable());
         ActiveJukeboxSource current = active.get(sourceKey);
         if (current == null || current.source() != source) {
@@ -143,7 +143,12 @@ public final class JukeboxPlaybackManager {
                     "Finished LazoDisc '{}' at {} ({})",
                     current.disc().title(),
                     pos.toShortString(),
-                    reason);
+                    completed ? "track-ended" : "playback-failed");
+            if (completed && level.hasChunkAt(pos) && isValidJukebox(level, pos)
+                    && level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukebox
+                    && current.disc().equals(DiscDataUtil.read(jukebox.getItem(0)).orElse(null))) {
+                start(level, pos, current.disc(), "track-loop");
+            }
         }
     }
 
@@ -275,7 +280,7 @@ public final class JukeboxPlaybackManager {
     }
 
     private boolean isValidJukebox(ServerLevel level, BlockPos pos) {
-        return level.getBlockState(pos).is(Blocks.JUKEBOX)
+        return level.getBlockState(pos).getBlock() instanceof JukeboxBlock
                 && level.getBlockEntity(pos) instanceof JukeboxBlockEntity;
     }
 }

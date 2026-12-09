@@ -1,0 +1,13 @@
+pluginManagement {
+    repositories {
+        maven {
+            url = 'https://maven.neoforged.net/releases'
+        }
+        maven {
+            url = 'https://repo.plasmoverse.com/releases'
+        }
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'LazoDiscs'

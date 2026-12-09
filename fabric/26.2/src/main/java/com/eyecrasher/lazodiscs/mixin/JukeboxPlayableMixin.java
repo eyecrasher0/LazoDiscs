@@ -18,7 +18,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.JukeboxPlayable;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.JukeboxBlock;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Optional;
 
-@Mixin(JukeboxPlayable.class)
+@Mixin(value = JukeboxPlayable.class, priority = 1100)
 public abstract class JukeboxPlayableMixin {
 
     @Inject(method = "tryInsertIntoJukebox", at = @At("HEAD"), cancellable = true, require = 1)
@@ -50,7 +49,7 @@ public abstract class JukeboxPlayableMixin {
 
         BlockState state = level.getBlockState(pos);
 
-        if (!state.is(Blocks.JUKEBOX) || state.getValue(JukeboxBlock.HAS_RECORD)) {
+        if (!(state.getBlock() instanceof JukeboxBlock) || state.getValue(JukeboxBlock.HAS_RECORD)) {
 
             return;
         }

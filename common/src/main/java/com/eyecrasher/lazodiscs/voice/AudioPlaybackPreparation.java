@@ -10,6 +10,8 @@ import com.sedmelluq.discord.lavaplayer.track.InternalAudioTrack;
 import com.sedmelluq.discord.lavaplayer.track.playback.AudioTrackExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
 /** Prepares a decoder before handing a cancellable playback to a source. */
@@ -22,15 +24,30 @@ public final class AudioPlaybackPreparation {
     }
 
     public static void start(AudioPlayer player, AudioTrack track, Consumer<FriendlyException> playbackFailure,
-                             java.util.function.BooleanSupplier cancelled) throws InterruptedException {
+                             BooleanSupplier cancelled) throws InterruptedException {
+        prepare(player, track, playbackFailure, cancelled, null);
+    }
+
+    public static BooleanSupplier startObserved(AudioPlayer player, AudioTrack track,
+                                                Consumer<FriendlyException> playbackFailure,
+                                                BooleanSupplier cancelled) throws InterruptedException {
+        AtomicBoolean completed = new AtomicBoolean();
+        prepare(player, track, playbackFailure, cancelled, completed);
+        return completed::get;
+    }
+
+    private static void prepare(AudioPlayer player, AudioTrack track, Consumer<FriendlyException> playbackFailure,
+                                BooleanSupplier cancelled, AtomicBoolean completed) throws InterruptedException {
         Object gate = new Object();
         FriendlyException[] failure = {null};
         boolean[] ready = {false};
         AudioEventAdapter listener = new AudioEventAdapter() {
             @Override public void onTrackEnd(AudioPlayer source, AudioTrack ended, AudioTrackEndReason reason) {
-                if (!PlaybackProbe.ENABLED || reason != AudioTrackEndReason.FINISHED) return;
+                if (ended != track || reason != AudioTrackEndReason.FINISHED) return;
                 synchronized (gate) {
-                    if (failure[0] == null) PlaybackProbe.completed(ended);
+                    if (failure[0] != null) return;
+                    if (completed != null) completed.set(true);
+                    if (PlaybackProbe.ENABLED) PlaybackProbe.completed(ended);
                 }
             }
 
@@ -87,7 +104,7 @@ public final class AudioPlaybackPreparation {
             if (!prepared || interrupted) {
                 player.removeListener(listener);
                 player.destroy();
-            } else if (playbackFailure == null && !PlaybackProbe.ENABLED) {
+            } else if (playbackFailure == null && completed == null && !PlaybackProbe.ENABLED) {
                 player.removeListener(listener);
             }
         }

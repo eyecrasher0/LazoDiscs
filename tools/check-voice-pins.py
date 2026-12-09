@@ -43,8 +43,14 @@ def audit(manifest, policy, versions):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--release', help='Check only targets built for this LazoDiscs release')
     args = parser.parse_args()
     manifest = json.loads((ROOT / 'compatibility.json').read_text())
+    if args.release:
+        manifest['entries'] = [row for row in manifest['entries']
+                               if row.get('lazodiscsRelease', manifest['release']) == args.release]
+        if not manifest['entries']:
+            parser.error('No matching release target')
     policy = json.loads((ROOT / 'compatibility-policy.json').read_text())['voiceOverrides']
     request = urllib.request.Request('https://api.modrinth.com/v2/project/1bZhdhsH/version',
                                      headers={'User-Agent': 'LazoDiscs/1.0.8 compatibility audit'})

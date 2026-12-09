@@ -1,6 +1,7 @@
 package com.eyecrasher.lazodiscs.event;
 
 import com.eyecrasher.lazodiscs.LazoDiscs;
+import com.eyecrasher.lazodiscs.access.LazoDiscJukeboxAccess;
 import com.eyecrasher.lazodiscs.compat.sophisticatedbackpacks.LazoDiscsDiscHandler;
 import com.eyecrasher.lazodiscs.data.DiscDataUtil;
 import com.eyecrasher.lazodiscs.server.SourceKey;
@@ -11,9 +12,9 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
+import net.minecraft.world.level.block.JukeboxBlock;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -26,7 +27,7 @@ public final class JukeboxEvents {
     public static void register() {
         PlayerBlockBreakEvents.AFTER.register(
                 (world, player, pos, state, blockEntity) -> {
-                    if (world instanceof ServerLevel level && state.is(Blocks.JUKEBOX)) {
+                    if (world instanceof ServerLevel level && (state.getBlock() instanceof JukeboxBlock)) {
                         LazoDiscs.playback().stopAt(level, pos, "block-break");
                     }
                 });
@@ -34,11 +35,12 @@ public final class JukeboxEvents {
         ServerChunkEvents.CHUNK_LOAD.register(
                 (level, chunk) -> {
                     for (var blockEntity : chunk.getBlockEntities().values()) {
-                        if (blockEntity instanceof JukeboxBlockEntity jukebox
+                        if (blockEntity instanceof LazoDiscJukeboxAccess
+                                && blockEntity instanceof Container jukebox
                                 && DiscDataUtil.hasCustomDisc(jukebox.getItem(0))) {
                             pendingResyncs.put(
                                     new SourceKey(
-                                            level.dimension(), jukebox.getBlockPos().immutable()),
+                                            level.dimension(), blockEntity.getBlockPos().immutable()),
                                     level);
                         }
                     }

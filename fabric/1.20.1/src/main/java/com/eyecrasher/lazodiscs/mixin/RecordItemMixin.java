@@ -18,7 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.RecordItem;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.JukeboxBlock;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Optional;
 
-@Mixin(RecordItem.class)
+@Mixin(value = RecordItem.class, priority = 1100)
 public abstract class RecordItemMixin {
 
     /**
@@ -56,7 +55,7 @@ public abstract class RecordItemMixin {
 
         BlockState blockstate = level.getBlockState(pos);
 
-        if (!blockstate.is(Blocks.JUKEBOX) || blockstate.getValue(JukeboxBlock.HAS_RECORD)) {
+        if (!(blockstate.getBlock() instanceof JukeboxBlock) || blockstate.getValue(JukeboxBlock.HAS_RECORD)) {
             return;
         }
 

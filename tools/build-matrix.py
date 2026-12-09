@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the exact advertised mod/plugin artifacts and keep a hash-bound result ledger."""
-import argparse,concurrent.futures,contextlib,fcntl,hashlib,json,os,shutil,subprocess,tempfile,time
+import argparse,concurrent.futures,contextlib,fcntl,hashlib,json,os,re,shutil,subprocess,tempfile,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def inputs_digest(module, platform):
@@ -19,6 +19,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--platform',nargs='+',default=['fabric','forge','neoforge','paper','bukkit','legacy-client'])
     parser.add_argument('--versions',nargs='+')
+    parser.add_argument('--release',help='Only build artifacts belonging to this LazoDiscs release')
     parser.add_argument('--jobs',type=int,default=2,choices=range(1,5))
     parser.add_argument('--output-root',type=Path,default=ROOT/'build-matrix')
     parser.add_argument('--resume',action='store_true',help='Reuse only artifacts whose source fingerprint and JAR hash still match')
@@ -30,15 +31,20 @@ def main():
     for mc in json.loads((ROOT/'paper/targets.json').read_text()):targets.append(('paper',mc,ROOT/'paper/26.3'))
     targets.append(('bukkit','26.3',ROOT/'bukkit/26.3'))
     targets.extend(('legacy-client',p.name,p) for p in sorted((ROOT/'legacy-client').iterdir()) if (p/'build.gradle').exists())
-    targets=[t for t in targets if t[0] in args.platform and (args.versions is None or t[1] in args.versions)]
+    releases={(r['platform'],r['minecraft']):r.get('lazodiscsRelease',manifest['release']) for r in manifest['entries']}
+    targets=[t for t in targets if t[0] in args.platform and (args.versions is None or t[1] in args.versions)
+             and (args.release is None or releases.get(t[:2],manifest['release'])==args.release)]
     if not targets:raise SystemExit('No matching release target')
     results=[];logs=output/'logs'/'build';logs.mkdir(parents=True,exist_ok=True)
-    def artifact_for(platform,mc):
+    def artifact_for(platform,mc,module):
         if platform=='legacy-client':
             loader=mc.split('-')[0]
             client_mc='1.16.5' if mc.endswith('1.16.5') else '1.19-1.19.1'
             name=f'lazodiscs-voice1-client-{loader}-1.0.8+{client_mc}.jar'
         elif platform=='bukkit': name='lazodiscs-bukkit-1.0.8.jar'
+        elif platform in ('fabric','forge','neoforge'):
+            version=re.search(r"^version = '([^']+)'", (module/'build.gradle').read_text(), re.M)[1]
+            name=f'lazodiscs-{platform}-{version}.jar'
         else: name=f'lazodiscs-{platform}-1.0.8+{mc}.jar'
         return output/platform/mc/'libs'/name
     def stage(artifact,digest):
@@ -57,7 +63,7 @@ def main():
         platform,mc,module=target;row={'platform':platform,'minecraft':mc};start=time.monotonic()
         fingerprint=inputs_digest(module,platform);row['build_inputs_sha256']=fingerprint
         result=output/'results'/'build'/platform/(mc+'.json')
-        artifact=artifact_for(platform,mc)
+        artifact=artifact_for(platform,mc,module)
         fixture=artifact.with_name(f'lazodiscs-{platform}-integration.jar') if platform in ['bukkit','paper'] else None
         if args.resume and result.exists():
             prior=json.loads(result.read_text())
