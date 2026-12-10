@@ -90,9 +90,10 @@ def main():
         pv=run/'config/plasmovoice';pv.mkdir(exist_ok=True);(pv/'server.toml').write_text('[host]\nip = "127.0.0.1"\nport = 0\n')
     requested=[];cold_requested=threading.Event();cold_release=threading.Event();cold_responses=[]
     cancelled_requested=threading.Event();cancelled_release=threading.Event();cancelled_responses=[]
+    hopper_requested=threading.Event();hopper_release=threading.Event()
     cold_disc=str(uuid.uuid4());cancelled_disc=str(uuid.uuid4())
     playlist=mc=='26.4'
-    test_hopper=variant and mc in ('1.20.4','1.20.6','1.21.2','1.21.3')
+    test_hopper=bool(variant)
     positive_paths=['/first.wav','/second.wav','/short.wav']
     if playlist:positive_paths.extend(('/playlistA.wav','/playlistB.wav','/playlistLoop.wav','/nativeHopper.wav'))
     if test_hopper:positive_paths.append('/hopper.wav')
@@ -117,6 +118,11 @@ def main():
             path=self.path
             if path in ('/short.wav','/hopper.wav','/playlistLoop.wav'):
                 self.audio=short_wav.getvalue()
+            if path in ('/hopper.wav','/nativeHopper.wav'):
+                hopper_requested.set()
+                if not hopper_release.wait(20):
+                    self.send_error(504)
+                    return
             if path=='/cancelled.wav':
                 cancelled_requested.set()
                 if not cancelled_release.wait(30):
@@ -236,6 +242,28 @@ def main():
             while time.monotonic()<settle:
                 assert_clean_playback();assert_retired_playback();time.sleep(.05)
             assert_retired_playback()
+        def require_hopper_transfer(x,block,path,timecode):
+            send(f'setblock {x} 79 0 minecraft:hopper')
+            send(f'setblock {x} 80 0 {block}')
+            send(f'setblock {x} 81 0 minecraft:hopper[facing=down]')
+            send(f'item replace block {x} 81 0 container.0 with '+disc_item(path))
+            wait_for(hopper_requested.is_set,30,'Recording passed through the jukebox before its load began')
+            time.sleep(.55)
+            hopper_release.set()
+            wait_for(lambda:completed.get(path)==[timecode],30,
+                     'The output hopper removed the recording before the audio finished')
+            marker='LazoDiscs-hopper-'+uuid.uuid4().hex
+            pending_barriers.append(marker)
+            exact_disc=recording(path,playback_discs[path])
+            command=(f'execute if data block {x} 79 0 Items[{exact_disc}] '
+                     f'unless data block {x} 80 0 RecordItem run say '+marker)
+            deadline=time.monotonic()+5
+            while marker not in observed_barriers and time.monotonic()<deadline:
+                send(command)
+                time.sleep(.25)
+            wait_for(lambda:marker in observed_barriers,1,
+                     'The output hopper did not receive the complete original recording')
+
         send('forceload add 0 0')
         time.sleep(1)
         send('setblock 0 80 0 '+jukebox)
@@ -250,14 +278,7 @@ def main():
         require_playback('/short.wav',980,short_repeats)
         send('data modify block 0 80 0 RecordItem set value {}')
         if test_hopper:
-            send('setblock 4 80 0 '+jukebox)
-            send('setblock 4 81 0 minecraft:hopper[facing=down]')
-            send('item replace block 4 81 0 container.0 with '+disc_item('/hopper.wav'))
-            wait_for(lambda:completed.get('/hopper.wav')==[980,980],30,
-                     'Hopper-inserted recording did not complete twice')
-            send('setblock 4 79 0 minecraft:hopper')
-            disc=playback_discs['/hopper.wav']
-            wait_for(lambda:disc in retired_discs,10,'Hopper extraction did not empty the variant jukebox')
+            require_hopper_transfer(4,jukebox,'/hopper.wav',980)
         if playlist:
             send('setblock 3 81 0 minecraft:chest')
             for slot,path in enumerate(('/playlistA.wav','/playlistB.wav')):
@@ -273,27 +294,13 @@ def main():
             wait_for(lambda:completed.get('/playlistLoop.wav')==[980,980],10,
                      'A recording did not replay with its empty native playlist chest')
             send('setblock 6 80 0 minecraft:air')
-            send('setblock 8 79 0 minecraft:hopper')
-            send('setblock 8 80 0 minecraft:jukebox')
-            send('setblock 8 81 0 minecraft:hopper[facing=down]')
-            send('item replace block 8 81 0 container.0 with '+disc_item('/nativeHopper.wav'))
-            wait_for(lambda:completed.get('/nativeHopper.wav')==[expected_timecode],12,
-                     'The powered jukebox failed to hold its recording until EOF')
-            marker='LazoDiscs-hopper-'+uuid.uuid4().hex
-            pending_barriers.append(marker)
-            command=('execute if data block 8 79 0 Items[{id:"minecraft:music_disc_cat"}] run say '+marker)
-            deadline=time.monotonic()+4
-            while marker not in observed_barriers and time.monotonic()<deadline:
-                send(command)
-                time.sleep(.25)
-            wait_for(lambda:marker in observed_barriers,1,
-                     'The output hopper did not receive the disc after natural completion')
+            require_hopper_transfer(8,'minecraft:jukebox','/nativeHopper.wav',expected_timecode)
         send('data get block 0 80 0');time.sleep(2);send('stop')
         code=process.wait(timeout=60);reader.join(timeout=5)
         if code:raise RuntimeError(f'Mod server exited {code}: {log}')
         assert_clean_playback();assert_retired_playback()
         expected_completed={'/first.wav':[expected_timecode],'/second.wav':[expected_timecode],'/short.wav':[980]*short_repeats}
-        if test_hopper:expected_completed['/hopper.wav']=[980,980]
+        if test_hopper:expected_completed['/hopper.wav']=[980]
         if playlist:
             expected_completed.update({p:[expected_timecode] for p in ('/playlistA.wav','/playlistB.wav')})
             expected_completed['/playlistLoop.wav']=[980,980]
@@ -312,7 +319,7 @@ def main():
                 'scope':'Real loader startup, observed cancellation of held HTTP requests, natural track completion, source and audio frame probes, applicable jukebox loop, hopper and playlist controls, and clean shutdown'}
         (folder/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
     finally:
-        cold_release.set();cancelled_release.set()
+        cold_release.set();cancelled_release.set();hopper_release.set()
         if process is not None and process.poll() is None:
             process.terminate()
             try:process.wait(timeout=15)

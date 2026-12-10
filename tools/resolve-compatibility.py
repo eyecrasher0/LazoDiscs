@@ -13,12 +13,7 @@ def read(url):
     with urllib.request.urlopen(request,timeout=45) as response:return json.load(response)
 def resolve():
     manifest_path=ROOT/'compatibility.json'
-    previous={'release':'1.0.8','entries':[],'excluded':[]}
-    try:
-        previous.update(json.loads(manifest_path.read_text()))
-    except (FileNotFoundError,json.JSONDecodeError):
-        # Rebuild an absent or damaged snapshot only when all upstream checks succeed.
-        pass
+    previous=json.loads(manifest_path.read_text())
     minecraft_versions=previous.get('requestedMinecraftVersions',MC)
     previous_entries={(row['platform'],row['minecraft']):row for row in previous['entries']}
     release_exclusions={(row['platform'],row['minecraft']):row for row in previous['excluded']

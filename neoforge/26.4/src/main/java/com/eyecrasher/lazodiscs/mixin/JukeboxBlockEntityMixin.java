@@ -19,11 +19,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(JukeboxBlockEntity.class)
 public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
     @Unique private boolean lazodiscs$recordingFailed;
+    @Unique private boolean lazodiscs$playerInsertion;
 
     @Override
     public boolean lazodiscs$recordingFailed() {
@@ -64,22 +64,16 @@ public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
     private void lazodiscs$setTheItem(ItemStack stack, CallbackInfo ci) {
         lazodiscs$recordingFailed = false;
         JukeboxBlockEntity self = (JukeboxBlockEntity) (Object) this;
-        lazodiscs$changed(self.getTheItem(), "setTheItem");
+        if (lazodiscs$playerInsertion && self.getLevel() instanceof ServerLevel level) {
+            LazoDiscs.playback().onPlayerInserted(level, self.getBlockPos(), self.getTheItem());
+        } else {
+            lazodiscs$changed(self.getTheItem(), "setTheItem");
+        }
     }
 
     @Inject(method = "popOutTheItem", at = @At("HEAD"))
     private void lazodiscs$popOutTheItem(CallbackInfo ci) {
         lazodiscs$stop("popOutTheItem");
-    }
-
-    // ContainerSingleItem's inherited removal helpers delegate here.
-    // A no-op removal must not stop or rewind an already-playing custom disc.
-    @Inject(method = "splitTheItem", at = @At("RETURN"))
-    private void lazodiscs$splitTheItem(int count, CallbackInfoReturnable<ItemStack> cir) {
-        if (!cir.getReturnValue().isEmpty()) {
-            JukeboxBlockEntity self = (JukeboxBlockEntity) (Object) this;
-            lazodiscs$changed(self.getTheItem(), "splitTheItem");
-        }
     }
 
     @Inject(method = "loadAdditional", at = @At("RETURN"))
@@ -129,6 +123,11 @@ public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
     @Unique
     public void lazodiscs$setLazoDiscItem(ItemStack stack) {
         JukeboxBlockEntity self = (JukeboxBlockEntity) (Object) this;
-        self.setTheItem(stack.copyWithCount(1));
+        lazodiscs$playerInsertion = true;
+        try {
+            self.setTheItem(stack.copyWithCount(1));
+        } finally {
+            lazodiscs$playerInsertion = false;
+        }
     }
 }

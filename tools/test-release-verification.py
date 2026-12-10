@@ -188,7 +188,13 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
                     return build_response
                 raise AssertionError(url)
 
-            previous = b'previous complete release manifest'
+            previous = b'{"release":"1.0.8","entries":[],"excluded":[]}'
+            malformed = b'{"release":'
+            manifest.write_bytes(malformed)
+            with patch.object(resolver, 'read', side_effect=AssertionError("Read upstream with an invalid manifest")):
+                with self.assertRaises(json.JSONDecodeError):
+                    resolver.resolve()
+            self.assertEqual(malformed, manifest.read_bytes())
             manifest.write_bytes(previous)
             with patch.object(resolver, 'read', read), contextlib.redirect_stdout(io.StringIO()):
                 for failure in (URLError('transport timeout'), HTTPError('fixture', 500, 'temporary', None, None),

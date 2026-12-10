@@ -85,7 +85,7 @@ public abstract class RecordItemMixin {
             jukebox.lazodiscs$setLazoDiscItem(record);
             if (level instanceof ServerLevel serverLevel) {
                 LazoDiscs.playback()
-                        .onJukeboxItemChanged(serverLevel, pos, record, "lazodiscsInsert");
+                        .onPlayerInserted(serverLevel, pos, record);
             }
             level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, blockstate));
 

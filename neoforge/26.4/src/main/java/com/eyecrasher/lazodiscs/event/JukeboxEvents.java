@@ -5,17 +5,14 @@ import com.eyecrasher.lazodiscs.compat.sophisticatedbackpacks.LazoDiscsDiscHandl
 import com.eyecrasher.lazodiscs.data.DiscDataUtil;
 import com.eyecrasher.lazodiscs.voice.PlasmoVoiceBridge;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -34,15 +31,6 @@ public final class JukeboxEvents {
         synchronized (pendingResyncs) {
             pendingResyncs.clear();
             resyncServer = event.getServer();
-        }
-    }
-
-    @SubscribeEvent
-    public static void onBlockBreak(BreakBlockEvent event) {
-        if (!(event.getLevel() instanceof ServerLevel level)) return;
-        BlockPos pos = event.getPos();
-        if (event.getState().is(Blocks.JUKEBOX)) {
-            LazoDiscs.playback().stopAt(level, pos, "block-break");
         }
     }
 

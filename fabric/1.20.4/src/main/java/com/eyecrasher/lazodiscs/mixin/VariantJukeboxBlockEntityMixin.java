@@ -7,6 +7,7 @@ import com.eyecrasher.lazodiscs.data.DiscDataUtil;
 import de.pnku.mjnv.block.MoreJukeboxVariantBlockEntity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.JukeboxBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -23,6 +24,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(MoreJukeboxVariantBlockEntity.class)
 public abstract class VariantJukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
+    @Inject(method = "canTakeItem", at = @At("HEAD"), cancellable = true, require = 1)
+    private void lazodiscs$holdPlayingDisc(
+            Container target, int slot, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        BlockEntity jukebox = (BlockEntity) (Object) this;
+        if (jukebox.getLevel() instanceof ServerLevel level
+                && DiscDataUtil.hasCustomDisc(stack)
+                && LazoDiscs.playback().isPlayingAt(level, jukebox.getBlockPos())) {
+            cir.setReturnValue(false);
+        }
+    }
+
     @Shadow(remap = false)
     public abstract void setRecordWithoutPlaying(ItemStack stack);
 

@@ -2,12 +2,15 @@ package com.eyecrasher.lazodiscs.mixin;
 
 import com.eyecrasher.lazodiscs.LazoDiscs;
 import com.eyecrasher.lazodiscs.access.LazoDiscJukeboxAccess;
+import com.eyecrasher.lazodiscs.data.DiscDataUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.JukeboxBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -18,9 +21,38 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(JukeboxBlockEntity.class)
 public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
+    @Override
+    public void lazodiscs$clearCarrier() {
+        JukeboxBlockEntity jukebox = (JukeboxBlockEntity) (Object) this;
+        if (jukebox.getLevel() instanceof ServerLevel level) {
+            jukebox.getSongPlayer().stop(level, jukebox.getBlockState());
+        }
+    }
+
+    @Inject(method = "setTheItem", at = @At("HEAD"), cancellable = true, require = 1)
+    private void lazodiscs$insertWithoutCarrier(ItemStack stack, CallbackInfo ci) {
+        JukeboxBlockEntity jukebox = (JukeboxBlockEntity) (Object) this;
+        if (!(jukebox.getLevel() instanceof ServerLevel) || !DiscDataUtil.hasCustomDisc(stack)) return;
+        lazodiscs$setLazoDiscItem(stack);
+        lazodiscs$changed(jukebox.getItem(0), "silent-insertion");
+        ci.cancel();
+    }
+
+    @Inject(method = "canTakeItem", at = @At("HEAD"), cancellable = true, require = 1)
+    private void lazodiscs$holdPlayingDisc(
+            Container target, int slot, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        BlockEntity jukebox = (BlockEntity) (Object) this;
+        if (jukebox.getLevel() instanceof ServerLevel level
+                && DiscDataUtil.hasCustomDisc(stack)
+                && LazoDiscs.playback().isPlayingAt(level, jukebox.getBlockPos())) {
+            cir.setReturnValue(false);
+        }
+    }
+
 
     @Shadow private ItemStack item;
 

@@ -30,6 +30,15 @@ public final class JukeboxPlaybackManager {
 
     public void onJukeboxItemChanged(
             ServerLevel level, BlockPos pos, ItemStack newStack, String reason) {
+        onJukeboxItemChanged(level, pos, newStack, reason, false);
+    }
+
+    public void onPlayerInserted(ServerLevel level, BlockPos pos, ItemStack newStack) {
+        onJukeboxItemChanged(level, pos, newStack, "lazodiscsInsert", true);
+    }
+
+    private void onJukeboxItemChanged(
+            ServerLevel level, BlockPos pos, ItemStack newStack, String reason, boolean playerAuthorized) {
         ActiveJukeboxSource retired = retireAt(level, pos, reason + ":before-change");
         if (retired != null && newStack.isEmpty()) {
             // Setter callbacks run after vanilla has stored the new item.
@@ -40,7 +49,11 @@ public final class JukeboxPlaybackManager {
                 .ifPresent(
                         disc -> {
                             if (!isValidJukebox(level, pos)) return;
-                            start(level, pos, disc, reason);
+                            if (playerAuthorized) {
+                                startPlayback(level, pos, disc, reason);
+                            } else {
+                                start(level, pos, disc, reason);
+                            }
                         });
     }
 
@@ -62,6 +75,21 @@ public final class JukeboxPlaybackManager {
     }
 
     public void start(ServerLevel level, BlockPos pos, CustomDiscData disc, String reason) {
+        if (LazoDiscsConfig.REQUIRE_PERMISSION_FOR_PLAY.get()) {
+            if (!isPlayingAt(level, pos)) {
+                stopRecordedSong(level, pos);
+                VanillaRecordStopper.stopAt(level, pos);
+            }
+            return;
+        }
+        startPlayback(level, pos, disc, reason);
+    }
+
+    public boolean isPlayingAt(ServerLevel level, BlockPos pos) {
+        return active.containsKey(new SourceKey(level.dimension(), pos));
+    }
+
+    private void startPlayback(ServerLevel level, BlockPos pos, CustomDiscData disc, String reason) {
         SourceKey sourceKey = new SourceKey(level.dimension(), pos.immutable());
         ActiveJukeboxSource existing = active.get(sourceKey);
 
@@ -154,12 +182,13 @@ public final class JukeboxPlaybackManager {
                     completed ? "track-ended" : "playback-failed");
             if (level.hasChunkAt(pos) && isValidJukebox(level, pos)
                     && level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukebox
-                    && current.disc().equals(DiscDataUtil.read(jukebox.getTheItem()).orElse(null))) {
-                if (completed && JukeboxBlockEntity.isInPlaylistMode(level, pos)
+                    && DiscDataUtil.read(jukebox.getTheItem()).filter(disc -> disc.id().equals(current.disc().id())).isPresent()) {
+                boolean allowAutomaticPlayback = !LazoDiscsConfig.REQUIRE_PERMISSION_FOR_PLAY.get();
+                if (completed && allowAutomaticPlayback && JukeboxBlockEntity.isInPlaylistMode(level, pos)
                         && jukebox instanceof LazoDiscJukeboxAccess access) {
                     access.lazodiscs$advancePlaylist(true);
                 } else {
-                    stopRecordedSong(level, jukebox, !completed);
+                    stopRecordedSong(level, jukebox, !completed || !allowAutomaticPlayback);
                 }
             }
         }
