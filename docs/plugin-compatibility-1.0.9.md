@@ -1,9 +1,9 @@
-# LazoDiscs 1.0.10 plugin compatibility
+# LazoDiscs 1.0.9 plugin compatibility
 
 The table links the compatible stable server build of Plasmo Voice for each plugin target, checked on 2026-12-11. An em dash marks an unsupported combination.
 
-- **Paper** uses the native `lazodiscs-paper-1.0.10+<minecraft>.jar` where listed in the [native Paper guide](../paper/README.md#supported-targets). Keep the native plugin when upgrading an existing native Paper installation.
-- **Spigot, Purpur, Folia and other Paper versions in the table** use `lazodiscs-bukkit-1.0.10.jar`. Install one LazoDiscs file in `plugins/`.
+- **Paper** uses the native `lazodiscs-paper-1.0.9+<minecraft>.jar` where listed in the [native Paper guide](../paper/README.md#supported-targets). Keep the native plugin when upgrading an existing native Paper installation.
+- **Spigot, Purpur, Folia and other Paper versions in the table** use `lazodiscs-bukkit-1.0.9.jar`. Install one LazoDiscs file in `plugins/`.
 - **Plasmo Voice 2** requires only the matching Plasmo Voice client mod. **Voice 1** listeners also use the client mod or 1.0.8 Voice 1 helper for their Minecraft version. [Voice 1 client files and setup](compatibility-1.0.8.md#choosing-the-lazodiscs-file).
 
 Paper 26.4 uses Java 25 and was tested on Paper Alpha build 64 with Plasmo Voice 2.2.0. Place a single chest directly above the jukebox to play its discs in order. When a recording finishes, the jukebox swaps discs or repeats the current one if the chest is empty.

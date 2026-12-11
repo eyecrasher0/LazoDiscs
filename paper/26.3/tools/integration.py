@@ -122,7 +122,7 @@ def main():
     url, digest = (voice["url"], voice["sha512"]) if args.plasmo == "stable" else VOICE_BETA_263
     download(url, cache / f"pv-{args.plasmo}.jar", "sha512", digest)
     directory = args.output_root.resolve() / "paper" / args.minecraft if args.output_root else MODULE / "build" / args.minecraft
-    release = directory / f"libs/lazodiscs-paper-1.0.10+{args.minecraft}.jar"
+    release = directory / f"libs/lazodiscs-paper-1.0.9+{args.minecraft}.jar"
     fixture = directory / "libs/lazodiscs-paper-integration.jar"
     if not release.is_file() or not fixture.is_file():
         raise RuntimeError("Run ./gradlew build integrationPlugin first")

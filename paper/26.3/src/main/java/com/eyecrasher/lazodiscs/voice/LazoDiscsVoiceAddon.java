@@ -35,7 +35,7 @@ import java.util.function.Consumer;
 @Addon(
         id = "lazodiscs",
         name = "LazoDiscs",
-        version = "1.0.10",
+        version = "1.0.9",
         authors = {"EyeCrasher"})
 public final class LazoDiscsVoiceAddon implements AddonInitializer {
     private final YoutubeLoginLogFilter youtubeLoginLogs = new YoutubeLoginLogFilter(message -> LazoDiscs.LOGGER.warn("{}", message));

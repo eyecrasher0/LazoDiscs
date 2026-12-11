@@ -19,4 +19,4 @@ On these Fabric builds, a recording repeats after it finishes while the same dis
 
 When `requirePermissionForPlay` is enabled, an authorized player must insert a recorded disc to start playback. Automation can still move recordings and play ordinary Minecraft music discs. In Minecraft 26.4, SophisticatedCore jukebox upgrades play recordings only when this setting is disabled. Automatic recording playback and repeat are enabled with the default setting.
 
-The [1.0.8 compatibility guide](compatibility-1.0.8.md) covers the other existing targets.
+The [1.0.9 plugin guide](plugin-compatibility-1.0.9.md) covers Paper, Spigot, Purpur and Folia. The [1.0.8 compatibility guide](compatibility-1.0.8.md) covers the other existing mod targets.

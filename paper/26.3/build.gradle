@@ -12,7 +12,7 @@ def legacyTarget = !minecraftTarget.startsWith('26.') && (
 def useSongDatapack = !legacyTarget && !(minecraftTarget in ['26.3', '26.4'])
 def descriptorApi = javaTarget < 21 ? minecraftTarget.tokenize('.').take(2).join('.') : minecraftTarget
 def paperApi = targets[minecraftTarget].api
-version = "1.0.10+${minecraftTarget}"
+version = "1.0.9+${minecraftTarget}"
 layout.buildDirectory = layout.projectDirectory.dir("build/${minecraftTarget}")
 group = 'com.eyecrasher'
 

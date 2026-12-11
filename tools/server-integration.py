@@ -35,7 +35,7 @@ def main():
     voice = entry['voice']; voice_jar = args.work_root.resolve()/'.voice'/(voice['sha512']+'.jar')
     voice_jar.parent.mkdir(parents=True,exist_ok=True)
     fixture_module.download(voice['url'], voice_jar, 'sha512', voice['sha512'])
-    release = args.output_root.resolve()/'bukkit/26.3/libs/lazodiscs-bukkit-1.0.10.jar'
+    release = args.output_root.resolve()/'bukkit/26.3/libs/lazodiscs-bukkit-1.0.9.jar'
     fixture = release.with_name('lazodiscs-bukkit-integration.jar')
     if not release.is_file() or not fixture.is_file(): raise RuntimeError('Build the Bukkit release and integrationPlugin first')
     fast_root=os.environ.get('LAZO_TEST_RUN_ROOT')

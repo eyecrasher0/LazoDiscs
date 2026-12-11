@@ -43,11 +43,11 @@ def main():
             loader=mc.split('-')[0]
             client_mc='1.16.5' if mc.endswith('1.16.5') else '1.19-1.19.1'
             name=f'lazodiscs-voice1-client-{loader}-1.0.8+{client_mc}.jar'
-        elif platform=='bukkit': name='lazodiscs-bukkit-1.0.10.jar'
+        elif platform=='bukkit': name='lazodiscs-bukkit-1.0.9.jar'
         elif platform in ('fabric','forge','neoforge'):
             version=re.search(r"^version = '([^']+)'", (module/'build.gradle').read_text(), re.M)[1]
             name=f'lazodiscs-{platform}-{version}.jar'
-        else: name=f'lazodiscs-{platform}-1.0.10+{mc}.jar'
+        else: name=f'lazodiscs-{platform}-1.0.9+{mc}.jar'
         return output/platform/mc/'libs'/name
     def stage(artifact,digest):
         staged=output/'release'/artifact.name;staged.parent.mkdir(exist_ok=True)

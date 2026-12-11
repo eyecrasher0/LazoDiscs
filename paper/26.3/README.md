@@ -12,8 +12,8 @@ recording, whose URL is saved on the disc.
 ## Installation
 
 1. Run a [supported Paper version](../README.md#supported-targets) on its required Java version.
-2. Install the Plasmo Voice build for your target from the [plugin compatibility guide](../../docs/compatibility-1.0.10.md).
-3. Put `lazodiscs-paper-1.0.10+<minecraft>.jar` in `plugins/` and restart the server.
+2. Install the Plasmo Voice build for your target from the [plugin compatibility guide](../../docs/plugin-compatibility-1.0.9.md).
+3. Put `lazodiscs-paper-1.0.9+<minecraft>.jar` in `plugins/` and restart the server.
 4. Players need the Plasmo Voice client mod to hear music. No LazoDiscs client mod
    or resource pack is needed. Configure Plasmo Voice's UDP connection as usual.
 
@@ -102,7 +102,7 @@ removed, pending commands cleared, aliases unregistered and loader workers stopp
 ## Установка
 
 Нужны [поддерживаемые Paper и Java](../README.md) и серверный плагин **Plasmo Voice**.
-Положи `lazodiscs-paper-1.0.10+<minecraft>.jar` в `plugins/` и перезапусти сервер.
+Положи `lazodiscs-paper-1.0.9+<minecraft>.jar` в `plugins/` и перезапусти сервер.
 Игрокам нужен клиентский Plasmo Voice; LazoDiscs на клиенте и ресурспак не требуются.
 
 Возьми одну обычную пластинку в основную руку:

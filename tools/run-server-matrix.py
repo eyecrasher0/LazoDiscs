@@ -29,7 +29,7 @@ def main():
     p.add_argument('--jobs',type=int,default=2,choices=range(1,5));p.add_argument('--platform',nargs='+',default=['paper','purpur','folia'])
     p.add_argument('--versions',nargs='+');p.add_argument('--resume',action='store_true')
     args=p.parse_args();out=args.output_root.resolve();work=args.work_root.resolve()
-    release=out/'bukkit/26.3/libs/lazodiscs-bukkit-1.0.10.jar';fixture=release.with_name('lazodiscs-bukkit-integration.jar')
+    release=out/'bukkit/26.3/libs/lazodiscs-bukkit-1.0.9.jar';fixture=release.with_name('lazodiscs-bukkit-integration.jar')
     sha=hashlib.sha256(release.read_bytes()).hexdigest();fixture_sha=hashlib.sha256(fixture.read_bytes()).hexdigest()
     verifier_inputs={'harness_sha256':ROOT/'tools/server-integration.py',
                      'http_fixture_sha256':ROOT/'paper/26.3/tools/integration.py',

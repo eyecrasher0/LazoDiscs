@@ -1,4 +1,4 @@
-# LazoDiscs 1.0.10 for Paper
+# LazoDiscs 1.0.9 for Paper
 
 [English](#installation) · [Русский](#установка)
 
@@ -11,12 +11,12 @@ audio URLs use the shared LazoDiscs audio engine.
 1. Pick the JAR for your **exact Paper version** from the table below.
 2. Use Java **17** for 1.17.1–1.20.4, **21** for 1.21–1.21.11, or **25** for 26.x.
 3. Install the Plasmo Voice server build listed for your version in the
-   [plugin compatibility guide](../docs/compatibility-1.0.10.md), then LazoDiscs in `plugins/`.
+   [plugin compatibility guide](../docs/plugin-compatibility-1.0.9.md), then LazoDiscs in `plugins/`.
 4. Restart the server. Players need the **Plasmo Voice client mod** and a working
    voice connection. They do not need a LazoDiscs client mod or a resource pack.
 
 This directory describes the **native Paper** distribution. The separate
-[Bukkit adapter](../docs/compatibility-1.0.10.md) covers Spigot, Purpur, Folia and additional Paper versions. Install the shaded release JAR.
+[Bukkit adapter](../docs/plugin-compatibility-1.0.9.md) covers Spigot, Purpur, Folia and additional Paper versions. Install the shaded release JAR.
 
 ## Supported targets
 
@@ -33,10 +33,10 @@ Minecraft 1.21 onward. [Server build IDs and download checksums](targets.json).
 | 26.3 | 25 | Song registry |
 | 26.4 Alpha | 25 | Song registry and native chest playlists |
 
-Files are named `lazodiscs-paper-1.0.10+<minecraft>.jar`.
+Files are named `lazodiscs-paper-1.0.9+<minecraft>.jar`.
 
 Paper 1.16.5 uses the separate Bukkit adapter with Voice 1 and Java 16.
-The [full compatibility guide](../docs/compatibility-1.0.10.md) links the exact
+The [full compatibility guide](../docs/plugin-compatibility-1.0.9.md) links the exact
 Voice build for all 33 Paper targets.
 
 ## Commands and permissions
@@ -119,8 +119,8 @@ of public music services.
 ## Установка
 
 Нужны Paper точной версии из таблицы, указанная версия Java и серверный
-Plasmo Voice из [таблицы совместимости](../docs/compatibility-1.0.10.md).
-Положи `lazodiscs-paper-1.0.10+<версия>.jar` в `plugins/`
+Plasmo Voice из [таблицы совместимости](../docs/plugin-compatibility-1.0.9.md).
+Положи `lazodiscs-paper-1.0.9+<версия>.jar` в `plugins/`
 и перезапусти сервер. Игрокам нужен только клиентский Plasmo Voice.
 
 Держи одну пластинку в основной руке: `/lazodisc burn <ссылка> [название]` — запись,

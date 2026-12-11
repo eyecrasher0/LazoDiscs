@@ -49,7 +49,7 @@ import sys
 from pathlib import Path
 out=Path(next(a.split('=',1)[1] for a in sys.argv if a.startswith('-PlazoOutputRoot=')))
 folder=out/'bukkit/26.3/libs';folder.mkdir(parents=True,exist_ok=True)
-(folder/'lazodiscs-bukkit-1.0.10.jar').write_bytes(b'disposable release archive')
+(folder/'lazodiscs-bukkit-1.0.9.jar').write_bytes(b'disposable release archive')
 (folder/'lazodiscs-bukkit-integration.jar').write_bytes(b'disposable integration archive')
 with (out/'invocations').open('a') as calls:calls.write('build\\n')
 ''')
@@ -65,7 +65,7 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
                 self.assertEqual(expected_calls, len((out / 'invocations').read_text().splitlines()))
                 receipt = json.loads((out / 'results/build/bukkit/26.3.json').read_text())
                 self.assertEqual(sha(fixture), receipt['fixture_sha256'])
-                self.assertEqual(receipt['sha256'], sha(out / 'release/lazodiscs-bukkit-1.0.10.jar'))
+                self.assertEqual(receipt['sha256'], sha(out / 'release/lazodiscs-bukkit-1.0.9.jar'))
 
             run(1)
             run(1)
@@ -107,7 +107,7 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
             root = Path(temp)
             matrix.ROOT = root
             out, work = root / 'output', root / 'servers'
-            release = out / 'bukkit/26.3/libs/lazodiscs-bukkit-1.0.10.jar'
+            release = out / 'bukkit/26.3/libs/lazodiscs-bukkit-1.0.9.jar'
             release.parent.mkdir(parents=True)
             release.write_bytes(b'release')
             fixture = release.with_name('lazodiscs-bukkit-integration.jar')
@@ -284,7 +284,7 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
                 calls.append((version, generation))
                 folder = Path(command[command.index('--work-dir') + 1])
                 folder.mkdir(parents=True, exist_ok=True)
-                jar = root / 'paper' / version / f'libs/lazodiscs-paper-1.0.10+{version}.jar'
+                jar = root / 'paper' / version / f'libs/lazodiscs-paper-1.0.9+{version}.jar'
                 jar.parent.mkdir(parents=True, exist_ok=True)
                 jar.write_bytes(b'disposable candidate')
                 console = folder / 'console.log'

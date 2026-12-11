@@ -156,7 +156,7 @@ public final class LazoDiscsVoiceAddon implements Listener, PluginMessageListene
         public boolean completedNaturally() { return naturalEnd.get(); }
     }
 
-    @su.plo.voice.api.addon.annotation.Addon(id = "lazodiscs", scope = su.plo.voice.api.addon.AddonLoaderScope.SERVER, name = "LazoDiscs", version = "1.0.10", authors = {"EyeCrasher"})
+    @su.plo.voice.api.addon.annotation.Addon(id = "lazodiscs", scope = su.plo.voice.api.addon.AddonLoaderScope.SERVER, name = "LazoDiscs", version = "1.0.9", authors = {"EyeCrasher"})
     public static final class Addon implements su.plo.voice.api.addon.AddonInitializer {
         @su.plo.voice.api.addon.InjectPlasmoVoice
         @javax.inject.Inject

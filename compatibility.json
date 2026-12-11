@@ -1165,7 +1165,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1179,7 +1179,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1193,7 +1193,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1207,7 +1207,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1221,7 +1221,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1235,7 +1235,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1249,7 +1249,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1263,7 +1263,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1277,7 +1277,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1291,7 +1291,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1305,7 +1305,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1319,7 +1319,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1333,7 +1333,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1347,7 +1347,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1361,7 +1361,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1375,7 +1375,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1389,7 +1389,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1403,7 +1403,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1417,7 +1417,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1431,7 +1431,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1445,7 +1445,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1459,7 +1459,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1473,7 +1473,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1487,7 +1487,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1501,7 +1501,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1515,7 +1515,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1529,7 +1529,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1543,7 +1543,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1557,7 +1557,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1571,7 +1571,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1585,7 +1585,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1599,7 +1599,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "paper",
@@ -1613,7 +1613,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10",
+      "lazodiscsRelease": "1.0.9",
       "paperPluginOnly": true
     },
     {
@@ -1628,7 +1628,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1642,7 +1642,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1656,7 +1656,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1670,7 +1670,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1684,7 +1684,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1698,7 +1698,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1712,7 +1712,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1726,7 +1726,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1740,7 +1740,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1754,7 +1754,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1768,7 +1768,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1782,7 +1782,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1796,7 +1796,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1810,7 +1810,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1824,7 +1824,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1838,7 +1838,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1852,7 +1852,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1866,7 +1866,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1880,7 +1880,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1894,7 +1894,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1908,7 +1908,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1922,7 +1922,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1936,7 +1936,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1950,7 +1950,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1964,7 +1964,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1978,7 +1978,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -1992,7 +1992,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -2006,7 +2006,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -2020,7 +2020,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -2034,7 +2034,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -2048,7 +2048,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -2062,7 +2062,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -2076,7 +2076,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -2090,7 +2090,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "spigot",
@@ -2104,7 +2104,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2118,7 +2118,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2132,7 +2132,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2146,7 +2146,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2160,7 +2160,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2174,7 +2174,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2188,7 +2188,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2202,7 +2202,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2216,7 +2216,7 @@
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
       "clientLazoDiscsRequired": true,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2230,7 +2230,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2244,7 +2244,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2258,7 +2258,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2272,7 +2272,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2286,7 +2286,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2300,7 +2300,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2314,7 +2314,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2328,7 +2328,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2342,7 +2342,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2356,7 +2356,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2370,7 +2370,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2384,7 +2384,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2398,7 +2398,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2412,7 +2412,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2426,7 +2426,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2440,7 +2440,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2454,7 +2454,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2468,7 +2468,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2482,7 +2482,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2496,7 +2496,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2510,7 +2510,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "purpur",
@@ -2524,7 +2524,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "folia",
@@ -2538,7 +2538,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "folia",
@@ -2552,7 +2552,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "folia",
@@ -2566,7 +2566,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "folia",
@@ -2580,7 +2580,7 @@
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "folia",
@@ -2594,7 +2594,7 @@
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "folia",
@@ -2608,7 +2608,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "folia",
@@ -2622,7 +2622,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "folia",
@@ -2636,7 +2636,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "folia",
@@ -2650,7 +2650,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "folia",
@@ -2664,7 +2664,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "folia",
@@ -2678,7 +2678,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "folia",
@@ -2692,7 +2692,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "folia",
@@ -2706,7 +2706,7 @@
         "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.10"
+      "lazodiscsRelease": "1.0.9"
     },
     {
       "platform": "fabric",
