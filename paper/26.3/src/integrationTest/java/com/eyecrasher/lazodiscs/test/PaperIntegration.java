@@ -16,6 +16,8 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.WorldCreator;
 import org.bukkit.WorldType;
+import org.bukkit.block.Block;
+import org.bukkit.block.Chest;
 import org.bukkit.block.Hopper;
 import org.bukkit.block.Jukebox;
 import org.bukkit.event.inventory.InventoryMoveItemEvent;
@@ -42,7 +44,8 @@ public final class PaperIntegration extends JavaPlugin {
             java.util.Map.entry("music_disc_13", 1), java.util.Map.entry("music_disc_cat", 2),
             java.util.Map.entry("music_disc_blocks", 3), java.util.Map.entry("music_disc_chirp", 4),
             java.util.Map.entry("music_disc_far", 5), java.util.Map.entry("music_disc_mall", 6),
-            java.util.Map.entry("music_disc_mellohi", 7), java.util.Map.entry("music_disc_stal", 8),
+            java.util.Map.entry("music_disc_mellohi", 7), java.util.Map.entry("music_disc_flurry", 7),
+            java.util.Map.entry("music_disc_stal", 8),
             java.util.Map.entry("music_disc_bounce", 8), java.util.Map.entry("music_disc_strad", 9),
             java.util.Map.entry("music_disc_lava_chicken", 9), java.util.Map.entry("music_disc_ward", 10),
             java.util.Map.entry("music_disc_tears", 10), java.util.Map.entry("music_disc_11", 11),
@@ -326,9 +329,84 @@ public final class PaperIntegration extends JavaPlugin {
                                 check(
                                         activeCount() == 0 && sourceCount() == 0,
                                         "natural finish cleans all audio sources");
-                                cancellation();
+                                repeatRecording();
                             });
                 });
+    }
+
+    private void repeatRecording() {
+        Block block = world.getBlockAt(12, 80, 12);
+        put(12, audio);
+        var recorded = DiscDataUtil.read(((Jukebox) block.getState()).getRecord()).orElseThrow();
+        waitFor("recorded disc starts", () -> currentPlayback() != null, 100, () -> {
+            Object first = currentPlayback();
+            waitFor("recording starts a new session at EOF",
+                    () -> currentPlayback() != null && currentPlayback() != first, 200, () -> {
+                check(DiscDataUtil.read(((Jukebox) block.getState()).getRecord())
+                                .filter(recorded::equals).isPresent() && sourceCount() == 1,
+                        "replay keeps the same disc and sends from one source");
+                check(((Jukebox) block.getState()).eject(), "eject repeated disc");
+                later(20, () -> {
+                    check(activeCount() == 0 && sourceCount() == 0, "ejected disc cannot start another replay");
+                    if (Bukkit.getMinecraftVersion().equals("26.4")) nativePlaylist();
+                    else cancellation();
+                });
+            });
+        });
+    }
+
+    private void nativePlaylist() {
+        Block block = world.getBlockAt(14, 80, 14);
+        Block chest = block.getRelative(0, 1, 0);
+        Block hopper = block.getRelative(0, -1, 0);
+        block.setType(Material.JUKEBOX);
+        chest.setType(Material.CHEST);
+        hopper.setType(Material.HOPPER);
+        var inventory = ((Chest) chest.getState()).getBlockInventory();
+        var first = disc(audio);
+        var second = disc(audio);
+        var firstItem = new ItemStack(Material.MUSIC_DISC_CAT);
+        var secondItem = new ItemStack(Material.MUSIC_DISC_BLOCKS);
+        var vanilla = new ItemStack(Material.MUSIC_DISC_13);
+        DiscDataUtil.write(firstItem, first);
+        DiscDataUtil.write(secondItem, second);
+        inventory.setItem(0, firstItem);
+        inventory.setItem(4, secondItem);
+        inventory.setItem(8, vanilla);
+        waitFor("native chest starts first recording", () -> isPlaying(block, first), 100, () ->
+                waitFor("native playlist advances to the second recording after EOF",
+                        () -> isPlaying(block, second), 200, () -> {
+                    check(firstItem.equals(inventory.getItem(4)), "first recording returns to the swapped chest slot");
+                    waitFor("native playlist advances from a recording to a vanilla disc",
+                            () -> ((Jukebox) block.getState()).getRecord().equals(vanilla)
+                                    && activeCount() == 0 && sourceCount() == 0, 200, () -> {
+                        check(secondItem.equals(inventory.getItem(8)), "second recording returns to its chest slot");
+                        check(((Jukebox) block.getState()).isPlaying(), "vanilla disc plays natively");
+                        // A vanilla song's natural end uses the same native stop transition.
+                        ((Jukebox) block.getState()).stopPlaying();
+                        waitFor("native transition from vanilla resumes LazoDiscs", () -> isPlaying(block, first),
+                                100, () -> playlistReplay(block, inventory, hopper, first));
+                    });
+                }));
+    }
+
+    private void playlistReplay(Block block, org.bukkit.inventory.Inventory inventory, Block hopper, CustomDiscData recording) {
+        inventory.clear();
+        Object first = currentPlayback();
+        waitFor("empty playlist repeats the current recording", () -> isPlaying(block, recording)
+                        && currentPlayback() != first, 200, () -> {
+            check(((Hopper) hopper.getState()).getInventory().isEmpty(), "playlist keeps the lower hopper locked");
+            block.getRelative(0, 1, 0).setType(Material.AIR);
+            waitFor("removing the chest restores normal hopper extraction", () ->
+                            !((Hopper) hopper.getState()).getInventory().isEmpty()
+                                    && activeCount() == 0 && sourceCount() == 0,
+                    200, this::cancellation);
+        });
+    }
+
+    private boolean isPlaying(Block block, CustomDiscData disc) {
+        return currentPlayback() != null && sourceCount() == 1
+                && DiscDataUtil.read(((Jukebox) block.getState()).getRecord()).filter(disc::equals).isPresent();
     }
 
     private void cancellation() {
@@ -494,6 +572,11 @@ public final class PaperIntegration extends JavaPlugin {
 
     private int activeCount() {
         return ((Map<?, ?>) field(field(plugin, "playback"), "active")).size();
+    }
+
+    private Object currentPlayback() {
+        var active = (Map<?, ?>) field(field(plugin, "playback"), "active");
+        return active.values().stream().findFirst().orElse(null);
     }
 
     private int sourceCount() {

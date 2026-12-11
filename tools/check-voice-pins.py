@@ -13,7 +13,8 @@ def audit(manifest, policy, versions):
     results = []
     for target in manifest['entries']:
         platform, mc = target['platform'], target['minecraft']
-        loader = platform if platform in ('fabric', 'forge', 'neoforge') else 'paper'
+        # Purpur runs the Paper plugin. Spigot and Folia have their own upstream loader tags.
+        loader = 'paper' if platform == 'purpur' else platform
         candidates = [v for v in versions if v['version_type'] == 'release'
                       and loader in v['loaders'] and mc in v['game_versions']]
         modern = [v for v in candidates if v['version_number'].split('-')[-1].startswith('2.')]

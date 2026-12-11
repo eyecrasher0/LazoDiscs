@@ -9,10 +9,10 @@ if (!targets.containsKey(minecraftTarget)) throw new GradleException("Unsupporte
 def javaTarget = targets[minecraftTarget].java as int
 def legacyTarget = !minecraftTarget.startsWith('26.') && (
     !minecraftTarget.startsWith('1.21') || minecraftTarget in ['1.21', '1.21.1', '1.21.3'])
-def useSongDatapack = !legacyTarget && minecraftTarget != '26.3'
+def useSongDatapack = !legacyTarget && !(minecraftTarget in ['26.3', '26.4'])
 def descriptorApi = javaTarget < 21 ? minecraftTarget.tokenize('.').take(2).join('.') : minecraftTarget
 def paperApi = targets[minecraftTarget].api
-version = "1.0.8+${minecraftTarget}"
+version = "1.0.10+${minecraftTarget}"
 layout.buildDirectory = layout.projectDirectory.dir("build/${minecraftTarget}")
 group = 'com.eyecrasher'
 

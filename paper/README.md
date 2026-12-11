@@ -1,28 +1,27 @@
-# LazoDiscs 1.0.8 — Paper
+# LazoDiscs 1.0.10 for Paper
 
 [English](#installation) · [Русский](#установка)
 
 Record music links onto vanilla Minecraft discs and play positional audio through
 Plasmo Voice. YouTube, YouTube Music, SoundCloud, Spotify track matching and direct
-audio URLs use the same audio engine as the 1.0.8 mod builds.
+audio URLs use the shared LazoDiscs audio engine.
 
 ## Installation
 
 1. Pick the JAR for your **exact Paper version** from the table below.
 2. Use Java **17** for 1.17.1–1.20.4, **21** for 1.21–1.21.11, or **25** for 26.x.
-3. Install the server plugin **Plasmo Voice 2.1.17**, then LazoDiscs in `plugins/`.
+3. Install the Plasmo Voice server build listed for your version in the
+   [plugin compatibility guide](../docs/compatibility-1.0.10.md), then LazoDiscs in `plugins/`.
 4. Restart the server. Players need the **Plasmo Voice client mod** and a working
    voice connection. They do not need a LazoDiscs client mod or a resource pack.
 
 This directory describes the **native Paper** distribution. The separate
-[Bukkit adapter](../docs/compatibility-1.0.8.md) covers Spigot, Purpur, Folia and additional Paper versions. Use the shaded release JAR, not `-thin`, `-sources` or `-integration` files.
+[Bukkit adapter](../docs/compatibility-1.0.10.md) covers Spigot, Purpur, Folia and additional Paper versions. Install the shaded release JAR.
 
 ## Supported targets
 
-The 21 targets cover available Paper versions that start normally on the documented Java runtime with the
-Paper/Spigot build of stable Plasmo Voice 2.1.17. Exact test builds and download
-checksums are recorded in [`targets.json`](targets.json). Paper did not publish
-standalone 1.21.2 or 26.1 server builds, so they are not advertised here.
+The 22 native Paper targets use Plasmo Voice 2.1.17 through 1.20.4 and 2.2.0 from
+Minecraft 1.21 onward. [Server build IDs and download checksums](targets.json).
 
 | Paper | Java runtime | Jukebox adapter |
 | --- | ---: | --- |
@@ -32,13 +31,13 @@ standalone 1.21.2 or 26.1 server builds, so they are not advertised here.
 | 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11 | 21 | Silent song datapack |
 | 26.1.1, 26.1.2, 26.2 | 25 | Silent song datapack |
 | 26.3 | 25 | Song registry |
+| 26.4 Alpha | 25 | Song registry and native chest playlists |
 
-Files are named `lazodiscs-paper-1.0.8+<minecraft>.jar`.
+Files are named `lazodiscs-paper-1.0.10+<minecraft>.jar`.
 
 Paper 1.16.5 uses the separate Bukkit adapter with Voice 1 and Java 16.
-The [full compatibility guide](../docs/compatibility-1.0.8.md) includes all 32 Paper
-targets and links their exact Voice dependencies. Native Paper targets below retain
-Voice 2 and their existing silent-song migration behavior.
+The [full compatibility guide](../docs/compatibility-1.0.10.md) links the exact
+Voice build for all 33 Paper targets.
 
 ## Commands and permissions
 
@@ -54,7 +53,9 @@ Hold **one** vanilla music disc in your main hand.
 Search results suggest a recording command when clicked. Keep holding the disc
 until recording finishes. Moving it, changing slots, dropping it, swapping hands
 or disconnecting cancels the operation. Ejection, destruction, chunk/world unload
-and plugin shutdown stop custom audio and pending loads.
+and plugin shutdown stop custom audio and pending loads. A recording repeats
+after it finishes while its disc stays in the jukebox. On 26.4, a compatible
+container above the jukebox lets it advance to the next disc instead.
 
 ## Configuration and compatibility
 
@@ -107,7 +108,7 @@ Voice 2.2.0-beta.4 on the selected 26.3 target.
 The integration runner accepts the [Minecraft EULA](https://www.minecraft.net/eula)
 only for disposable test servers, binds game/voice/fixture HTTP to loopback, creates
 its own WAV, and stops the server. Tests cover real item serialization, vanilla
-discs, URL policy, HTTP-to-Opus decoding, exact world lookup, extraction during
+discs, recording repeat, 26.4 chest playlists, URL policy, HTTP-to-Opus decoding, exact world lookup, extraction during
 pending loads, failure/unload cleanup and plugin shutdown. Modern adapters also
 test native playing/comparator data and hopper cancellation; legacy adapters test
 permissions, protected insertion, inventory consumption, duplicate hand events and
@@ -118,12 +119,16 @@ of public music services.
 ## Установка
 
 Нужны Paper точной версии из таблицы, указанная версия Java и серверный
-**Plasmo Voice 2.1.17**. Положи `lazodiscs-paper-1.0.8+<версия>.jar` в `plugins/`
+Plasmo Voice из [таблицы совместимости](../docs/compatibility-1.0.10.md).
+Положи `lazodiscs-paper-1.0.10+<версия>.jar` в `plugins/`
 и перезапусти сервер. Игрокам нужен только клиентский Plasmo Voice.
 
 Держи одну пластинку в основной руке: `/lazodisc burn <ссылка> [название]` — запись,
 `/lazodisc search <песня>` — поиск, `/lazodisc erase` — стирание. Права и настройки
 приведены выше. Настройки — в `plugins/LazoDiscs/config.yml`.
+
+Запись повторяется, пока пластинка остаётся в проигрывателе. На 26.4 одинарный
+сундук прямо над проигрывателем позволяет переключать пластинки по очереди.
 
 На 1.21.4+ используются бесшумные песни; на старых версиях плагин останавливает
 ванильный звук. Воронки поддерживаются с 1.19.4; на старом адаптере ванильный сигнал

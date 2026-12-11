@@ -28,9 +28,10 @@ public final class Scheduling {
         if (!folia) Bukkit.getScheduler().runTaskTimer(plugin, action, ticks, ticks);
         else invoke(invoke(Bukkit.getServer(), "getGlobalRegionScheduler"), "runAtFixedRate", plugin, (Consumer<Object>) task -> action.run(), ticks, ticks);
     }
-    public void region(Location location, Runnable action) {
-        if (!folia) Bukkit.getScheduler().runTaskLater(plugin, action, 1L);
-        else invoke(invoke(Bukkit.getServer(), "getRegionScheduler"), "run", plugin, location, (Consumer<Object>) task -> action.run());
+    public void region(Location location, Runnable action) { region(location, 1, action); }
+    public void region(Location location, long ticks, Runnable action) {
+        if (!folia) Bukkit.getScheduler().runTaskLater(plugin, action, ticks);
+        else invoke(invoke(Bukkit.getServer(), "getRegionScheduler"), "runDelayed", plugin, location, (Consumer<Object>) task -> action.run(), ticks);
     }
     public void player(Player player, Runnable action, Runnable retired) {
         if (!folia) Bukkit.getScheduler().runTaskLater(plugin, action, 1L);

@@ -8,6 +8,7 @@ import com.eyecrasher.lazodiscs.voice.AudioLoadExecutor;
 import com.eyecrasher.lazodiscs.voice.LavaPcmFeeder;
 import com.eyecrasher.lazodiscs.voice.LazoDiscsVoiceAddon;
 
+import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.IllegalPluginAccessException;
@@ -92,15 +93,24 @@ public final class LazoDiscs extends JavaPlugin {
 
     /** Network/audio callbacks never inspect or mutate Bukkit state off the server thread. */
     public void onMain(Runnable action) {
+        onMain(1, action);
+    }
+
+    public void onRegion(Location location, long ticks, Runnable action) {
+        onMain(ticks, action);
+    }
+
+    private void onMain(long ticks, Runnable action) {
         if (stopping || !isEnabled()) return;
         try {
             getServer()
                     .getScheduler()
-                    .runTask(
+                    .runTaskLater(
                             this,
                             () -> {
                                 if (!stopping) action.run();
-                            });
+                            },
+                            ticks);
         } catch (IllegalPluginAccessException ignored) {
             // Plugin was disabled between the enabled check and scheduling.
         }

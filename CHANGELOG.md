@@ -1,5 +1,11 @@
 # LazoDiscs Changelog
 
+## 1.0.10
+
+- Repeat finished LazoDiscs recordings on the Paper and Bukkit plugins while the disc stays in the jukebox. Ejecting the disc stops playback. A hopper can still take it when the recording ends.
+- Add a native Minecraft 26.4 plugin for Paper Alpha and Plasmo Voice 2.2.0. Chest playlists advance after the recorded audio finishes and can mix custom recordings with vanilla discs.
+- Select the latest compatible stable Plasmo Voice server build for each supported plugin target. See [plugin compatibility](docs/compatibility-1.0.10.md).
+
 ## 1.0.9
 
 - Add Minecraft 26.4 builds for Fabric and NeoForge with Plasmo Voice 2.2.0.

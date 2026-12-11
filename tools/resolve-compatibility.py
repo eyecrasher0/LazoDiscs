@@ -30,7 +30,7 @@ def resolve():
             if key in release_exclusions:
                 excluded.append(release_exclusions[key])
                 continue
-            loader=platform if platform in ['fabric','forge','neoforge'] else 'paper'
+            loader='paper' if platform=='purpur' else platform
             candidates=[v for v in voice if loader in v['loaders'] and mc in v['game_versions'] and v['version_type']=='release']
             modern=[v for v in candidates if v['version_number'].split('-')[-1].startswith('2.')]
             if platform in ['paper','spigot','purpur'] and mc=='1.16.5':
@@ -63,7 +63,7 @@ def resolve():
             if platform in ['paper','spigot','purpur'] and mc=='1.16.5': java=16
             entry={'platform':platform,'minecraft':mc,'java':java,'voice':{'id':row['id'],'version':row['version_number'],'generation':int(generation),'url':file['url'],'sha512':file['hashes']['sha512']},'clientLazoDiscsRequired':generation=='1'}
             existing=previous_entries.get(key,{})
-            for field in ('lazodiscsRelease','moreJukeboxVariants'):
+            for field in ('lazodiscsRelease','moreJukeboxVariants','paperPluginOnly'):
                 if field in existing:
                     entry[field]=existing[field]
             entries.append(entry)

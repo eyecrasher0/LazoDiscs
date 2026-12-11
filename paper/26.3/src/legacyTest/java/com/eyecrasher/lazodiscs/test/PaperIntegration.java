@@ -367,32 +367,36 @@ public final class PaperIntegration extends JavaPlugin {
                                                             .getInventory()
                                                             .isEmpty(),
                                             160,
-                                            this::lateEjection));
+                                            this::legacyPlayback));
                 });
     }
 
     private void legacyPlayback() {
-        put(8, audio);
+        put(12, audio);
+        var block = world.getBlockAt(12, 80, 12);
+        var recorded = DiscDataUtil.read(((Jukebox) block.getState()).getRecord()).orElseThrow();
         waitFor(
                 "legacy insertion starts positional source",
                 () -> activeCount() == 1,
                 100,
                 () -> {
                     check(sourceCount() == 1, "one Plasmo source for legacy jukebox");
+                    Object first = currentPlayback();
                     waitFor(
-                            "track completes and source is released",
-                            () -> activeCount() == 0 && sourceCount() == 0,
-                            180,
+                            "legacy recording starts a new session at EOF",
+                            () -> currentPlayback() != null && currentPlayback() != first,
+                            200,
                             () -> {
                                 check(
-                                        DiscDataUtil.read(
-                                                        ((Jukebox)
-                                                                        world.getBlockAt(8, 80, 8)
-                                                                                .getState())
-                                                                .getRecord())
-                                                .isPresent(),
-                                        "finished disc is retained");
-                                lateEjection();
+                                        DiscDataUtil.read(((Jukebox) block.getState()).getRecord())
+                                                .filter(recorded::equals).isPresent() && sourceCount() == 1,
+                                        "legacy replay keeps the same disc and sends from one source");
+                                check(((Jukebox) block.getState()).eject(), "eject repeated legacy disc");
+                                later(20, () -> {
+                                    check(activeCount() == 0 && sourceCount() == 0,
+                                            "ejected legacy disc cannot start another replay");
+                                    lateEjection();
+                                });
                             });
                 });
     }
@@ -517,6 +521,11 @@ public final class PaperIntegration extends JavaPlugin {
 
     private int activeCount() {
         return ((Map<?, ?>) field(field(plugin, "playback"), "active")).size();
+    }
+
+    private Object currentPlayback() {
+        var active = (Map<?, ?>) field(field(plugin, "playback"), "active");
+        return active.values().stream().findFirst().orElse(null);
     }
 
     private int sourceCount() {

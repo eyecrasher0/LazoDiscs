@@ -32,6 +32,8 @@ def main():
     targets.append(('bukkit','26.3',ROOT/'bukkit/26.3'))
     targets.extend(('legacy-client',p.name,p) for p in sorted((ROOT/'legacy-client').iterdir()) if (p/'build.gradle').exists())
     releases={(r['platform'],r['minecraft']):r.get('lazodiscsRelease',manifest['release']) for r in manifest['entries']}
+    if ('paper','26.3') in releases:
+        releases['bukkit','26.3']=releases['paper','26.3']
     targets=[t for t in targets if t[0] in args.platform and (args.versions is None or t[1] in args.versions)
              and (args.release is None or releases.get(t[:2],manifest['release'])==args.release)]
     if not targets:raise SystemExit('No matching release target')
@@ -41,11 +43,11 @@ def main():
             loader=mc.split('-')[0]
             client_mc='1.16.5' if mc.endswith('1.16.5') else '1.19-1.19.1'
             name=f'lazodiscs-voice1-client-{loader}-1.0.8+{client_mc}.jar'
-        elif platform=='bukkit': name='lazodiscs-bukkit-1.0.8.jar'
+        elif platform=='bukkit': name='lazodiscs-bukkit-1.0.10.jar'
         elif platform in ('fabric','forge','neoforge'):
             version=re.search(r"^version = '([^']+)'", (module/'build.gradle').read_text(), re.M)[1]
             name=f'lazodiscs-{platform}-{version}.jar'
-        else: name=f'lazodiscs-{platform}-1.0.8+{mc}.jar'
+        else: name=f'lazodiscs-{platform}-1.0.10+{mc}.jar'
         return output/platform/mc/'libs'/name
     def stage(artifact,digest):
         staged=output/'release'/artifact.name;staged.parent.mkdir(exist_ok=True)

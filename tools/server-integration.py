@@ -21,6 +21,8 @@ def main():
     config_sha=hashlib.sha256((ROOT/'bukkit/26.3/src/main/resources/config.yml').read_bytes()).hexdigest()
     args = parser.parse_args()
     entry = next(r for r in json.loads((ROOT/'compatibility.json').read_text())['entries'] if (r['platform'],r['minecraft'])==(args.platform,args.minecraft))
+    if entry.get('paperPluginOnly'):
+        parser.error('Use paper/26.3/tools/integration.py for this native Paper target')
     key = f'{args.platform}/{args.minecraft}'
     cache = (args.work_root/key).resolve(); cache.mkdir(parents=True,exist_ok=True)
     if args.platform=='spigot':
@@ -33,7 +35,7 @@ def main():
     voice = entry['voice']; voice_jar = args.work_root.resolve()/'.voice'/(voice['sha512']+'.jar')
     voice_jar.parent.mkdir(parents=True,exist_ok=True)
     fixture_module.download(voice['url'], voice_jar, 'sha512', voice['sha512'])
-    release = args.output_root.resolve()/'bukkit/26.3/libs/lazodiscs-bukkit-1.0.8.jar'
+    release = args.output_root.resolve()/'bukkit/26.3/libs/lazodiscs-bukkit-1.0.10.jar'
     fixture = release.with_name('lazodiscs-bukkit-integration.jar')
     if not release.is_file() or not fixture.is_file(): raise RuntimeError('Build the Bukkit release and integrationPlugin first')
     fast_root=os.environ.get('LAZO_TEST_RUN_ROOT')

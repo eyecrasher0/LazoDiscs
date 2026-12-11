@@ -69,7 +69,7 @@ def main():
             if result["failure"] is not None:
                 raise RuntimeError(result["failure"])
             directory = args.output_root.resolve() / "paper" / version if args.output_root else MODULE / "build" / version
-            jar = directory / f"libs/lazodiscs-paper-1.0.8+{version}.jar"
+            jar = directory / f"libs/lazodiscs-paper-1.0.10+{version}.jar"
             digest = hashlib.sha256(jar.read_bytes()).hexdigest()
             if digest != result["jar_sha256"]:
                 raise RuntimeError("Artifact changed after integration test")

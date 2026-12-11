@@ -49,7 +49,7 @@ import sys
 from pathlib import Path
 out=Path(next(a.split('=',1)[1] for a in sys.argv if a.startswith('-PlazoOutputRoot=')))
 folder=out/'bukkit/26.3/libs';folder.mkdir(parents=True,exist_ok=True)
-(folder/'lazodiscs-bukkit-1.0.8.jar').write_bytes(b'disposable release archive')
+(folder/'lazodiscs-bukkit-1.0.10.jar').write_bytes(b'disposable release archive')
 (folder/'lazodiscs-bukkit-integration.jar').write_bytes(b'disposable integration archive')
 with (out/'invocations').open('a') as calls:calls.write('build\\n')
 ''')
@@ -65,7 +65,7 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
                 self.assertEqual(expected_calls, len((out / 'invocations').read_text().splitlines()))
                 receipt = json.loads((out / 'results/build/bukkit/26.3.json').read_text())
                 self.assertEqual(sha(fixture), receipt['fixture_sha256'])
-                self.assertEqual(receipt['sha256'], sha(out / 'release/lazodiscs-bukkit-1.0.8.jar'))
+                self.assertEqual(receipt['sha256'], sha(out / 'release/lazodiscs-bukkit-1.0.10.jar'))
 
             run(1)
             run(1)
@@ -107,7 +107,7 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
             root = Path(temp)
             matrix.ROOT = root
             out, work = root / 'output', root / 'servers'
-            release = out / 'bukkit/26.3/libs/lazodiscs-bukkit-1.0.8.jar'
+            release = out / 'bukkit/26.3/libs/lazodiscs-bukkit-1.0.10.jar'
             release.parent.mkdir(parents=True)
             release.write_bytes(b'release')
             fixture = release.with_name('lazodiscs-bukkit-integration.jar')
@@ -173,7 +173,7 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
             (root/'compatibility-policy.json').write_text('{"voiceOverrides":{}}')
             manifest=root/'compatibility.json'
             official={'id':'legacy','version_number':'spigot-1.0.11','version_type':'release',
-                      'date_published':'2026-01-01','loaders':['paper'],'game_versions':['1.16.5'],
+                      'date_published':'2026-01-01','loaders':['paper','spigot','purpur'],'game_versions':['1.16.5'],
                       'files':[{'primary':True,'url':'https://cdn.modrinth.com/official.jar','hashes':{'sha512':'1'*128}}]}
             valid_refs = {key: digit * 40 for key, digit in zip(('BuildData', 'Bukkit', 'CraftBukkit', 'Spigot'), 'aB3d')}
             build_response = {'refs': valid_refs}
@@ -284,7 +284,7 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
                 calls.append((version, generation))
                 folder = Path(command[command.index('--work-dir') + 1])
                 folder.mkdir(parents=True, exist_ok=True)
-                jar = root / 'paper' / version / f'libs/lazodiscs-paper-1.0.8+{version}.jar'
+                jar = root / 'paper' / version / f'libs/lazodiscs-paper-1.0.10+{version}.jar'
                 jar.parent.mkdir(parents=True, exist_ok=True)
                 jar.write_bytes(b'disposable candidate')
                 console = folder / 'console.log'

@@ -46,6 +46,8 @@ import java.lang.invoke.MethodType;
 
 /** All world and inventory access in this class runs on the Paper server thread. */
 public final class JukeboxPlaybackManager implements Listener {
+    // A successful song releases the jukebox for a full hopper transfer interval.
+    private static final long HOPPER_TRANSFER_TICKS = 9;
     private final LazoDiscs plugin;
     private final LazoDiscsVoiceAddon voice;
     private final Map<Key, Entry> active = new HashMap<>();
@@ -121,7 +123,7 @@ public final class JukeboxPlaybackManager implements Listener {
             insertedThisTick.put(player, key);
             plugin.onMain(() -> insertedThisTick.remove(player, key));
         }
-        sync(jukebox.getBlock(), true);
+        sync(jukebox.getBlock());
     }
 
     private static boolean updateWithoutNativeSong(Jukebox jukebox) {
@@ -245,7 +247,7 @@ public final class JukeboxPlaybackManager implements Listener {
         for (BlockState tile : chunk.getTileEntities()) {
             if (tile instanceof Jukebox jukebox
                     && DiscDataUtil.read(jukebox.getRecord()).isPresent())
-                sync(jukebox.getBlock(), true);
+                sync(jukebox.getBlock());
         }
     }
 
@@ -259,7 +261,7 @@ public final class JukeboxPlaybackManager implements Listener {
                 () -> {
                     Block loaded = key.loadedBlock();
                     try {
-                        if (loaded != null) sync(loaded, false);
+                        if (loaded != null) sync(loaded);
                     } finally {
                         if (marker != null) sounds.clear(marker);
                     }
@@ -271,7 +273,7 @@ public final class JukeboxPlaybackManager implements Listener {
         stopAll();
     }
 
-    private void sync(Block block, boolean resume) {
+    private void sync(Block block) {
         Key key = Key.of(block);
         if (!(block.getState() instanceof Jukebox jukebox)) {
             stop(key);
@@ -280,7 +282,6 @@ public final class JukeboxPlaybackManager implements Listener {
         CustomDiscData disc = DiscDataUtil.read(jukebox.getRecord()).orElse(null);
         Entry old = active.get(key);
         if (disc == null) {
-            retireCompleted(key);
             stop(key);
             return;
         }
@@ -288,7 +289,6 @@ public final class JukeboxPlaybackManager implements Listener {
         Entry ended = completed.get(key);
         if (ended != null && disc.id().equals(ended.disc.id())) return;
         stop(key);
-        retireCompleted(key);
         if (!voice.isReady()) {
             stopVanilla(jukebox);
             return;
@@ -320,7 +320,22 @@ public final class JukeboxPlaybackManager implements Listener {
                         .filter(expected.disc::equals)
                         .isPresent()) {
             stopVanilla(jukebox);
-            if (failure != null) notifyFailure(block.getLocation(), expected.disc, failure);
+            if (failure != null) {
+                notifyFailure(block.getLocation(), expected.disc, failure);
+            } else if (expected.session.completedNaturally()) {
+                plugin.onRegion(block.getLocation(), HOPPER_TRANSFER_TICKS, () -> repeat(key, expected));
+            }
+        }
+    }
+
+    private void repeat(Key key, Entry expected) {
+        if (completed.get(key) != expected) return;
+        Block block = key.loadedBlock();
+        if (block != null && block.getState() instanceof Jukebox jukebox
+                && DiscDataUtil.read(jukebox.getRecord())
+                        .filter(disc -> disc.id().equals(expected.disc.id())).isPresent()) {
+            retireCompleted(key);
+            sync(block);
         }
     }
 
@@ -391,8 +406,7 @@ public final class JukeboxPlaybackManager implements Listener {
     private void stop(Key key) {
         Entry entry = active.remove(key);
         if (entry != null) entry.session.stop();
-        Entry ended = completed.get(key);
-        if (ended != null) ended.session.stop();
+        retireCompleted(key);
     }
 
     private void retireCompleted(Key key) {

@@ -1,6 +1,6 @@
 {
   "release": "1.0.8",
-  "asOf": "2026-11-20",
+  "asOf": "2026-12-11",
   "requestedMinecraftVersions": [
     "1.7.10",
     "1.8.9",
@@ -1164,7 +1164,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1177,7 +1178,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1190,7 +1192,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1203,7 +1206,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1216,7 +1220,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1229,7 +1234,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1242,7 +1248,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1255,7 +1262,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1268,7 +1276,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1281,7 +1290,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1294,7 +1304,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1307,7 +1318,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1320,7 +1332,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1333,7 +1346,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1346,7 +1360,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1359,7 +1374,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
@@ -1372,202 +1388,233 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "1.21",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "1.21.1",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "1.21.3",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "1.21.4",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "1.21.5",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "1.21.6",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "1.21.7",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "1.21.8",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "1.21.9",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "1.21.10",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "1.21.11",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "26.1.1",
       "java": 25,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "26.1.2",
       "java": 25,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "26.2",
       "java": 25,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "paper",
       "minecraft": "26.3",
       "java": 25,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
+    },
+    {
+      "platform": "paper",
+      "minecraft": "26.4",
+      "java": 25,
+      "voice": {
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
+        "generation": 2,
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
+      },
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10",
+      "paperPluginOnly": true
     },
     {
       "platform": "spigot",
@@ -1580,7 +1627,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1593,7 +1641,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1606,7 +1655,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1619,7 +1669,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1632,7 +1683,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1645,7 +1697,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1658,7 +1711,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1671,7 +1725,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1684,7 +1739,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1697,7 +1753,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1710,7 +1767,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1723,7 +1781,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1736,7 +1795,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1749,7 +1809,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1762,7 +1823,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1775,7 +1837,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1788,7 +1851,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1801,7 +1865,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1814,7 +1879,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1827,7 +1893,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1840,7 +1907,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1853,7 +1921,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1866,7 +1935,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1879,7 +1949,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1892,7 +1963,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1905,7 +1977,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1918,7 +1991,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1931,7 +2005,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1944,7 +2019,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1957,7 +2033,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1970,7 +2047,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1983,7 +2061,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -1996,7 +2075,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -2009,7 +2089,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "spigot",
@@ -2022,7 +2103,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2035,7 +2117,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2048,7 +2131,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2061,7 +2145,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2074,7 +2159,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2087,7 +2173,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2100,7 +2187,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2113,7 +2201,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2126,7 +2215,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/1.0.11/plasmovoice-server-1.0.11.jar",
         "sha512": "e349601279f44a55ce4a42fed0a8c0f11f0f8a722742551522b40506dce1e0dbd6bf099a5e2f22b97f5ece60e679711f11602e2f216ab2d083d5136a7714a98c"
       },
-      "clientLazoDiscsRequired": true
+      "clientLazoDiscsRequired": true,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2139,7 +2229,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2152,7 +2243,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2165,7 +2257,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2178,7 +2271,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2191,7 +2285,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2204,7 +2299,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2217,7 +2313,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
@@ -2230,189 +2327,204 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
       "minecraft": "1.21",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
       "minecraft": "1.21.1",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
       "minecraft": "1.21.3",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
       "minecraft": "1.21.4",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
       "minecraft": "1.21.5",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
       "minecraft": "1.21.6",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
       "minecraft": "1.21.7",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
       "minecraft": "1.21.8",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
       "minecraft": "1.21.9",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
       "minecraft": "1.21.10",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
       "minecraft": "1.21.11",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
       "minecraft": "26.1.2",
       "java": 25,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
       "minecraft": "26.2",
       "java": 25,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "purpur",
       "minecraft": "26.3",
       "java": 25,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "folia",
@@ -2425,7 +2537,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "folia",
@@ -2438,7 +2551,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "folia",
@@ -2451,7 +2565,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "folia",
@@ -2464,7 +2579,8 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
         "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "folia",
@@ -2477,111 +2593,120 @@
         "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/oD2bUPCy/PlasmoVoice-Paper-2.0.10.jar",
         "sha512": "d57354c7ac699173fd47b1f8ef939d3dcc7dce64c0254efce64504e785a45310eda594eecb5329a4abe56161a3cdab4b79efbccb9cc807dd236d2ab2a170dbb0"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "folia",
       "minecraft": "1.21.4",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "folia",
       "minecraft": "1.21.5",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "folia",
       "minecraft": "1.21.6",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "folia",
       "minecraft": "1.21.8",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "folia",
       "minecraft": "1.21.11",
       "java": 21,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "folia",
       "minecraft": "26.1.2",
       "java": 25,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "folia",
       "minecraft": "26.2",
       "java": 25,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "folia",
       "minecraft": "26.3",
       "java": 25,
       "voice": {
-        "id": "DySKquus",
-        "version": "spigot-2.1.17",
+        "id": "SJZs01tC",
+        "version": "paper-2.2.0",
         "generation": 2,
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "sha512": "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014"
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/SJZs01tC/PlasmoVoice-Paper-2.2.0.jar",
+        "sha512": "389cf19984cf6574b7560e32effa2b71c7b2c8e2e30359306995a43886cc720a69c1923e498e54f466761040f2063f101a38c646cfa0754c5d2ef9cc4e016404"
       },
-      "clientLazoDiscsRequired": false
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10"
     },
     {
       "platform": "fabric",
@@ -3052,11 +3177,6 @@
       "platform": "folia",
       "minecraft": "26.1.1",
       "reason": "No official server distribution"
-    },
-    {
-      "platform": "paper",
-      "minecraft": "26.4",
-      "reason": "No LazoDiscs 26.4 distribution for this platform"
     },
     {
       "platform": "purpur",

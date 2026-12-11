@@ -1,9 +1,9 @@
 name: Paper compatibility
 on:
   push:
-    paths: ['paper/**', 'fabric/26.3/**', 'gradle/**', 'common/**', '.github/workflows/paper.yml']
+    paths: ['paper/**', 'fabric/26.3/**', 'gradle/**', 'common/**', 'compatibility.json', '.github/workflows/paper.yml']
   pull_request:
-    paths: ['paper/**', 'fabric/26.3/**', 'gradle/**', 'common/**', '.github/workflows/paper.yml']
+    paths: ['paper/**', 'fabric/26.3/**', 'gradle/**', 'common/**', 'compatibility.json', '.github/workflows/paper.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -58,6 +58,8 @@ jobs:
           - minecraft: "26.2"
             java: "25"
           - minecraft: "26.3"
+            java: "25"
+          - minecraft: "26.4"
             java: "25"
         include:
           - target: {minecraft: "26.3", java: "25"}

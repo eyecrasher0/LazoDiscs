@@ -21,16 +21,10 @@ import wave
 
 MODULE = Path(__file__).resolve().parents[1]
 TARGETS = json.loads((MODULE.parent / 'targets.json').read_text())
-PV = {
-    "stable": (
-        "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014",
-    ),
-    "beta": (
-        "https://cdn.modrinth.com/data/1bZhdhsH/versions/IYnBidxv/PlasmoVoice-Paper-2.2.0-beta.4.jar",
-        "6c61d3a96c63db6bb889a87086d7d9bb9bbe11c02e9091e5546160009f717d0d54dfcaf3de36ffbcc14bfdb0642178c56af9dc502817192a86023f334410fcb6",
-    ),
-}
+VOICE_BETA_263 = (
+    "https://cdn.modrinth.com/data/1bZhdhsH/versions/IYnBidxv/PlasmoVoice-Paper-2.2.0-beta.4.jar",
+    "6c61d3a96c63db6bb889a87086d7d9bb9bbe11c02e9091e5546160009f717d0d54dfcaf3de36ffbcc14bfdb0642178c56af9dc502817192a86023f334410fcb6",
+)
 
 
 def download(url, destination, algorithm, digest):
@@ -114,7 +108,7 @@ def main():
     parser.add_argument("--java", default=str(Path(os.environ["JAVA_HOME"]) / "bin/java") if "JAVA_HOME" in os.environ else "java")
     parser.add_argument("--work-dir", type=Path, default=None)
     parser.add_argument("--output-root", type=Path, help="External build-matrix output root")
-    parser.add_argument("--plasmo", choices=PV, default="stable")
+    parser.add_argument("--plasmo", choices=("stable", "beta"), default="stable")
     args = parser.parse_args()
     if args.plasmo == "beta" and args.minecraft != "26.3":
         parser.error("--plasmo beta supports only Minecraft 26.3")
@@ -123,10 +117,12 @@ def main():
     cache = (args.work_dir or MODULE / "build" / args.minecraft / "integration").resolve()
     cache.mkdir(parents=True, exist_ok=True)
     download(target["download"]["url"], cache / "paper.jar", "sha256", target["download"]["checksums"]["sha256"])
-    url, digest = PV[args.plasmo]
+    voice = next(row["voice"] for row in json.loads((MODULE.parents[1] / "compatibility.json").read_text())["entries"]
+                 if row["platform"] == "paper" and row["minecraft"] == args.minecraft)
+    url, digest = (voice["url"], voice["sha512"]) if args.plasmo == "stable" else VOICE_BETA_263
     download(url, cache / f"pv-{args.plasmo}.jar", "sha512", digest)
     directory = args.output_root.resolve() / "paper" / args.minecraft if args.output_root else MODULE / "build" / args.minecraft
-    release = directory / f"libs/lazodiscs-paper-1.0.8+{args.minecraft}.jar"
+    release = directory / f"libs/lazodiscs-paper-1.0.10+{args.minecraft}.jar"
     fixture = directory / "libs/lazodiscs-paper-integration.jar"
     if not release.is_file() or not fixture.is_file():
         raise RuntimeError("Run ./gradlew build integrationPlugin first")

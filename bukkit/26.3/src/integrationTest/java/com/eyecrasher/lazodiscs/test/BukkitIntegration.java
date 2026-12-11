@@ -132,15 +132,22 @@ public final class BukkitIntegration extends JavaPlugin {
         setupPlayer();
         legacySessionChecks();
         held = new ItemStack(Material.MUSIC_DISC_CAT);
-        DiscDataUtil.write(held, disc(audio));
+        CustomDiscData recorded = disc(audio);
+        DiscDataUtil.write(held, recorded);
         var event = interaction(block);
         manager.checkPermission(event); manager.insert(event);
         check(event.isCancelled() && held.getAmount() == 0, "insertion consumes exactly one disc");
         check(DiscDataUtil.read(((Jukebox) block.getState()).getRecord()).isPresent(), "recording inserted into native jukebox");
         waitRegion("positional stream begins", () -> activeCount() == 1, 100, () -> {
-            Object active = ((Map<?,?>) field(manager, "active")).values().iterator().next();
+            Object active = currentPlayback();
             completedStream = field(field(active, "session"), "stream");
-            waitRegion("track finishes and removes audio source", () -> activeCount() == 0 && streamCount() == 0, 220, this::cancelLoad);
+            waitRegion("recording starts a new session at EOF", () -> currentPlayback() != null
+                    && currentPlayback() != active, 220, () -> {
+                check(DiscDataUtil.read(((Jukebox) block.getState()).getRecord())
+                                .filter(recorded::equals).isPresent() && streamCount() == 1,
+                        "replay keeps the same disc and sends from one stream");
+                cancelLoad();
+            });
         });
     }
     private void persistedPolicy() throws Exception {
@@ -273,9 +280,14 @@ public final class BukkitIntegration extends JavaPlugin {
     }
     private void cancelLoad() {
         check(((Number) field(completedStream, "sequence")).longValue() >= 145, "HTTP WAV decoded and 150 Opus frames passed to Voice transport");
-        check(DiscDataUtil.read(((Jukebox) location.getBlock().getState()).getRecord()).isPresent(), "completion keeps the recorded item");
-        ((Jukebox) location.getBlock().getState()).eject();manager.validate();
-        waitRegion("ejection after EOF still retires the client tail", () -> ((AtomicBoolean) field(completedStream, "manualStop")).get(), 80, this::cancelPendingLoad);
+        check(((Jukebox) location.getBlock().getState()).eject(), "eject repeated disc");
+        manager.validate();
+        waitRegion("replay retires the previous client tail",
+                () -> ((AtomicBoolean) field(completedStream, "manualStop")).get(), 80, () ->
+                        scheduler.region(location, 20, () -> guarded(() -> {
+                            check(activeCount() == 0 && streamCount() == 0, "ejected disc cannot start another replay");
+                            cancelPendingLoad();
+                        })));
     }
     private void cancelPendingLoad() {
         insert(location.getBlock(), audio.replace("test.wav", "held-cancel.wav"));
@@ -378,6 +390,7 @@ public final class BukkitIntegration extends JavaPlugin {
     }
     private CustomDiscData disc(String url) { return new CustomDiscData(url, "Fixture", 64, 1, UUID.randomUUID()); }
     private int activeCount() { return ((Map<?,?>) field(manager, "active")).size(); }
+    private Object currentPlayback() { return ((Map<?,?>) field(manager, "active")).values().stream().findFirst().orElse(null); }
     private int streamCount() { return ((Set<?>) field(StreamingSession.class, "ACTIVE")).size(); }
     private static Object field(Object target, String name) {
         try { Class<?> type = target instanceof Class<?> ? (Class<?>) target : target.getClass(); Field field = type.getDeclaredField(name); field.setAccessible(true); return field.get(target instanceof Class<?> ? null : target); }

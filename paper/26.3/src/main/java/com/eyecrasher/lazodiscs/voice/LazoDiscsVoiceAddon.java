@@ -9,6 +9,7 @@ import com.sedmelluq.discord.lavaplayer.player.event.AudioEventAdapter;
 import com.sedmelluq.discord.lavaplayer.tools.FriendlyException;
 import com.sedmelluq.discord.lavaplayer.track.AudioTrack;
 import com.sedmelluq.discord.lavaplayer.track.AudioTrackState;
+import com.sedmelluq.discord.lavaplayer.track.InternalAudioTrack;
 import com.sedmelluq.discord.lavaplayer.track.playback.AudioFrame;
 
 import org.bukkit.Location;
@@ -34,7 +35,7 @@ import java.util.function.Consumer;
 @Addon(
         id = "lazodiscs",
         name = "LazoDiscs",
-        version = "1.0.8",
+        version = "1.0.10",
         authors = {"EyeCrasher"})
 public final class LazoDiscsVoiceAddon implements AddonInitializer {
     private final YoutubeLoginLogFilter youtubeLoginLogs = new YoutubeLoginLogFilter(message -> LazoDiscs.LOGGER.warn("{}", message));
@@ -115,6 +116,7 @@ public final class LazoDiscsVoiceAddon implements AddonInitializer {
         private final AtomicBoolean closed = new AtomicBoolean();
         private final AtomicReference<String> failure = new AtomicReference<>();
         private volatile Future<?> task;
+        private volatile boolean naturallyFinished;
         private LavaPcmFeeder.StreamingPlayback playback;
         private AudioSender sender;
 
@@ -197,6 +199,8 @@ public final class LazoDiscsVoiceAddon implements AddonInitializer {
         }
 
         private AudioFrameProvider provider(LavaPcmFeeder.StreamingPlayback opened) {
+            // LavaPlayer may detach the executor when provide() drains its final frame.
+            var decoder = ((InternalAudioTrack) opened.track()).getActiveExecutor();
             return new AudioFrameProvider() {
                 private long lastFrame = System.nanoTime();
                 private boolean providedFrame;
@@ -215,12 +219,10 @@ public final class LazoDiscsVoiceAddon implements AddonInitializer {
                             return new AudioFrameResult.Provided(
                                     server.getDefaultEncryption().encrypt(frame.getData()));
                         }
-                        AudioTrackState state = opened.track().getState();
-                        if (state == AudioTrackState.FINISHED
-                                || (state == AudioTrackState.INACTIVE
-                                        && opened.track().getPosition() > 0)) {
+                        if (decoder.getState() == AudioTrackState.FINISHED) {
                             if (!providedFrame)
                                 failure.compareAndSet(null, LazoDiscsText.audioNoFrames());
+                            naturallyFinished = failure.get() == null;
                             return AudioFrameResult.Finished.INSTANCE;
                         }
                         if (System.nanoTime() - lastFrame > 30_000_000_000L) {
@@ -238,6 +240,10 @@ public final class LazoDiscsVoiceAddon implements AddonInitializer {
 
         public void stop() {
             finish(true);
+        }
+
+        public boolean completedNaturally() {
+            return naturallyFinished;
         }
 
         private void finish(boolean manual) {

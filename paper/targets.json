@@ -292,5 +292,19 @@
       "size": 55281327,
       "url": "https://fill-data.papermc.io/v1/objects/352dbbf965946456a81305f4c4a8d39cb7a8e55a0b0126b417a24efd944b92c2/paper-26.3-248.jar"
     }
+  },
+  "26.4": {
+    "build": 64,
+    "channel": "ALPHA",
+    "java": 25,
+    "api": "26.4.build.64-alpha",
+    "download": {
+      "name": "paper-26.4-64.jar",
+      "checksums": {
+        "sha256": "0836f9303b8a4e5b251c6029965f81447105d6123247a9e53ed9c212a47a6bea"
+      },
+      "size": 55684716,
+      "url": "https://fill-data.papermc.io/v1/objects/0836f9303b8a4e5b251c6029965f81447105d6123247a9e53ed9c212a47a6bea/paper-26.4-64.jar"
+    }
   }
 }
