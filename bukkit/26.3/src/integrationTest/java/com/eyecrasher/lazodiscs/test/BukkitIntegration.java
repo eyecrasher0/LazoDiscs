@@ -326,36 +326,39 @@ public final class BukkitIntegration extends JavaPlugin {
             return;
         }
         addOfficialLegacySession(Bukkit.getPluginManager().getPlugin("PlasmoVoice").getClass().getClassLoader());
-        insert(location.getBlock(), audio);
-        waitRegion("Voice1 jukebox reaches EOF and retires its active stream", () -> activeCount() == 0 && streamCount() == 0
-                && legacyReceived.stream().anyMatch(packet -> packet.kind == LegacyAudioPacket.END), 220, () -> {
-            var frame = legacyReceived.get(0);
-            var end = legacyReceived.get(legacyReceived.size() - 1);
-            check(frame.kind == LegacyAudioPacket.FRAME && frame.opus.length > 0
-                    && end.kind == LegacyAudioPacket.END && end.source.equals(frame.source)
-                    && legacyReceived.stream().noneMatch(packet -> packet.kind == LegacyAudioPacket.STOP),
-                    "Voice1 listener receives decoded audio then END from the same jukebox before disable");
-            shutdownWithActivePlayback(frame.source);
+        insert(jukebox(2), audio.replace("test.wav", "long.wav"));
+        waitRegion("Voice1 listener receives the longer recording", () -> !legacyReceived.isEmpty(), 100, () -> {
+            var playing = legacyReceived.get(0);
+            check(playing.kind == LegacyAudioPacket.FRAME && playing.opus.length > 0, "long recording sends audio");
+            insert(location.getBlock(), audio);
+            waitRegion("Voice1 listener receives the shorter recording", () -> otherVoiceFrame(playing.source) != null,
+                    100, () -> shutdownWithPendingLoad(jukebox(1), otherVoiceFrame(playing.source).source, playing.source));
         });
     }
-    private void shutdownWithActivePlayback(UUID completed) {
-        int received = legacyReceived.size();
-        insert(jukebox(2), audio);
-        waitRegion("Voice1 listener receives a frame from a second jukebox", () -> legacyReceived.size() > received, 100, () -> {
-            var frame = legacyReceived.get(received);
-            check(frame.kind == LegacyAudioPacket.FRAME && !frame.source.equals(completed)
-                    && activeCount() == 1 && streamCount() == 1, "Voice1 second jukebox is playing before holding another load");
-            shutdownWithPendingLoad(jukebox(1), completed, frame.source);
-        });
+    private LegacyAudioPacket otherVoiceFrame(UUID playing) {
+        for (var packet : legacyReceived)
+            if (packet.kind == LegacyAudioPacket.FRAME && packet.opus.length > 0 && !packet.source.equals(playing))
+                return packet;
+        return null;
     }
     private void shutdownWithPendingLoad(Block block, UUID completed, UUID playing) {
         insert(block, audio.replace("test.wav", "held-shutdown.wav"));
         waitRegion("shutdown request is actually in flight", () -> control("shutdown-started"), 80, () -> {
             Object stream = pendingStream();
             var load = (AudioLoadTask) field(stream, "load");
-            if (completed != null)
-                check(activeCount() == 2 && streamCount() == 2, "Voice1 playback remains active alongside the held load");
-            disableAndCheck(stream, load, completed, playing);
+            if (completed == null) {
+                disableAndCheck(stream, load, null, null);
+                return;
+            }
+            // Prepare the other jukeboxes before EOF so disable runs before replay.
+            waitRegion("short Voice1 recording reaches EOF while the long track and held load are active",
+                    () -> activeCount() == 2 && streamCount() == 2 && legacyReceived.stream().anyMatch(
+                            packet -> packet.source.equals(completed) && packet.kind == LegacyAudioPacket.END),
+                    220, () -> {
+                check(legacyReceived.stream().noneMatch(packet -> packet.source.equals(completed)
+                        && packet.kind == LegacyAudioPacket.STOP), "Voice1 finished tail remains live until disable");
+                disableAndCheck(stream, load, completed, playing);
+            });
         });
     }
     private void disableAndCheck(Object stream, AudioLoadTask load, UUID completed, UUID playing) {

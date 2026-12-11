@@ -46,19 +46,20 @@ def download(url, destination, algorithm, digest):
         temporary.unlink(missing_ok=True)
 
 
-def wav_fixture():
+def wav_fixture(seconds=3):
     stream = io.BytesIO()
     with wave.open(stream, "wb") as audio:
         audio.setnchannels(2)
         audio.setsampwidth(2)
         audio.setframerate(48000)
         audio.writeframes(b"".join(struct.pack("<hh", sample, sample) for sample in
-                                  (int(math.sin(i * 2 * math.pi * 440 / 48000) * 2000) for i in range(48000 * 3))))
+                                  (int(math.sin(i * 2 * math.pi * 440 / 48000) * 2000) for i in range(48000 * seconds))))
     return stream.getvalue()
 
 
 class AudioFixture(http.server.BaseHTTPRequestHandler):
     audio = wav_fixture()
+    long_audio = wav_fixture(15)
     shutdown_request = None
     controls = None
 
@@ -82,15 +83,16 @@ class AudioFixture(http.server.BaseHTTPRequestHandler):
             time.sleep(4)
         if self.path == "/stall.wav":
             time.sleep(20)
-        if self.path not in ("/test.wav", "/slow.wav", "/stall.wav", "/held-cancel.wav", "/held-shutdown.wav"):
+        if self.path not in ("/test.wav", "/long.wav", "/slow.wav", "/stall.wav", "/held-cancel.wav", "/held-shutdown.wav"):
             self.send_error(404)
             return
+        data = self.long_audio if self.path == "/long.wav" else self.audio
         try:
             self.send_response(200)
             self.send_header("Content-Type", "audio/wav")
-            self.send_header("Content-Length", str(len(self.audio)))
+            self.send_header("Content-Length", str(len(data)))
             self.end_headers()
-            self.wfile.write(self.audio)
+            self.wfile.write(data)
         except (BrokenPipeError, ConnectionResetError):
             # A retired/disabled client's connection may already be closed.
             pass
