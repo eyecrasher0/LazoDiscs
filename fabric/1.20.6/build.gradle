@@ -184,4 +184,14 @@ apply from: '../../gradle/audio-errors.gradle'
 
 apply from: '../../gradle/pv20.gradle'
 
+def voiceAddonVersion = project.version.toString()
+tasks.named('pv20Sources', Sync) {
+    inputs.property('voiceAddonVersion', voiceAddonVersion)
+    filesMatching('com/eyecrasher/lazodiscs/voice/LazoDiscsVoiceAddon.java') {
+        filter { String line ->
+            line.replaceFirst(/version = "[^"]+"/, "version = \"${voiceAddonVersion}\"")
+        }
+    }
+}
+
 apply from: '../../gradle/release-layout.gradle'

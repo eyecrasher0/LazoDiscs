@@ -3,7 +3,7 @@
 The table selects the newest compatible **official stable Plasmo Voice** compatible with each
 Minecraft/platform pair on 2026-11-20. A cell links to that exact dependency.
 `—` means no supported combination. The machine-readable checksums, Java requirements
-and exclusions are in [compatibility.json](../compatibility.json).
+and exclusions are in [compatibility.json](https://github.com/eyecrasher0/LazoDiscs/blob/lazodiscs-1.0.8/compatibility.json).
 
 Voice **1.x requires LazoDiscs on each listening client**. Voice 2.x needs only
 Plasmo Voice on listening clients. Fabric clients with LazoDiscs also need Fabric API.
