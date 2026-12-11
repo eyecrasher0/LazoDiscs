@@ -7,14 +7,13 @@ from pathlib import Path
 from urllib.error import HTTPError
 import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
-MC = ['1.7.10','1.8.9','1.12.2','1.16.5','1.17','1.17.1','1.18','1.18.1','1.18.2'] + ['1.19'] + [f'1.19.{i}' for i in range(1,5)] + ['1.20'] + [f'1.20.{i}' for i in range(1,7)] + ['1.21'] + [f'1.21.{i}' for i in range(1,12)] + ['26.1','26.1.1','26.1.2','26.2','26.3']
 def read(url):
     request=urllib.request.Request(url,headers={'User-Agent':'LazoDiscs/1.0.8 (https://github.com/eyecrasher0/LazoDiscs)'})
     with urllib.request.urlopen(request,timeout=45) as response:return json.load(response)
 def resolve():
     manifest_path=ROOT/'compatibility.json'
     previous=json.loads(manifest_path.read_text())
-    minecraft_versions=previous.get('requestedMinecraftVersions',MC)
+    minecraft_versions=previous['requestedMinecraftVersions']
     previous_entries={(row['platform'],row['minecraft']):row for row in previous['entries']}
     release_exclusions={(row['platform'],row['minecraft']):row for row in previous['excluded']
                         if row['reason']=='No LazoDiscs 26.4 distribution for this platform'}

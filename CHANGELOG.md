@@ -4,7 +4,7 @@
 
 - Add Minecraft 26.4 builds for Fabric and NeoForge with Plasmo Voice 2.2.0.
 - Play LazoDiscs recordings in Minecraft 26.4 chest playlists. The jukebox advances when the recorded audio finishes.
-- Repeat a recording while the same disc remains in the jukebox on the supported Fabric ports. Removing the disc stops playback.
+- Repeat a finished recording while the same disc remains in the jukebox. This works on the supported Fabric ports and NeoForge 26.4. Removing the disc stops playback.
 - Support wooden jukeboxes from More Jukebox/Noteblock Variants where that mod has a matching Fabric release.
 
 ## 1.0.8

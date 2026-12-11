@@ -256,13 +256,15 @@ def main():
             pending_barriers.append(marker)
             exact_disc=recording(path,playback_discs[path])
             command=(f'execute if data block {x} 79 0 Items[{exact_disc}] '
+                     f'unless data block {x} 79 0 Items[1] '
+                     f'unless data block {x} 81 0 Items[0] '
                      f'unless data block {x} 80 0 RecordItem run say '+marker)
             deadline=time.monotonic()+5
             while marker not in observed_barriers and time.monotonic()<deadline:
                 send(command)
                 time.sleep(.25)
             wait_for(lambda:marker in observed_barriers,1,
-                     'The output hopper did not receive the complete original recording')
+                     'Expected one complete recording in the output hopper and empty input hopper and jukebox')
 
         send('forceload add 0 0')
         time.sleep(1)
@@ -274,7 +276,7 @@ def main():
         cancel_held('/cancelled.wav',cancelled_disc,cancelled_requested,cancelled_release,cancelled_responses,replacement_barrier)
         require_playback('/second.wav',expected_timecode)
         send('data modify block 0 80 0 RecordItem set value {}')
-        short_repeats=2 if target.get('moreJukeboxVariants') else 1
+        short_repeats=2 if playlist or target.get('moreJukeboxVariants') else 1
         require_playback('/short.wav',980,short_repeats)
         send('data modify block 0 80 0 RecordItem set value {}')
         if test_hopper:
@@ -295,7 +297,10 @@ def main():
                      'A recording did not replay with its empty native playlist chest')
             send('setblock 6 80 0 minecraft:air')
             require_hopper_transfer(8,'minecraft:jukebox','/nativeHopper.wav',expected_timecode)
-        send('data get block 0 80 0');time.sleep(2);send('stop')
+        send('data get block 0 80 0')
+        send('forceload remove 0 0')
+        time.sleep(2)
+        send('stop')
         code=process.wait(timeout=60);reader.join(timeout=5)
         if code:raise RuntimeError(f'Mod server exited {code}: {log}')
         assert_clean_playback();assert_retired_playback()

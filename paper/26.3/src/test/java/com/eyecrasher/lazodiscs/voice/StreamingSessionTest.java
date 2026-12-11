@@ -1,5 +1,6 @@
 package com.eyecrasher.lazodiscs.voice;
 
+import com.sedmelluq.discord.lavaplayer.track.playback.AudioTrackExecutor;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
@@ -105,14 +106,15 @@ class StreamingSessionTest {
         var session = new StreamingSession(sender, failure -> { assertNull(failure);completed.set(true); });
         try {
             AudioPlaybackPreparation.start(player,track,null);
+            var decoder = track.getActiveExecutor();
             var playback = StreamingSession.class.getDeclaredField("playback");playback.setAccessible(true);
             playback.set(session,new LavaPcmFeeder.StreamingPlayback(player,track));
-            var tick = StreamingSession.class.getDeclaredMethod("tick", java.util.UUID.class);tick.setAccessible(true);
-            tick.invoke(session,source);
+            var tick = StreamingSession.class.getDeclaredMethod("tick", java.util.UUID.class, AudioTrackExecutor.class);tick.setAccessible(true);
+            tick.invoke(session,source,decoder);
             assertEquals(java.util.List.of(LegacyAudioPacket.FRAME),received);
             audible.clear(); // A listener moves out of range after hearing the source.
             long deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(5);
-            while(!completed.get()&&System.nanoTime()<deadline){tick.invoke(session,source);Thread.sleep(1);}
+            while(!completed.get()&&System.nanoTime()<deadline){tick.invoke(session,source,decoder);Thread.sleep(1);}
             assertTrue(completed.get());
             assertEquals(java.util.List.of(LegacyAudioPacket.FRAME,LegacyAudioPacket.END),received);
             session.close();session.close();

@@ -36,10 +36,10 @@ public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
         }
     }
 
-    @Inject(method = "setTheItem", at = @At("HEAD"), cancellable = true, require = 1)
-    private void lazodiscs$insertWithoutCarrier(ItemStack stack, CallbackInfo ci) {
+    @Inject(method = "setItem", at = @At("HEAD"), cancellable = true, require = 1)
+    private void lazodiscs$insertWithoutCarrier(int slot, ItemStack stack, CallbackInfo ci) {
         JukeboxBlockEntity jukebox = (JukeboxBlockEntity) (Object) this;
-        if (!(jukebox.getLevel() instanceof ServerLevel) || !DiscDataUtil.hasCustomDisc(stack)) return;
+        if (slot != 0 || !(jukebox.getLevel() instanceof ServerLevel) || !DiscDataUtil.hasCustomDisc(stack)) return;
         lazodiscs$setLazoDiscItem(stack);
         lazodiscs$changed(jukebox.getItem(0), "silent-insertion");
         ci.cancel();
@@ -58,7 +58,7 @@ public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
 
     @Inject(method = "setItem", at = @At("RETURN"))
     private void lazodiscs$setItem(int slot, ItemStack stack, CallbackInfo ci) {
-        lazodiscs$changed(stack, "setItem");
+        if (slot == 0) lazodiscs$changed(stack, "setItem");
     }
 
     @Inject(method = "popOutRecord", at = @At("HEAD"))

@@ -2,22 +2,23 @@
 """Update the release guide's dependency table from its reviewed compatibility manifest."""
 import json
 import re
+import subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 p=ROOT/'docs/compatibility-1.0.8.md';text=p.read_text();manifest=json.loads((ROOT/'compatibility.json').read_text())
+historical_release='1.0.8'
+if manifest['release'] != historical_release or any(
+        r.get('lazodiscsRelease', manifest['release']) != historical_release for r in manifest['entries']):
+    historical_manifest='c3cf53ea987febd605c5c1cbff6ee088404586ae:compatibility.json'
+    manifest=json.loads(subprocess.check_output(['git', 'show', historical_manifest], cwd=ROOT))
+
 text=re.sub(r'on \d{4}-\d{2}-\d{2}\.', 'on '+manifest['asOf']+'.', text, count=1)
 platforms=['paper','spigot','purpur','folia','fabric','forge','neoforge']
-historical_release='1.0.8'
-rows={(r['minecraft'],r['platform']):r for r in manifest['entries']
-      if r.get('lazodiscsRelease',manifest['release'])==historical_release}
-later_versions={r['minecraft'] for r in manifest['entries']
-                if r.get('lazodiscsRelease',manifest['release'])!=historical_release}
-historical_versions={mc for mc,_ in rows}
+rows={(r['minecraft'],r['platform']):r for r in manifest['entries']}
 
 start=text.index('| Minecraft |');end=text.index('\n## Choosing',start)
 table='| Minecraft | Paper | Spigot | Purpur | Folia | Fabric | Forge | NeoForge |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n'
 for mc in manifest['requestedMinecraftVersions']:
-    if mc in later_versions and mc not in historical_versions: continue
     cells=[]
     for platform in platforms:
         row=rows.get((mc,platform))

@@ -169,7 +169,7 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
         resolver=module('spigot_resolution_test','tools/resolve-compatibility.py')
         from urllib.error import HTTPError,URLError
         with tempfile.TemporaryDirectory() as temp:
-            root=Path(temp);resolver.ROOT=root;resolver.MC=['1.16.5']
+            root=Path(temp);resolver.ROOT=root
             (root/'compatibility-policy.json').write_text('{"voiceOverrides":{}}')
             manifest=root/'compatibility.json'
             official={'id':'legacy','version_number':'spigot-1.0.11','version_type':'release',
@@ -188,13 +188,14 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
                     return build_response
                 raise AssertionError(url)
 
-            previous = b'{"release":"1.0.8","entries":[],"excluded":[]}'
-            malformed = b'{"release":'
-            manifest.write_bytes(malformed)
-            with patch.object(resolver, 'read', side_effect=AssertionError("Read upstream with an invalid manifest")):
-                with self.assertRaises(json.JSONDecodeError):
-                    resolver.resolve()
-            self.assertEqual(malformed, manifest.read_bytes())
+            previous = b'{"release":"1.0.8","requestedMinecraftVersions":["1.16.5"],"entries":[],"excluded":[]}'
+            for invalid, error in ((b'{"release":', json.JSONDecodeError),
+                                   (b'{"release":"1.0.8","entries":[],"excluded":[]}', KeyError)):
+                manifest.write_bytes(invalid)
+                with patch.object(resolver, 'read', side_effect=AssertionError("Read upstream with an invalid manifest")):
+                    with self.assertRaises(error):
+                        resolver.resolve()
+                self.assertEqual(invalid, manifest.read_bytes())
             manifest.write_bytes(previous)
             with patch.object(resolver, 'read', read), contextlib.redirect_stdout(io.StringIO()):
                 for failure in (URLError('transport timeout'), HTTPError('fixture', 500, 'temporary', None, None),

@@ -2,12 +2,14 @@ package com.eyecrasher.lazodiscs.mixin;
 
 import com.eyecrasher.lazodiscs.LazoDiscs;
 import com.eyecrasher.lazodiscs.access.LazoDiscJukeboxAccess;
+import com.eyecrasher.lazodiscs.config.LazoDiscsConfig;
 import com.eyecrasher.lazodiscs.data.DiscDataUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -20,19 +22,60 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.UUID;
+
 @Mixin(JukeboxBlockEntity.class)
 public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
     @Unique private boolean lazodiscs$recordingFailed;
     @Unique private boolean lazodiscs$playerInsertion;
+    @Unique private UUID lazodiscs$repeatRecording;
+    @Unique private long lazodiscs$repeatAt;
 
     @Override
-    public boolean lazodiscs$recordingFailed() {
-        return lazodiscs$recordingFailed;
+    public void lazodiscs$repeatAfter(UUID recording, long tick) {
+        lazodiscs$repeatRecording = recording;
+        lazodiscs$repeatAt = tick;
     }
 
     @Override
     public void lazodiscs$markRecordingFailed() {
         lazodiscs$recordingFailed = true;
+        lazodiscs$repeatRecording = null;
+    }
+
+    @Override
+    public boolean lazodiscs$handleRecordingTick(ServerLevel level) {
+        if (lazodiscs$recordingFailed) return true;
+
+        JukeboxBlockEntity jukebox = (JukeboxBlockEntity) (Object) this;
+        BlockPos pos = jukebox.getBlockPos();
+        if (lazodiscs$repeatRecording != null) {
+            if (level.getGameTime() < lazodiscs$repeatAt) return true;
+            UUID recording = lazodiscs$repeatRecording;
+            lazodiscs$repeatRecording = null;
+            if (level.getBlockEntity(pos) == jukebox && level.getBlockState(pos).is(Blocks.JUKEBOX)
+                    && !LazoDiscs.playback().isPlayingAt(level, pos)) {
+                DiscDataUtil.read(jukebox.getTheItem())
+                        .filter(disc -> disc.id().equals(recording))
+                        .ifPresent(disc -> {
+                            boolean allowRepeat = !LazoDiscsConfig.REQUIRE_PERMISSION_FOR_PLAY.get();
+                            if (JukeboxBlockEntity.isInPlaylistMode(level, pos)) {
+                                lazodiscs$advancePlaylist(allowRepeat);
+                            } else if (allowRepeat) {
+                                LazoDiscs.playback().start(level, pos, disc, "track-loop");
+                            }
+                        });
+            }
+            return true;
+        }
+
+        if (!jukebox.getSongPlayer().isPlaying() && LazoDiscsConfig.REQUIRE_PERMISSION_FOR_PLAY.get()
+                && DiscDataUtil.hasCustomDisc(jukebox.getTheItem())
+                && JukeboxBlockEntity.isInPlaylistMode(level, pos)) {
+            lazodiscs$advancePlaylist(false);
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -42,9 +85,8 @@ public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
     @Inject(method = "tickWithRecord", at = @At("HEAD"), cancellable = true)
     private static void lazodiscs$deferPlaylistUntilAudioEnds(
             Level level, BlockPos pos, BlockState state, JukeboxBlockEntity jukebox, CallbackInfo ci) {
-        // A failed recording stays idle, even in a playlist with an empty chest.
-        if (level instanceof ServerLevel && jukebox instanceof LazoDiscJukeboxAccess access
-                && access.lazodiscs$recordingFailed()) {
+        if (level instanceof ServerLevel serverLevel && jukebox instanceof LazoDiscJukeboxAccess access
+                && access.lazodiscs$handleRecordingTick(serverLevel)) {
             ci.cancel();
         }
     }
@@ -63,6 +105,7 @@ public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
     @Inject(method = "setTheItem", at = @At("RETURN"))
     private void lazodiscs$setTheItem(ItemStack stack, CallbackInfo ci) {
         lazodiscs$recordingFailed = false;
+        lazodiscs$repeatRecording = null;
         JukeboxBlockEntity self = (JukeboxBlockEntity) (Object) this;
         if (lazodiscs$playerInsertion && self.getLevel() instanceof ServerLevel level) {
             LazoDiscs.playback().onPlayerInserted(level, self.getBlockPos(), self.getTheItem());
@@ -79,6 +122,7 @@ public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
     @Inject(method = "loadAdditional", at = @At("RETURN"))
     private void lazodiscs$loadAdditional(ValueInput input, CallbackInfo ci) {
         lazodiscs$recordingFailed = false;
+        lazodiscs$repeatRecording = null;
         lazodiscs$resync("loadAdditional");
     }
 
@@ -111,6 +155,7 @@ public abstract class JukeboxBlockEntityMixin implements LazoDiscJukeboxAccess {
     }
 
     private void lazodiscs$stop(String reason) {
+        lazodiscs$repeatRecording = null;
         JukeboxBlockEntity self = (JukeboxBlockEntity) (Object) this;
         Level level = self.getLevel();
         BlockPos pos = self.getBlockPos();

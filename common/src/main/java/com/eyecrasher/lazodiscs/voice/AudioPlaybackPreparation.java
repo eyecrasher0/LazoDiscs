@@ -35,27 +35,23 @@ public final class AudioPlaybackPreparation {
         AudioTrackExecutor decoder = prepare(player, track, playbackFailure, cancelled, drained);
         // LavaPlayer detaches the active executor when it consumes the buffer terminator.
         // The captured executor reports FINISHED after delivering any decoder error.
-        return new Completion(track, () -> decoder.getState() == AudioTrackState.FINISHED, drained);
+        return new Completion(track, decoder, drained);
     }
 
     public static final class Completion implements BooleanSupplier {
         private final AudioTrack track;
-        private final BooleanSupplier decoderFinished;
+        private final AudioTrackExecutor decoder;
         private final AtomicBoolean drained;
         private final AtomicBoolean probed = new AtomicBoolean();
 
-        private Completion(AudioTrack track, BooleanSupplier decoderFinished, AtomicBoolean drained) {
+        private Completion(AudioTrack track, AudioTrackExecutor decoder, AtomicBoolean drained) {
             this.track = track;
-            this.decoderFinished = decoderFinished;
+            this.decoder = decoder;
             this.drained = drained;
         }
 
-        public static Completion unobserved(AudioTrack track) {
-            return new Completion(track, () -> track.getState() == AudioTrackState.FINISHED, new AtomicBoolean());
-        }
-
         public boolean decoderFinished() {
-            return decoderFinished.getAsBoolean();
+            return decoder.getState() == AudioTrackState.FINISHED;
         }
 
         @Override

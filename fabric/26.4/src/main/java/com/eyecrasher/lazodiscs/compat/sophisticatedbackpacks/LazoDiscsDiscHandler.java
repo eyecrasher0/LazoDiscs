@@ -188,13 +188,19 @@ public final class LazoDiscsDiscHandler {
     private static Object dispatchMethod(Object proxyObj, String methodName, Object[] args) {
         try {
             switch (methodName) {
-                case "play" -> {
-                    if (!(args[0] instanceof ServerLevel level)) return false;
-                    UUID storageUuid = (UUID) args[2];
+                case "play", "playDisc" -> {
+                    boolean soundCallback = methodName.equals("play");
+                    if (!(args[0] instanceof ServerLevel level)) return soundCallback ? Boolean.FALSE : null;
                     boolean block = args[1] instanceof BlockPos;
-                    ItemStack discStack = (ItemStack) args[block ? 3 : 4];
-                    if (!DiscDataUtil.hasCustomDisc(discStack)) return false;
-                    Runnable onFinished = () -> invokeSoundFinished(level, storageUuid);
+                    ItemStack discStack = (ItemStack) args[soundCallback && !block ? 4 : 3];
+                    if (!DiscDataUtil.hasCustomDisc(discStack)) return soundCallback ? Boolean.FALSE : null;
+                    Object handled = soundCallback ? Boolean.TRUE : null;
+                    if (LazoDiscsConfig.REQUIRE_PERMISSION_FOR_PLAY.get()) return handled;
+
+                    UUID storageUuid = (UUID) args[2];
+                    Runnable onFinished = soundCallback
+                            ? () -> invokeSoundFinished(level, storageUuid)
+                            : (Runnable) args[args.length - 1];
                     if (block) {
                         playDiscBlock(
                                 level, (BlockPos) args[1], storageUuid, discStack, onFinished);
@@ -204,11 +210,11 @@ public final class LazoDiscsDiscHandler {
                                 (Vec3) args[1],
                                 storageUuid,
                                 discStack,
-                                (int) args[3],
+                                (int) args[soundCallback ? 3 : 4],
                                 onFinished);
                     }
                     // A custom recording must never fall through to the vanilla song.
-                    return true;
+                    return handled;
                 }
                 case "stop" -> {
                     stopSource((UUID) args[2]);
@@ -235,23 +241,6 @@ public final class LazoDiscsDiscHandler {
                 }
                 case "getMusicDiscSize" -> {
                     return 0;
-                }
-                case "playDisc" -> {
-                    ServerLevel level = (ServerLevel) args[0];
-                    UUID storageUuid = (UUID) args[2];
-                    ItemStack discStack = (ItemStack) args[3];
-                    Runnable onFinished;
-                    if (args.length == 5) {
-                        BlockPos pos = (BlockPos) args[1];
-                        onFinished = (Runnable) args[4];
-                        playDiscBlock(level, pos, storageUuid, discStack, onFinished);
-                    } else {
-                        Vec3 pos = (Vec3) args[1];
-                        int entityId = (int) args[4];
-                        onFinished = (Runnable) args[5];
-                        playDiscEntity(level, pos, storageUuid, discStack, entityId, onFinished);
-                    }
-                    return null;
                 }
                 case "toString" -> {
                     return "LazoDiscsDiscHandler-proxy";

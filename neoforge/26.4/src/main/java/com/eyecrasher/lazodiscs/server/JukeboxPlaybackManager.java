@@ -13,7 +13,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.JukeboxBlock;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -23,6 +25,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public final class JukeboxPlaybackManager {
     public static final JukeboxPlaybackManager INSTANCE = new JukeboxPlaybackManager();
+    private static final int HOPPER_TRANSFER_WINDOW_TICKS = 9;
 
     private final Map<SourceKey, ActiveJukeboxSource> active = new ConcurrentHashMap<>();
 
@@ -64,6 +67,12 @@ public final class JukeboxPlaybackManager {
         }
 
         ItemStack stack = jukebox.getTheItem();
+        var state = level.getBlockState(pos);
+        boolean hasRecord = !stack.isEmpty();
+        if (state.is(Blocks.JUKEBOX) && state.getValue(JukeboxBlock.HAS_RECORD) != hasRecord) {
+            level.setBlock(pos, state.setValue(JukeboxBlock.HAS_RECORD, hasRecord), Block.UPDATE_CLIENTS);
+        }
+
         if (DiscDataUtil.hasCustomDisc(stack)) {
             onJukeboxItemChanged(level, pos, stack, reason);
         } else {
@@ -183,13 +192,18 @@ public final class JukeboxPlaybackManager {
             if (level.hasChunkAt(pos) && isValidJukebox(level, pos)
                     && level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukebox
                     && DiscDataUtil.read(jukebox.getTheItem()).filter(disc -> disc.id().equals(current.disc().id())).isPresent()) {
-                boolean allowAutomaticPlayback = !LazoDiscsConfig.REQUIRE_PERMISSION_FOR_PLAY.get();
-                if (completed && allowAutomaticPlayback && JukeboxBlockEntity.isInPlaylistMode(level, pos)
-                        && jukebox instanceof LazoDiscJukeboxAccess access) {
-                    access.lazodiscs$advancePlaylist(true);
-                } else {
-                    stopRecordedSong(level, jukebox, !completed || !allowAutomaticPlayback);
+                if (completed && jukebox instanceof LazoDiscJukeboxAccess access) {
+                    boolean allowRepeat = !LazoDiscsConfig.REQUIRE_PERMISSION_FOR_PLAY.get();
+                    if (JukeboxBlockEntity.isInPlaylistMode(level, pos)) {
+                        ItemStack finishedStack = jukebox.getTheItem();
+                        access.lazodiscs$advancePlaylist(allowRepeat);
+                        if (allowRepeat || jukebox.getTheItem() != finishedStack) return;
+                    } else if (allowRepeat) {
+                        access.lazodiscs$repeatAfter(
+                                current.disc().id(), level.getGameTime() + HOPPER_TRANSFER_WINDOW_TICKS);
+                    }
                 }
+                stopRecordedSong(level, jukebox, !completed);
             }
         }
     }

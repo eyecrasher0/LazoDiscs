@@ -417,10 +417,6 @@ public final class LavaPcmFeeder {
 
     public record StreamingPlayback(AudioPlayer player, AudioTrack track,
                                     AudioPlaybackPreparation.Completion completed) implements AutoCloseable {
-        public StreamingPlayback(AudioPlayer player, AudioTrack track) {
-            this(player, track, AudioPlaybackPreparation.Completion.unobserved(track));
-        }
-
         @Override
         public void close() {
             try {
