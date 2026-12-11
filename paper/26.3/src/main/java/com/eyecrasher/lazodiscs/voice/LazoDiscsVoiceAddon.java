@@ -30,6 +30,7 @@ import java.io.InputStream;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 @Addon(
@@ -90,6 +91,10 @@ public final class LazoDiscsVoiceAddon implements AddonInitializer {
      * Called on the server thread; uses the actual Bukkit world instance, including custom worlds.
      */
     public Session create(Location location, CustomDiscData disc, Consumer<String> finished) {
+        return create(location, disc, (completed, failure) -> finished.accept(failure));
+    }
+
+    public Session create(Location location, CustomDiscData disc, BiConsumer<Boolean, String> finished) {
         ServerSourceLine sourceLine = line;
         if (sourceLine == null) throw new IllegalStateException("Plasmo Voice is not initialized");
         McServerWorld world = server.getMinecraftServer().getWorld((Object) location.getWorld());
@@ -112,15 +117,16 @@ public final class LazoDiscsVoiceAddon implements AddonInitializer {
         private final Object lock = new Object();
         private final ServerStaticSource source;
         private final CustomDiscData disc;
-        private final Consumer<String> finished;
+        private final BiConsumer<Boolean, String> finished;
         private final AtomicBoolean closed = new AtomicBoolean();
         private final AtomicReference<String> failure = new AtomicReference<>();
         private volatile Future<?> task;
         private volatile boolean naturallyFinished;
+        private volatile boolean providedFrame;
         private LavaPcmFeeder.StreamingPlayback playback;
         private AudioSender sender;
 
-        private Session(ServerStaticSource source, CustomDiscData disc, Consumer<String> finished) {
+        private Session(ServerStaticSource source, CustomDiscData disc, BiConsumer<Boolean, String> finished) {
             this.source = source;
             this.disc = disc;
             this.finished = finished;
@@ -203,7 +209,6 @@ public final class LazoDiscsVoiceAddon implements AddonInitializer {
             var decoder = ((InternalAudioTrack) opened.track()).getActiveExecutor();
             return new AudioFrameProvider() {
                 private long lastFrame = System.nanoTime();
-                private boolean providedFrame;
 
                 @Override
                 public AudioFrameResult provide20ms() {
@@ -214,10 +219,10 @@ public final class LazoDiscsVoiceAddon implements AddonInitializer {
                         // state.
                         AudioFrame frame = opened.player().provide();
                         if (frame != null) {
+                            var packet = server.getDefaultEncryption().encrypt(frame.getData());
                             lastFrame = System.nanoTime();
                             providedFrame = true;
-                            return new AudioFrameResult.Provided(
-                                    server.getDefaultEncryption().encrypt(frame.getData()));
+                            return new AudioFrameResult.Provided(packet);
                         }
                         if (decoder.getState() == AudioTrackState.FINISHED) {
                             if (!providedFrame)
@@ -240,10 +245,6 @@ public final class LazoDiscsVoiceAddon implements AddonInitializer {
 
         public void stop() {
             finish(true);
-        }
-
-        public boolean completedNaturally() {
-            return naturallyFinished;
         }
 
         private void finish(boolean manual) {
@@ -272,7 +273,7 @@ public final class LazoDiscsVoiceAddon implements AddonInitializer {
                     LazoDiscs.LOGGER.warn("Could not remove disc source: {}", (YoutubeLoginFailure.matches(error) ? LazoDiscsText.youtubeLoginRequired() : error.toString()));
                 }
             }
-            if (!manual) plugin.onMain(() -> finished.accept(failure.get()));
+            if (!manual) plugin.onMain(() -> finished.accept(naturallyFinished, failure.get()));
         }
     }
 

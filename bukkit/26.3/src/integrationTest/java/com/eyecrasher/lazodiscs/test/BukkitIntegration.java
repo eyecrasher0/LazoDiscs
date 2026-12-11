@@ -7,6 +7,7 @@ import com.eyecrasher.lazodiscs.data.CustomDiscData;
 import com.eyecrasher.lazodiscs.data.DiscDataUtil;
 import com.eyecrasher.lazodiscs.paper.JukeboxPlaybackManager;
 import com.eyecrasher.lazodiscs.voice.AudioLoadTask;
+import com.eyecrasher.lazodiscs.voice.LavaPcmFeeder;
 import com.eyecrasher.lazodiscs.voice.LazoDiscsVoiceAddon;
 import com.eyecrasher.lazodiscs.voice.LegacyAudioPacket;
 import com.eyecrasher.lazodiscs.voice.StreamingSession;
@@ -132,7 +133,7 @@ public final class BukkitIntegration extends JavaPlugin {
         setupPlayer();
         legacySessionChecks();
         held = new ItemStack(Material.MUSIC_DISC_CAT);
-        CustomDiscData recorded = disc(audio);
+        CustomDiscData recorded = disc(audio + "?signature=lazodiscs-fixture-signed-token");
         DiscDataUtil.write(held, recorded);
         var event = interaction(block);
         manager.checkPermission(event); manager.insert(event);
@@ -141,8 +142,8 @@ public final class BukkitIntegration extends JavaPlugin {
         waitRegion("positional stream begins", () -> activeCount() == 1, 100, () -> {
             Object active = currentPlayback();
             completedStream = field(field(active, "session"), "stream");
-            waitRegion("recording starts a new session at EOF", () -> currentPlayback() != null
-                    && currentPlayback() != active, 220, () -> {
+            waitRegion("second session sends audio after EOF", () -> currentPlayback() != active
+                    && providedFrame(currentPlayback()), 220, () -> {
                 check(DiscDataUtil.read(((Jukebox) block.getState()).getRecord())
                                 .filter(recorded::equals).isPresent() && streamCount() == 1,
                         "replay keeps the same disc and sends from one stream");
@@ -394,6 +395,12 @@ public final class BukkitIntegration extends JavaPlugin {
     private CustomDiscData disc(String url) { return new CustomDiscData(url, "Fixture", 64, 1, UUID.randomUUID()); }
     private int activeCount() { return ((Map<?,?>) field(manager, "active")).size(); }
     private Object currentPlayback() { return ((Map<?,?>) field(manager, "active")).values().stream().findFirst().orElse(null); }
+    private boolean providedFrame(Object entry) {
+        if (entry == null) return false;
+        Object stream = field(field(entry, "session"), "stream");
+        return field(stream, "playback") instanceof LavaPcmFeeder.StreamingPlayback opened
+                && opened.track().getPosition() > 0;
+    }
     private int streamCount() { return ((Set<?>) field(StreamingSession.class, "ACTIVE")).size(); }
     private static Object field(Object target, String name) {
         try { Class<?> type = target instanceof Class<?> ? (Class<?>) target : target.getClass(); Field field = type.getDeclaredField(name); field.setAccessible(true); return field.get(target instanceof Class<?> ? null : target); }

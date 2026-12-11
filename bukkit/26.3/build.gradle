@@ -202,6 +202,7 @@ def bukkitSources = tasks.register('bukkitSources', Sync) {
         include 'com/eyecrasher/lazodiscs/command/**'
         include 'com/eyecrasher/lazodiscs/config/**'
         include 'com/eyecrasher/lazodiscs/data/**'
+        include 'com/eyecrasher/lazodiscs/paper/HopperTransfer.java'
         include 'com/eyecrasher/lazodiscs/text/**'
     }
     from('../../paper/26.3/src/legacy/java') { exclude 'com/eyecrasher/lazodiscs/data/DiscSongs.java' }

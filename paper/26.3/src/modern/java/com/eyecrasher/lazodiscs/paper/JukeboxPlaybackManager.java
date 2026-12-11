@@ -41,7 +41,6 @@ import java.util.UUID;
 
 /** All world and inventory access in this class runs on the Paper server thread. */
 public final class JukeboxPlaybackManager implements Listener {
-    private static final long HOPPER_TRANSFER_TICKS = 9;
     private final LazoDiscs plugin;
     private final LazoDiscsVoiceAddon voice;
     private final Map<Key, Entry> active = new HashMap<>();
@@ -66,12 +65,19 @@ public final class JukeboxPlaybackManager implements Listener {
         return playlistMode != null && block.getBlockData().matches(playlistMode);
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void nativePlay(GenericGameEvent event) {
-        if (playlistMode == null || !GameEvent.JUKEBOX_PLAY.equals(event.getEvent())) return;
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void nativeSongChanged(GenericGameEvent event) {
+        GameEvent type = event.getEvent();
+        boolean stopped = GameEvent.JUKEBOX_STOP_PLAY.equals(type);
+        boolean slotChanged = GameEvent.BLOCK_CHANGE.equals(type);
+        boolean playing = playlistMode != null && GameEvent.JUKEBOX_PLAY.equals(type);
+        if (event.isAsynchronous() || (!stopped && !slotChanged && !playing)) return;
         Block block = event.getLocation().getBlock();
-        // Native chest swaps (including vanilla songs ending) bypass inventory-move events.
-        if (isPlaylist(block) && !active.containsKey(Key.of(block))) scheduleSync(block);
+        if (block.getType() != Material.JUKEBOX) return;
+        // The native removal/stop event arrives before a chest can insert a copy of the same disc.
+        if (stopped || (slotChanged && !((Jukebox) block.getState()).hasRecord())) stop(Key.of(block));
+        // Cancelling the vibration has no effect on the stored disc or native playing state.
+        if (playing && isPlaylist(block)) scheduleSync(block);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -194,11 +200,12 @@ public final class JukeboxPlaybackManager implements Listener {
         }
         if (old != null && old.disc.equals(disc)) return;
         Entry retired = ended.get(key);
-        if (retired != null && retired.disc.id().equals(disc.id())) return;
+        if (!resume && retired != null && retired.disc.id().equals(disc.id())) return;
         stop(key);
         if (!resume && !jukebox.isPlaying()) return;
         if (!voice.isReady()) {
             stopStandalone(block, jukebox);
+            if (isPlaylist(block)) ended.put(key, new Entry(disc));
             return;
         }
         try {
@@ -206,31 +213,32 @@ public final class JukeboxPlaybackManager implements Listener {
             if (!jukebox.isPlaying()) jukebox.startPlaying();
             Entry entry = new Entry(disc);
             entry.session =
-                    voice.create(block.getLocation(), disc, failure -> finish(key, entry, failure));
+                    voice.create(block.getLocation(), disc,
+                            (completed, failure) -> finish(key, entry, completed, failure));
             active.put(key, entry);
             entry.session.start();
         } catch (Exception | LinkageError error) {
             stop(key);
-            ended.put(key, new Entry(disc));
             stopStandalone(block, jukebox);
+            ended.put(key, new Entry(disc));
             notifyFailure(block.getLocation(), disc, LazoDiscsVoiceAddon.messageOf(error));
             LazoDiscs.LOGGER.warn(
                     "Could not start disc at {}: {}", block.getLocation(), error.toString());
         }
     }
 
-    private void finish(Key key, Entry expected, String failure) {
+    private void finish(Key key, Entry expected, boolean naturallyFinished, String failure) {
         if (!active.remove(key, expected)) return;
         Block block = key.loadedBlock();
         if (block != null
                 && block.getState() instanceof Jukebox jukebox
                 && DiscDataUtil.read(jukebox.getRecord())
                         .filter(disc -> disc.id().equals(expected.disc.id())).isPresent()) {
-            ended.put(key, expected);
-            if (failure != null || !expected.session.completedNaturally()) {
+            if (failure != null || !naturallyFinished) {
                 // On 26.4, stopping a playlist song immediately switches or repeats it.
                 // Keep the failed recording idle until the current slot changes.
                 stopStandalone(block, jukebox);
+                ended.put(key, expected);
                 if (failure != null) notifyFailure(block.getLocation(), expected.disc, failure);
                 return;
             }
@@ -238,10 +246,10 @@ public final class JukeboxPlaybackManager implements Listener {
             // The native stop transition advances 26.4's playlist, including its slot order.
             jukebox.stopPlaying();
             if (playlist && jukebox.isPlaying()) {
-                ended.remove(key, expected);
                 sync(block, false);
             } else {
-                plugin.onRegion(block.getLocation(), HOPPER_TRANSFER_TICKS, () -> repeat(key, expected));
+                ended.put(key, expected);
+                plugin.onRegion(block.getLocation(), HopperTransfer.replayDelay(block), () -> repeat(key, expected));
             }
         }
     }
@@ -273,12 +281,21 @@ public final class JukeboxPlaybackManager implements Listener {
 
     /** Validate only active sources; never load chunks or scan the world on a timer. */
     public void validate() {
-        ended.entrySet().removeIf(item -> {
+        var endedIterator = ended.entrySet().iterator();
+        while (endedIterator.hasNext()) {
+            var item = endedIterator.next();
             Block block = item.getKey().loadedBlock();
-            return block == null || !(block.getState() instanceof Jukebox jukebox)
+            if (block == null || !(block.getState() instanceof Jukebox jukebox)
                     || DiscDataUtil.read(jukebox.getRecord())
-                            .filter(disc -> disc.id().equals(item.getValue().disc.id())).isEmpty();
-        });
+                            .filter(disc -> disc.id().equals(item.getValue().disc.id())).isEmpty()) {
+                endedIterator.remove();
+            } else if (playlistMode != null && !isPlaylist(block) && jukebox.isPlaying()) {
+                // A failed playlist holds its silent carrier until the chest is removed.
+                // Remove the entry before the synchronous native stop event.
+                endedIterator.remove();
+                jukebox.stopPlaying();
+            }
+        }
         var iterator = active.entrySet().iterator();
         while (iterator.hasNext()) {
             var item = iterator.next();

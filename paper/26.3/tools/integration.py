@@ -21,6 +21,7 @@ import wave
 
 MODULE = Path(__file__).resolve().parents[1]
 TARGETS = json.loads((MODULE.parent / 'targets.json').read_text())
+TEST_SIGNED_TOKEN = b"lazodiscs-fixture-signed-token"
 VOICE_BETA_263 = (
     "https://cdn.modrinth.com/data/1bZhdhsH/versions/IYnBidxv/PlasmoVoice-Paper-2.2.0-beta.4.jar",
     "6c61d3a96c63db6bb889a87086d7d9bb9bbe11c02e9091e5546160009f717d0d54dfcaf3de36ffbcc14bfdb0642178c56af9dc502817192a86023f334410fcb6",
@@ -119,9 +120,12 @@ def main():
     cache = (args.work_dir or MODULE / "build" / args.minecraft / "integration").resolve()
     cache.mkdir(parents=True, exist_ok=True)
     download(target["download"]["url"], cache / "paper.jar", "sha256", target["download"]["checksums"]["sha256"])
-    voice = next(row["voice"] for row in json.loads((MODULE.parents[1] / "compatibility.json").read_text())["entries"]
-                 if row["platform"] == "paper" and row["minecraft"] == args.minecraft)
-    url, digest = (voice["url"], voice["sha512"]) if args.plasmo == "stable" else VOICE_BETA_263
+    if args.plasmo == "beta":
+        url, digest = VOICE_BETA_263
+    else:
+        voice = next(row["voice"] for row in json.loads((MODULE.parents[1] / "compatibility.json").read_text())["entries"]
+                     if row["platform"] == "paper" and row["minecraft"] == args.minecraft)
+        url, digest = voice["url"], voice["sha512"]
     download(url, cache / f"pv-{args.plasmo}.jar", "sha512", digest)
     directory = args.output_root.resolve() / "paper" / args.minecraft if args.output_root else MODULE / "build" / args.minecraft
     release = directory / f"libs/lazodiscs-paper-1.0.9+{args.minecraft}.jar"
@@ -188,12 +192,15 @@ def main():
         if code != 0 or not result.exists():
             raise RuntimeError(f"Paper exited {code} without a test result; inspect {run / 'console.log'}")
         report = json.loads(result.read_text())
+        console = (run / "console.log").read_bytes()
+        if TEST_SIGNED_TOKEN in console:
+            raise AssertionError("Playback disclosed the fixture's signed URL token to the console")
         if hashlib.sha256(release.read_bytes()).hexdigest() != tested_hash:
             raise RuntimeError("Release JAR changed while its copied test instance was running")
         if hashlib.sha256(fixture.read_bytes()).hexdigest() != fixture_hash or hashlib.sha256(Path(__file__).read_bytes()).hexdigest() != harness_hash:
             raise RuntimeError("Fixture/verifier changed during integration; rerun")
         report.update(fixture_sha256=fixture_hash, harness_sha256=harness_hash, server_sha256=server_hash, config_sha256=config_hash,
-                      voice_sha512=voice_hash, console_sha256=hashlib.sha256((run / "console.log").read_bytes()).hexdigest(), paper=f"{args.minecraft}-{target['build']}", plasmo=args.plasmo, log=str(run / "console.log"), jar_sha256=tested_hash)
+                      voice_sha512=voice_hash, console_sha256=hashlib.sha256(console).hexdigest(), paper=f"{args.minecraft}-{target['build']}", plasmo=args.plasmo, log=str(run / "console.log"), jar_sha256=tested_hash)
         (cache / f"result-{args.plasmo}.json").write_text(json.dumps(report, indent=2) + "\n")
         print(json.dumps(report, indent=2))
         if report["failure"] is not None:

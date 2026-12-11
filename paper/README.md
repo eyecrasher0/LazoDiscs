@@ -56,6 +56,8 @@ or disconnecting cancels the operation. Ejection, destruction, chunk/world unloa
 and plugin shutdown stop custom audio and pending loads. A recording repeats
 after it finishes while its disc stays in the jukebox. On 26.4, a compatible
 container above the jukebox lets it advance to the next disc instead.
+The `lazodiscs.play` permission applies to direct player insertion. Hoppers
+and native chest playlists operate automatically.
 
 ## Configuration and compatibility
 

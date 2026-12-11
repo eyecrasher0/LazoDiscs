@@ -46,8 +46,6 @@ import java.lang.invoke.MethodType;
 
 /** All world and inventory access in this class runs on the Paper server thread. */
 public final class JukeboxPlaybackManager implements Listener {
-    // A successful song releases the jukebox for a full hopper transfer interval.
-    private static final long HOPPER_TRANSFER_TICKS = 9;
     private final LazoDiscs plugin;
     private final LazoDiscsVoiceAddon voice;
     private final Map<Key, Entry> active = new HashMap<>();
@@ -117,7 +115,7 @@ public final class JukeboxPlaybackManager implements Listener {
                 event.getPlayer().getInventory().setItemInMainHand(remaining);
             else event.getPlayer().getInventory().setItemInOffHand(remaining);
         }
-        retireCompleted(Key.of(jukebox.getBlock()));
+        stop(key);
         if (event.getHand() == EquipmentSlot.HAND) {
             UUID player = event.getPlayer().getUniqueId();
             insertedThisTick.put(player, key);
@@ -177,8 +175,7 @@ public final class JukeboxPlaybackManager implements Listener {
             scheduleSync(block, sounds.expect(block));
         } else {
             sounds.forget(block);
-            Key key = Key.of(block);
-            if (active.containsKey(key) || completed.containsKey(key)) scheduleSync(block);
+            stop(Key.of(block));
         }
     }
 
@@ -298,7 +295,8 @@ public final class JukeboxPlaybackManager implements Listener {
             stopVanilla(jukebox);
             Entry entry = new Entry(disc);
             entry.session =
-                    voice.create(block.getLocation(), disc, failure -> finish(key, entry, failure));
+                    voice.create(block.getLocation(), disc,
+                            (completed, failure) -> finish(key, entry, completed, failure));
             active.put(key, entry);
             entry.session.start();
         } catch (Exception | LinkageError error) {
@@ -310,7 +308,7 @@ public final class JukeboxPlaybackManager implements Listener {
         }
     }
 
-    private void finish(Key key, Entry expected, String failure) {
+    private void finish(Key key, Entry expected, boolean naturallyFinished, String failure) {
         if (!active.remove(key, expected)) return;
         completed.put(key, expected);
         Block block = key.loadedBlock();
@@ -322,8 +320,8 @@ public final class JukeboxPlaybackManager implements Listener {
             stopVanilla(jukebox);
             if (failure != null) {
                 notifyFailure(block.getLocation(), expected.disc, failure);
-            } else if (expected.session.completedNaturally()) {
-                plugin.onRegion(block.getLocation(), HOPPER_TRANSFER_TICKS, () -> repeat(key, expected));
+            } else if (naturallyFinished) {
+                plugin.onRegion(block.getLocation(), HopperTransfer.replayDelay(block), () -> repeat(key, expected));
             }
         }
     }

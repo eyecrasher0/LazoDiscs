@@ -372,7 +372,7 @@ public final class PaperIntegration extends JavaPlugin {
     }
 
     private void legacyPlayback() {
-        put(12, audio);
+        put(12, audio + "?signature=lazodiscs-fixture-signed-token");
         var block = world.getBlockAt(12, 80, 12);
         var recorded = DiscDataUtil.read(((Jukebox) block.getState()).getRecord()).orElseThrow();
         waitFor(
@@ -384,7 +384,7 @@ public final class PaperIntegration extends JavaPlugin {
                     Object first = currentPlayback();
                     waitFor(
                             "legacy recording starts a new session at EOF",
-                            () -> currentPlayback() != null && currentPlayback() != first,
+                            () -> currentPlayback() != first && providedFrame(currentPlayback()),
                             200,
                             () -> {
                                 check(
@@ -526,6 +526,10 @@ public final class PaperIntegration extends JavaPlugin {
     private Object currentPlayback() {
         var active = (Map<?, ?>) field(field(plugin, "playback"), "active");
         return active.values().stream().findFirst().orElse(null);
+    }
+
+    private boolean providedFrame(Object playback) {
+        return playback != null && (Boolean) field(field(playback, "session"), "providedFrame");
     }
 
     private int sourceCount() {

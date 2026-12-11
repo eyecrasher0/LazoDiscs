@@ -36,10 +36,11 @@ class ReleaseVerificationTest(unittest.TestCase):
             build.ROOT = root
             target = root / 'bukkit/26.3'
             target.mkdir(parents=True)
+            (target / 'build.gradle').write_text("version = '1.0.9'\n")
             (root / 'paper').mkdir()
             (root / 'paper/targets.json').write_text('{}')
             (root / 'legacy-client').mkdir()
-            (root / 'compatibility.json').write_text('{"entries":[]}')
+            (root / 'compatibility.json').write_text('{"release":"1.0.8","entries":[]}')
             (root / 'tools/java').mkdir(parents=True)
             probe = root / 'tools/java/PackagedJsonSmoke.java'
             probe.write_text('disposable verifier input')
@@ -57,7 +58,7 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
             out = root / 'output'
             fixture = out / 'bukkit/26.3/libs/lazodiscs-bukkit-integration.jar'
             argv = ['build-matrix', '--platform', 'bukkit', '--versions', '26.3', '--jobs', '1',
-                    '--output-root', str(out), '--resume']
+                    '--release', '1.0.9', '--output-root', str(out), '--resume']
 
             def run(expected_calls):
                 with patch('sys.argv', argv), contextlib.redirect_stdout(io.StringIO()):
@@ -164,6 +165,16 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
             run(5)
             (server.parent/'console.log').write_text('replacement console with no pass evidence')
             run(6)
+
+    def test_bukkit_matrix_rejects_native_only_paper_selection(self):
+        matrix = module('native_only_matrix_test', 'tools/run-server-matrix.py')
+        argv = ['run-server-matrix', '--platform', 'paper', '--versions', '26.4',
+                '--java16', 'unused', '--java17', 'unused', '--java21', 'unused', '--java25', 'unused']
+        stderr = io.StringIO()
+        with patch('sys.argv', argv), contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as exit:
+            matrix.main()
+        self.assertEqual(2, exit.exception.code)
+        self.assertIn('paper/26.3/tools/integration.py', stderr.getvalue())
 
     def test_transient_or_invalid_buildtools_metadata_never_overwrites_the_manifest(self):
         resolver=module('spigot_resolution_test','tools/resolve-compatibility.py')
