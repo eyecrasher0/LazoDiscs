@@ -330,13 +330,13 @@ public final class PaperIntegration extends JavaPlugin {
     }
 
     private void hopperOrLegacyPlayback() throws Exception {
+        world.setChunkForceLoaded(0, 0, true);
         try {
             Jukebox.class.getMethod("getInventory");
         } catch (NoSuchMethodException oldVanilla) {
             legacyPlayback();
             return;
         }
-        world.setChunkForceLoaded(0, 0, true);
         world.getBlockAt(8, 80, 8).setType(Material.JUKEBOX);
         world.getBlockAt(8, 81, 8).setType(Material.HOPPER);
         world.getBlockAt(8, 79, 8).setType(Material.HOPPER);
