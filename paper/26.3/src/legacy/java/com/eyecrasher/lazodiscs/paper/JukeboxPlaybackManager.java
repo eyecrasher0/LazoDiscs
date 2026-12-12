@@ -175,7 +175,8 @@ public final class JukeboxPlaybackManager implements Listener {
             scheduleSync(block, sounds.expect(block));
         } else {
             sounds.forget(block);
-            stop(Key.of(block));
+            // Spigot temporarily empties the slot before the cancellable hopper transfer.
+            scheduleSync(block);
         }
     }
 

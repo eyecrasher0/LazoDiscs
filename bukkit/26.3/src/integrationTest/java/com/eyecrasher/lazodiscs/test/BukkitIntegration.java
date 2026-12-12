@@ -31,11 +31,13 @@ import org.bukkit.WorldCreator;
 import org.bukkit.WorldType;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.Hopper;
 import org.bukkit.block.Jukebox;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.permissions.PermissionDefault;
@@ -287,9 +289,40 @@ public final class BukkitIntegration extends JavaPlugin {
                 () -> ((AtomicBoolean) field(completedStream, "manualStop")).get(), 80, () ->
                         scheduler.region(location, 20, () -> guarded(() -> {
                             check(activeCount() == 0 && streamCount() == 0, "ejected disc cannot start another replay");
-                            cancelPendingLoad();
+                            checkHopperExtraction(location.getBlock());
                         })));
     }
+
+    private void checkHopperExtraction(Block block) {
+        if (!(block.getState() instanceof InventoryHolder)) {
+            cancelPendingLoad();
+            return;
+        }
+        insert(block, audio);
+        CustomDiscData recording = DiscDataUtil.read(((Jukebox) block.getState()).getRecord()).orElseThrow();
+        waitRegion("recording sends audio before the hopper is placed", () -> providedFrame(currentPlayback()), 100, () -> {
+            Object playing = currentPlayback();
+            Object stream = field(field(playing, "session"), "stream");
+            Block lower = block.getRelative(BlockFace.DOWN);
+            lower.setType(Material.HOPPER);
+            scheduler.region(block.getLocation(), 12, () -> guarded(() -> {
+                check(currentPlayback() == playing && ((Hopper) lower.getState()).getInventory().isEmpty(),
+                        "lower hopper cannot interrupt an active recording");
+                waitRegion("lower hopper extracts the recording at EOF", () ->
+                        DiscDataUtil.read(((Hopper) lower.getState()).getInventory().getItem(0))
+                                .filter(recording::equals).isPresent(), 160, () -> {
+                    check(((Number) field(stream, "sequence")).longValue() >= 145,
+                            "audio reached the end before hopper extraction");
+                    check(((Jukebox) block.getState()).getRecord().getType().isAir()
+                            && activeCount() == 0, "extracted recording cannot replay");
+                    ((Hopper) lower.getState()).getInventory().clear();
+                    lower.setType(Material.AIR);
+                    cancelPendingLoad();
+                });
+            }));
+        });
+    }
+
     private void cancelPendingLoad() {
         insert(location.getBlock(), audio.replace("test.wav", "held-cancel.wav"));
         waitRegion("cancel request is actually in flight", () -> control("cancel-started"), 80, () -> {

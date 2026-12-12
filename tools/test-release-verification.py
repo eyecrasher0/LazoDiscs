@@ -166,15 +166,17 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
             (server.parent/'console.log').write_text('replacement console with no pass evidence')
             run(6)
 
-    def test_bukkit_matrix_rejects_native_only_paper_selection(self):
+    def test_bukkit_matrix_rejects_explicit_native_paper_targets(self):
         matrix = module('native_only_matrix_test', 'tools/run-server-matrix.py')
-        argv = ['run-server-matrix', '--platform', 'paper', '--versions', '26.4',
-                '--java16', 'unused', '--java17', 'unused', '--java21', 'unused', '--java25', 'unused']
-        stderr = io.StringIO()
-        with patch('sys.argv', argv), contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as exit:
-            matrix.main()
-        self.assertEqual(2, exit.exception.code)
-        self.assertIn('paper/26.3/tools/integration.py', stderr.getvalue())
+        for versions in (['26.4'], ['26.3', '26.4']):
+            with self.subTest(versions=versions):
+                argv = ['run-server-matrix', '--platform', 'paper', '--versions', *versions,
+                        '--java16', 'unused', '--java17', 'unused', '--java21', 'unused', '--java25', 'unused']
+                stderr = io.StringIO()
+                with patch('sys.argv', argv), contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as exit:
+                    matrix.main()
+                self.assertEqual(2, exit.exception.code)
+                self.assertIn('paper/26.3/tools/integration.py', stderr.getvalue())
 
     def test_transient_or_invalid_buildtools_metadata_never_overwrites_the_manifest(self):
         resolver=module('spigot_resolution_test','tools/resolve-compatibility.py')

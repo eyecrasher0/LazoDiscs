@@ -8,6 +8,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.Hopper;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.inventory.InventoryHolder;
 
 /** Allow the hopper below a jukebox to pull before another playback locks it. */
 final class HopperTransfer {
@@ -18,28 +19,35 @@ final class HopperTransfer {
     private HopperTransfer() {}
 
     static long replayDelay(Block jukebox) {
+        if (!(jukebox.getState() instanceof InventoryHolder)) return DEFAULT_TRANSFER_TICKS + 1L;
         Block lower = jukebox.getRelative(BlockFace.DOWN);
         if (lower.getType() != Material.HOPPER || !(lower.getState() instanceof Hopper hopper))
             return DEFAULT_TRANSFER_TICKS + 1L;
+        int transfer = DEFAULT_TRANSFER_TICKS;
+        int check = 1;
         try {
-            if (COOLDOWN != null) {
-                int cooldown = (int) COOLDOWN.invoke(hopper);
-                return Math.max(DEFAULT_TRANSFER_TICKS, cooldown) + 1L;
-            }
             if (SPIGOT_CONFIG != null
                     && SPIGOT_CONFIG.invoke(Bukkit.spigot()) instanceof YamlConfiguration config) {
                 String overrides = "world-settings." + jukebox.getWorld().getName() + ".ticks-per.";
                 String defaults = "world-settings.default.ticks-per.";
-                int transfer = config.getInt(overrides + "hopper-transfer",
+                transfer = config.getInt(overrides + "hopper-transfer",
                         config.getInt(defaults + "hopper-transfer", DEFAULT_TRANSFER_TICKS));
-                int check = config.getInt(overrides + "hopper-check",
+                check = config.getInt(overrides + "hopper-check",
                         config.getInt(defaults + "hopper-check", 1));
-                return Math.max(DEFAULT_TRANSFER_TICKS, Math.max(transfer, check)) + 1L;
             }
         } catch (ReflectiveOperationException ignored) {
-            // The cooldown and Spigot configuration APIs vary by server.
+            // Servers without the Spigot configuration API use the vanilla intervals.
         }
-        return DEFAULT_TRANSFER_TICKS + 1L;
+        int remaining = Math.max(transfer, check);
+        if (COOLDOWN != null) {
+            try {
+                remaining = (int) COOLDOWN.invoke(hopper);
+            } catch (ReflectiveOperationException ignored) {
+                // Use the configured maximum when the current cooldown is unavailable.
+            }
+        }
+        // An unsuccessful check can rearm the hopper just after playback reaches EOF.
+        return Math.max(DEFAULT_TRANSFER_TICKS, Math.max(0, remaining) + (long) Math.max(1, check)) + 1;
     }
 
     private static Method method(Class<?> owner, String name) {
