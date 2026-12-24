@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.net.URI;
@@ -81,7 +82,7 @@ public final class DiscDataUtil {
                 Component.literal(disc.title()).withStyle(ChatFormatting.AQUA));
         hideVanillaDiscTooltip(stack);
         // Remove custom lore. The old extra-tooltip hide component was removed in newer Minecraft.
-        stack.remove(DataComponents.LORE);
+        stack.set(DataComponents.LORE, ItemLore.EMPTY);
     }
 
     public static void clear(ItemStack stack) {
@@ -95,7 +96,7 @@ public final class DiscDataUtil {
             stack.set(DataComponents.CUSTOM_DATA, CustomData.of(root));
         }
         stack.remove(DataComponents.CUSTOM_NAME);
-        stack.remove(DataComponents.LORE);
+        stack.set(DataComponents.LORE, ItemLore.EMPTY);
         showVanillaDiscTooltip(stack);
     }
 
@@ -166,11 +167,9 @@ public final class DiscDataUtil {
         TooltipDisplay tooltip = stack.get(DataComponents.TOOLTIP_DISPLAY);
         if (tooltip == null) return;
 
-        TooltipDisplay visible = tooltip.withHidden(DataComponents.JUKEBOX_PLAYABLE, false);
-        if (visible.equals(TooltipDisplay.DEFAULT)) {
-            stack.remove(DataComponents.TOOLTIP_DISPLAY);
-        } else {
-            stack.set(DataComponents.TOOLTIP_DISPLAY, visible);
-        }
+        // Setting an item's default value drops the override, so an erased disc equals a new one.
+        stack.set(
+                DataComponents.TOOLTIP_DISPLAY,
+                tooltip.withHidden(DataComponents.JUKEBOX_PLAYABLE, false));
     }
 }

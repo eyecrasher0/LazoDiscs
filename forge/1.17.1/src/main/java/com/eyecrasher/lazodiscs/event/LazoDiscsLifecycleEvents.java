@@ -19,6 +19,7 @@ public final class LazoDiscsLifecycleEvents {
 
     @SubscribeEvent
     public static void onServerStopped(FMLServerStoppedEvent event) {
+        com.eyecrasher.lazodiscs.voice.AudioLoadExecutor.shutdownNow();
         // Allows starting another singleplayer world in the same client session.
         LazoDiscsServerBootstrap.resetForIntegratedServer();
         LazoDiscs.setCurrentServer(null);

@@ -117,8 +117,8 @@ class YoutubeLoginFailureTest {
                 log4j.warn("Suspicious exception for playback of _fMQnR0YApg", refused());
                 slf4j.warn("Suspicious exception for playback of _fMQnR0YApg", refused());
                 assertEquals(List.of(
-                        "YouTube requires sign-in (playback of _fMQnR0YApg). Try another link.",
-                        "YouTube requires sign-in (playback of _fMQnR0YApg). Try another link."), shortWarnings);
+                        "YouTube requires sign-in (playback of _fMQnR0YApg). Try another link or enable youtubeSignIn in the LazoDiscs config.",
+                        "YouTube requires sign-in (playback of _fMQnR0YApg). Try another link or enable youtubeSignIn in the LazoDiscs config."), shortWarnings);
                 assertTrue(events.isEmpty(), "Known sign-in stacks must not reach appenders");
 
                 var unexpected = new IOException("Unexpected decoder/network failure");

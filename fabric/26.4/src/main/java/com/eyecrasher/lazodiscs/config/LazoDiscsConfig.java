@@ -48,6 +48,8 @@ public final class LazoDiscsConfig {
             intValue("security.playPermissionLevel", 2, 0, 4);
     public static final IntValue LAVAPLAYER_LOAD_TIMEOUT_SECONDS =
             intValue("lavaplayer.loadTimeoutSeconds", 60, 5, 300);
+    public static final BooleanValue YOUTUBE_SIGN_IN =
+            booleanValue("lavaplayer.youtubeSignIn", false);
     public static final IntValue VALIDATION_INTERVAL_TICKS =
             intValue("playback.validationIntervalTicks", 20, 1, 200);
     public static final BooleanValue SPOTIFY_SEARCH_VIA_YOUTUBE =
@@ -199,6 +201,13 @@ public final class LazoDiscsConfig {
                     "# Maximum concurrent audio load operations (thread pool size for /lazodisc"
                             + " burn and /lazodisc search).\n");
             writer.write("maxConcurrentAudioLoads = 3\n\n");
+            writer.write(
+                    "# Sign in to YouTube when it blocks this server with \"requires sign-in\".\n");
+            writer.write(
+                    "# The first YouTube track prints a page and a code to the console.\n");
+            writer.write(
+                    "# Use a spare Google account. Restart after changing this setting.\n");
+            writer.write("youtubeSignIn = false\n\n");
             writer.write("[security]\n");
             writer.write("# Allow http:// URLs (not recommended \u2014 use HTTPS for security).\n");
             writer.write("allowHttp = false\n\n");

@@ -48,6 +48,8 @@ public final class LazoDiscsConfig {
             intValue("security.playPermissionLevel", 2, 0, 4);
     public static final IntValue LAVAPLAYER_LOAD_TIMEOUT_SECONDS =
             intValue("lavaplayer.loadTimeoutSeconds", 60, 5, 300);
+    public static final BooleanValue YOUTUBE_SIGN_IN =
+            booleanValue("lavaplayer.youtubeSignIn", false);
     public static final IntValue VALIDATION_INTERVAL_TICKS =
             intValue("playback.validationIntervalTicks", 20, 1, 200);
     public static final BooleanValue SPOTIFY_SEARCH_VIA_YOUTUBE =
@@ -98,6 +100,7 @@ public final class LazoDiscsConfig {
                 String key = trimmed.substring(0, eq).trim();
                 String path = section.isBlank() ? key : section + "." + key;
                 String raw = trimmed.substring(eq + 1).trim();
+                if (raw.startsWith("[")) raw = readArray(reader, raw, path);
                 for (Value<?> value : VALUES) {
                     if (value.path.equals(path)) {
                         value.read(raw);
@@ -106,6 +109,33 @@ public final class LazoDiscsConfig {
                 }
             }
         }
+    }
+
+    /** Joins a TOML array written over several lines. */
+    private static String readArray(BufferedReader reader, String first, String path)
+            throws Exception {
+        StringBuilder array = new StringBuilder(stripComment(first));
+        while (!isClosedArray(array)) {
+            String line = reader.readLine();
+            if (line == null) {
+                LazoDiscs.LOGGER.warn("LazoDiscs config list '{}' has no closing bracket", path);
+                return array.append(']').toString();
+            }
+            array.append(' ').append(stripComment(line));
+        }
+        return array.toString();
+    }
+
+    private static boolean isClosedArray(CharSequence value) {
+        char quote = 0;
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (quote == '"' && c == '\\') i++;
+            else if (quote != 0) quote = c == quote ? 0 : quote;
+            else if (c == '"' || c == '\'') quote = c;
+            else if (c == ']') return true;
+        }
+        return false;
     }
 
     private static void writeDefault(Path file) throws Exception {
@@ -171,6 +201,13 @@ public final class LazoDiscsConfig {
                     "# Maximum concurrent audio load operations (thread pool size for /lazodisc"
                             + " burn and /lazodisc search).\n");
             writer.write("maxConcurrentAudioLoads = 3\n\n");
+            writer.write(
+                    "# Sign in to YouTube when it blocks this server with \"requires sign-in\".\n");
+            writer.write(
+                    "# The first YouTube track prints a page and a code to the console.\n");
+            writer.write(
+                    "# Use a spare Google account. Restart after changing this setting.\n");
+            writer.write("youtubeSignIn = false\n\n");
             writer.write("[security]\n");
             writer.write("# Allow http:// URLs (not recommended \u2014 use HTTPS for security).\n");
             writer.write("allowHttp = false\n\n");
@@ -221,6 +258,9 @@ public final class LazoDiscsConfig {
 
     private static String parseString(String raw) {
         String value = stripComment(raw);
+        if (value.length() > 1 && value.startsWith("'") && value.endsWith("'")) {
+            return value.substring(1, value.length() - 1);
+        }
         if (value.startsWith("\"")) {
             int end = findClosingQuote(value);
             if (end > 0) return unescape(value.substring(1, end));

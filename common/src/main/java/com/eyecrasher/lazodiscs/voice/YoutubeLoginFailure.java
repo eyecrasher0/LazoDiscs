@@ -38,6 +38,6 @@ public final class YoutubeLoginFailure {
         String clean = context == null ? "audio load" : context;
         clean = clean.replaceFirst("^Suspicious exception for ", "").replaceAll("[\\r\\n\\p{Cntrl}]", " ");
         if (clean.length() > 180) clean = clean.substring(0, 180);
-        return "YouTube requires sign-in (" + clean + "). Try another link.";
+        return "YouTube requires sign-in (" + clean + "). Try another link or enable youtubeSignIn in the LazoDiscs config.";
     }
 }

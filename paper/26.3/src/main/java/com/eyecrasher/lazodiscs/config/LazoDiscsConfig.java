@@ -22,6 +22,7 @@ public final class LazoDiscsConfig {
     public static final Value<Boolean> SPOTIFY_SEARCH_VIA_YOUTUBE = new Value<>(true);
     public static final Value<Integer> MAX_STREAMING_TRACK_LENGTH_SECONDS = new Value<>(0);
     public static final Value<Integer> MAX_CONCURRENT_AUDIO_LOADS = new Value<>(3);
+    public static final Value<Boolean> YOUTUBE_SIGN_IN = new Value<>(false);
     private static Path directory;
 
     private LazoDiscsConfig() {}
@@ -53,6 +54,7 @@ public final class LazoDiscsConfig {
                 bounded(c.getInt("lavaplayer.maxStreamingTrackLengthSeconds", 0), 0, 86400);
         MAX_CONCURRENT_AUDIO_LOADS.value =
                 bounded(c.getInt("lavaplayer.maxConcurrentAudioLoads", 3), 1, 32);
+        YOUTUBE_SIGN_IN.value = c.getBoolean("lavaplayer.youtubeSignIn", false);
     }
 
     public static Path configDir() {

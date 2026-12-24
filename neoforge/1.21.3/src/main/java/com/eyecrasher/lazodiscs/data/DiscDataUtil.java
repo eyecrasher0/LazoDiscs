@@ -12,6 +12,7 @@ import net.minecraft.util.StringUtil;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.ItemLore;
 
 import java.net.URI;
 import java.util.Locale;
@@ -79,7 +80,7 @@ public final class DiscDataUtil {
                 DataComponents.CUSTOM_NAME,
                 Component.literal(disc.title()).withStyle(ChatFormatting.AQUA));
         // Remove/disable original vanilla music disc tooltip/lore, e.g. "C418 - Cat".
-        stack.remove(DataComponents.LORE);
+        stack.set(DataComponents.LORE, ItemLore.EMPTY);
         stack.set(DataComponents.HIDE_ADDITIONAL_TOOLTIP, Unit.INSTANCE);
     }
 
@@ -94,7 +95,7 @@ public final class DiscDataUtil {
             stack.set(DataComponents.CUSTOM_DATA, CustomData.of(root));
         }
         stack.remove(DataComponents.CUSTOM_NAME);
-        stack.remove(DataComponents.LORE);
+        stack.set(DataComponents.LORE, ItemLore.EMPTY);
         stack.remove(DataComponents.HIDE_ADDITIONAL_TOOLTIP);
     }
 

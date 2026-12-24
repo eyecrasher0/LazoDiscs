@@ -222,7 +222,10 @@ public final class PlasmoVoiceBridge {
                     if (onFinished == null) return;
                     if (!finishedNotified.compareAndSet(false, true)) return;
                     try {
-                        level.getServer().execute(onFinished);
+                        // A full load queue reports failure inside the start call. Hop threads so the
+                        // callback always runs after it and cannot start the next disc recursively.
+                        java.util.concurrent.CompletableFuture.runAsync(
+                                () -> level.getServer().execute(onFinished));
                     } catch (Exception ignored) {
                     }
                 };
@@ -408,7 +411,10 @@ public final class PlasmoVoiceBridge {
                     if (onFinished == null) return;
                     if (!finishedNotified.compareAndSet(false, true)) return;
                     try {
-                        level.getServer().execute(onFinished);
+                        // A full load queue reports failure inside the start call. Hop threads so the
+                        // callback always runs after it and cannot start the next disc recursively.
+                        java.util.concurrent.CompletableFuture.runAsync(
+                                () -> level.getServer().execute(onFinished));
                     } catch (Exception ignored) {
                     }
                 };
@@ -628,7 +634,10 @@ public final class PlasmoVoiceBridge {
                         return;
                     }
 
-                    level.getServer().execute(onFinished);
+                    // A full load queue reports failure inside the start call. Hop threads so the
+                        // callback always runs after it and cannot start the next disc recursively.
+                        java.util.concurrent.CompletableFuture.runAsync(
+                                () -> level.getServer().execute(onFinished));
                 };
 
         Future<?> task =

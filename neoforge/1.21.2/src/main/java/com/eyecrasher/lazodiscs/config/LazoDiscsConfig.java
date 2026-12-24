@@ -30,6 +30,7 @@ public final class LazoDiscsConfig {
     public static final ModConfigSpec.BooleanValue SPOTIFY_SEARCH_VIA_YOUTUBE;
     public static final ModConfigSpec.IntValue MAX_STREAMING_TRACK_LENGTH_SECONDS;
     public static final ModConfigSpec.IntValue MAX_CONCURRENT_AUDIO_LOADS;
+    public static final ModConfigSpec.BooleanValue YOUTUBE_SIGN_IN;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -80,7 +81,7 @@ public final class LazoDiscsConfig {
                                     + " moving platforms refuse to play. When true, position is"
                                     + " projected to real-world coordinates and updated every"
                                     + " physics tick (~60 Hz).")
-                        .define("playback.allowPlaybackOnSablePlatforms", false);
+                        .define("allowPlaybackOnSablePlatforms", false);
         builder.pop();
 
         builder.push("lavaplayer");
@@ -105,6 +106,13 @@ public final class LazoDiscsConfig {
                                 "Maximum concurrent audio load operations (thread pool size for"
                                         + " /lazodisc burn and /lazodisc search).")
                         .defineInRange("maxConcurrentAudioLoads", 3, 1, 32);
+        YOUTUBE_SIGN_IN =
+                builder.comment(
+                                "Sign in to YouTube when it blocks this server with \"requires"
+                                        + " sign-in\". The first YouTube track prints a page and"
+                                        + " a code to the console. Use a spare Google account."
+                                        + " Restart after changing this setting.")
+                        .define("youtubeSignIn", false);
         builder.pop();
 
         builder.push("security");
@@ -153,4 +161,8 @@ public final class LazoDiscsConfig {
     }
 
     private LazoDiscsConfig() {}
+
+    public static java.nio.file.Path configDir() {
+        return net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("lazodiscs");
+    }
 }

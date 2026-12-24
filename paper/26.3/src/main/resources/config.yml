@@ -12,6 +12,9 @@ lavaplayer:
   spotifySearchViaYoutube: true
   maxStreamingTrackLengthSeconds: 0
   maxConcurrentAudioLoads: 3
+  # Sign in to YouTube when it blocks this server with "requires sign-in".
+  # The first YouTube track prints a page and a code to the console. Use a spare Google account.
+  youtubeSignIn: false
 security:
   allowHttp: false
   allowHttps: true

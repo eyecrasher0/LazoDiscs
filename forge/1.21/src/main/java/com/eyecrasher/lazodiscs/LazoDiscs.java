@@ -37,8 +37,9 @@ public final class LazoDiscs {
         currentServer = server;
     }
 
-    public LazoDiscs(FMLJavaModLoadingContext context) {
-        IEventBus modBus = context.getModEventBus();
+    // Forge 51 for 1.21 only calls a constructor without arguments.
+    public LazoDiscs() {
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModLoadingContext.get()
                 .registerConfig(
                         ModConfig.Type.COMMON, LazoDiscsConfig.SPEC, "lazodiscs/config.toml");

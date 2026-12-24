@@ -24,7 +24,6 @@ import com.sedmelluq.discord.lavaplayer.track.AudioPlaylist;
 import com.sedmelluq.discord.lavaplayer.track.AudioTrack;
 import com.sedmelluq.discord.lavaplayer.track.AudioTrackInfo;
 
-import dev.lavalink.youtube.YoutubeAudioSourceManager;
 import dev.lavalink.youtube.clients.AndroidMusicWithThumbnail;
 import dev.lavalink.youtube.clients.AndroidVrWithThumbnail;
 import dev.lavalink.youtube.clients.AndroidWithThumbnail;
@@ -60,8 +59,9 @@ public final class LavaPcmFeeder {
 
         try {
             manager.registerSourceManager(
-                    new YoutubeAudioSourceManager(
-                            true,
+                    YoutubeSignIn.createSource(
+                            LazoDiscsConfig.YOUTUBE_SIGN_IN.get(),
+                            LazoDiscsConfig.configDir().resolve("youtube-sign-in.txt"),
                             new MusicWithThumbnail(),
                             new MWebWithThumbnail(),
                             new AndroidMusicWithThumbnail(),

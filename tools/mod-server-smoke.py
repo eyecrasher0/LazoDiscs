@@ -51,6 +51,8 @@ def main():
         command=[installer_java,'-jar',str(installer),'--installServer',str(run)]
         launch=['@'+str(marker)]
         if mc=='1.16.5':marker=run/f'forge-{version}.jar';launch=['-jar',str(marker)]
+        # Early Forge 49 installs only an executable shim, without an argument file.
+        if mc=='1.20.3' and platform=='forge':marker=run/f'forge-{version}-shim.jar';launch=['-jar',str(marker)]
     receipt=folder/'install-success.json'
     expected_install={'platform':platform,'minecraft':mc,'loader':version,'installer_sha256':hashlib.sha256(installer.read_bytes()).hexdigest()}
     prior_install=json.loads(receipt.read_text()) if receipt.exists() else None

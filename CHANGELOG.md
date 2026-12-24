@@ -1,5 +1,19 @@
 # LazoDiscs Changelog
 
+## 1.0.11
+
+Builds for every supported Fabric, Forge and NeoForge version, Minecraft 1.16.5 through 26.4.1. The Paper and Bukkit plugins stay at 1.0.9.
+
+- Add optional YouTube sign-in for servers that YouTube blocks with "requires sign-in". Set `youtubeSignIn = true` in `[lavaplayer]` and restart. The first YouTube track prints a page and a code to the console. Use a spare Google account, because YouTube may block accounts used this way. The account is used only when a track cannot be loaded without it. It is off by default.
+- Update the YouTube library.
+- Forge 1.21: start at all. Earlier builds crashed on Forge 51.0.33 while loading. The server process also exits after `stop` now.
+- Fabric: read `allowedDomains` written over several lines on all versions. It was read as an empty list, which allows every domain.
+- Fabric 1.21.5–26.3: hide the original song line, such as "C418 - Cat", on recorded discs. Record or erase existing discs again to update them.
+- Forge and NeoForge: read `allowPlaybackOnSablePlatforms` from `[playback]`, as documented. It was read from `[playback.playback]`; if you enabled it there, set it again.
+- Stop pending audio loads when the server or singleplayer world closes, on the versions that did not do so.
+- Minecraft 1.20.5 and later: erasing a disc returns it to exactly the same item as an unused disc.
+- Run the finish callback of backpack jukeboxes separately, so a full load queue cannot start the next discs recursively.
+
 ## 1.0.10
 
 Builds for Minecraft 26.4 and 26.4.1 on Fabric and NeoForge. One JAR per loader works on both Minecraft versions. Version 1.0.9 or 1.0.8 remains current for other targets.

@@ -43,9 +43,9 @@ LazoBoombox has different requirements: if you use that add-on, install LazoBoom
 
 ## Compatibility notes
 
-[LazoDiscs 1.0.10](docs/compatibility-1.0.10.md) supports Minecraft 26.4 and 26.4.1 on Fabric and NeoForge, including native chest playlists. The [1.0.9 guide](docs/compatibility-1.0.9.md) also lists the Fabric versions with looping and More Jukebox/Noteblock Variants support.
+[LazoDiscs 1.0.11](docs/compatibility-1.0.11.md) covers all Fabric, Forge and NeoForge versions. [1.0.10](docs/compatibility-1.0.10.md) added Minecraft 26.4 and 26.4.1 on Fabric and NeoForge, including native chest playlists. The [1.0.9 guide](docs/compatibility-1.0.9.md) also lists the Fabric versions with looping and More Jukebox/Noteblock Variants support.
 
-Use Voice 2 where the compatibility guide lists it. Some older server builds use Voice 1. If YouTube requires a sign-in, try another link.
+Use Voice 2 where the compatibility guide lists it. Some older server builds use Voice 1. If YouTube requires a sign-in, try another link or [connect a spare Google account](docs/compatibility-1.0.11.md#youtube-sign-in).
 
 Signed links remain intact on discs. Access cookies are isolated per recording load and are not saved on discs. Spotify matching requires equal song titles after known display labels are removed; a different song with a longer title is rejected.
 
@@ -98,9 +98,9 @@ LazoDiscs позволяет записать свою музыку на обы�
 
 ### Совместимость
 
-[LazoDiscs 1.0.10](docs/compatibility-1.0.10.md) поддерживает Minecraft 26.4 и 26.4.1 на Fabric и NeoForge, включая плейлисты из сундуков. В [инструкции 1.0.9](docs/compatibility-1.0.9.md) перечислены версии Fabric с повтором записи и поддержкой More Jukebox/Noteblock Variants.
+[LazoDiscs 1.0.11](docs/compatibility-1.0.11.md) выпущен для всех версий Fabric, Forge и NeoForge. В [1.0.10](docs/compatibility-1.0.10.md) добавлены Minecraft 26.4 и 26.4.1 на Fabric и NeoForge, включая плейлисты из сундуков. В [инструкции 1.0.9](docs/compatibility-1.0.9.md) перечислены версии Fabric с повтором записи и поддержкой More Jukebox/Noteblock Variants.
 
-Используй Voice 2 там, где он указан в таблице. Для некоторых старых сборок нужен Voice 1. Если YouTube требует входа, попробуй другую ссылку.
+Используй Voice 2 там, где он указан в таблице. Для некоторых старых сборок нужен Voice 1. Если YouTube требует входа, попробуй другую ссылку или [подключи запасной аккаунт Google](docs/compatibility-1.0.11.md#youtube-sign-in).
 
 Подписанные ссылки сохраняются в пластинках полностью. Cookies доступа изолированы для каждой загрузки записи и не сохраняются в пластинке. При подборе Spotify название песни должно совпадать после удаления известных служебных пометок; другая песня с более длинным названием отклоняется.
 

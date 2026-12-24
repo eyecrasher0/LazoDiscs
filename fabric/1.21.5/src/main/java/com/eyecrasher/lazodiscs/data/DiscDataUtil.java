@@ -11,6 +11,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.net.URI;
 import java.util.Locale;
@@ -73,10 +75,9 @@ public final class DiscDataUtil {
         stack.set(
                 DataComponents.CUSTOM_NAME,
                 Component.literal(disc.title()).withStyle(ChatFormatting.AQUA));
-        // Remove/disable original vanilla music disc tooltip/lore, e.g. "C418 - Cat".
-        // In 1.21.1 the original song line is usually produced by the JUKEBOX_PLAYABLE component,
-        // not by the LORE component. HIDE_ADDITIONAL_TOOLTIP removed in 1.21.5+.
-        stack.remove(DataComponents.LORE);
+        // The original song line, e.g. "C418 - Cat", comes from the JUKEBOX_PLAYABLE component.
+        hideVanillaDiscTooltip(stack);
+        stack.set(DataComponents.LORE, ItemLore.EMPTY);
     }
 
     public static void clear(ItemStack stack) {
@@ -90,7 +91,8 @@ public final class DiscDataUtil {
             stack.set(DataComponents.CUSTOM_DATA, CustomData.of(root));
         }
         stack.remove(DataComponents.CUSTOM_NAME);
-        stack.remove(DataComponents.LORE);
+        showVanillaDiscTooltip(stack);
+        stack.set(DataComponents.LORE, ItemLore.EMPTY);
     }
 
     public static String validateUrl(String raw) throws IllegalArgumentException {
@@ -146,5 +148,23 @@ public final class DiscDataUtil {
 
     public static int clampRange(int range) {
         return Math.max(1, Math.min(range, LazoDiscsConfig.MAX_RANGE.get()));
+    }
+
+    private static void hideVanillaDiscTooltip(ItemStack stack) {
+        TooltipDisplay tooltip =
+                stack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
+        stack.set(
+                DataComponents.TOOLTIP_DISPLAY,
+                tooltip.withHidden(DataComponents.JUKEBOX_PLAYABLE, true));
+    }
+
+    private static void showVanillaDiscTooltip(ItemStack stack) {
+        TooltipDisplay tooltip = stack.get(DataComponents.TOOLTIP_DISPLAY);
+        if (tooltip == null) return;
+
+        // Setting an item's default value drops the override, so an erased disc equals a new one.
+        stack.set(
+                DataComponents.TOOLTIP_DISPLAY,
+                tooltip.withHidden(DataComponents.JUKEBOX_PLAYABLE, false));
     }
 }

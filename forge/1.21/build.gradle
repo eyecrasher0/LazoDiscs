@@ -4,7 +4,7 @@ plugins {
     id 'com.gradleup.shadow' version '8.3.11'
 }
 
-version = '1.0.8+1.21'
+version = '1.0.11+1.21'
 group = 'com.eyecrasher'
 
 base {
@@ -109,7 +109,7 @@ dependencies {
         exclude group: 'org.mozilla'
         exclude group: 'org.json'
     }
-    shade('dev.lavalink.youtube:v2:e41dd95f8bd134b51e75080fb28cc805fecb431a-SNAPSHOT') {
+    shade('dev.lavalink.youtube:v2:7e11ffa8e378047f92cf6f61306be769d3bddb80-SNAPSHOT') {
         exclude group: 'org.slf4j', module: 'slf4j-api'
         exclude group: 'commons-io', module: 'commons-io'
         exclude group: 'commons-codec', module: 'commons-codec'
