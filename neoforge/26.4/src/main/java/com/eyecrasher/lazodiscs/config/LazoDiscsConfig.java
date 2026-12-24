@@ -80,7 +80,7 @@ public final class LazoDiscsConfig {
                                     + " moving platforms refuse to play. When true, position is"
                                     + " projected to real-world coordinates and updated every"
                                     + " physics tick (~60 Hz).")
-                        .define("playback.allowPlaybackOnSablePlatforms", false);
+                        .define("allowPlaybackOnSablePlatforms", false);
         builder.pop();
 
         builder.push("lavaplayer");

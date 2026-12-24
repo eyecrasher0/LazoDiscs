@@ -40,7 +40,8 @@
     "26.1.2",
     "26.2",
     "26.3",
-    "26.4"
+    "26.4",
+    "26.4.1"
   ],
   "entries": [
     {
@@ -2588,28 +2589,60 @@
       "minecraft": "26.4",
       "java": 25,
       "voice": {
-        "id": "YLuuqbp0",
-        "version": "fabric-26.4-2.2.0",
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/YLuuqbp0/plasmovoice-fabric-26.4-2.2.0.jar",
-        "sha512": "3a4b7f6be385eaf6e75c811085db798fb73031ac160ce0eb435a05ecefcbd4ec765062894c4a75d09016fced3867b8089c99d0c5c8cf7905ff21535545cab5e2",
+        "id": "bh1YIAbU",
+        "version": "fabric-26.4-2.2.1",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/bh1YIAbU/plasmovoice-fabric-26.4-2.2.1.jar",
+        "sha512": "b31cd8ba6f488e660e301cf067f93a3846c6236d7668d0eea9dcc604a0b4c4a141616d078a2802fe3ca344e794425e0f5b079e39b8718016ff2cbaf2e7d68a95",
         "generation": 2
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.9"
+      "lazodiscsRelease": "1.0.10"
+    },
+    {
+      "platform": "fabric",
+      "minecraft": "26.4.1",
+      "java": 25,
+      "voice": {
+        "id": "bh1YIAbU",
+        "version": "fabric-26.4-2.2.1",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/bh1YIAbU/plasmovoice-fabric-26.4-2.2.1.jar",
+        "sha512": "b31cd8ba6f488e660e301cf067f93a3846c6236d7668d0eea9dcc604a0b4c4a141616d078a2802fe3ca344e794425e0f5b079e39b8718016ff2cbaf2e7d68a95",
+        "generation": 2
+      },
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10",
+      "module": "26.4"
     },
     {
       "platform": "neoforge",
       "minecraft": "26.4",
       "java": 25,
       "voice": {
-        "id": "R7qWJSjm",
-        "version": "neoforge-26.4-2.2.0",
-        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/R7qWJSjm/plasmovoice-neoforge-26.4-2.2.0.jar",
-        "sha512": "fd5f03a1c2e02c54eff6503705805886ed00b6848af43d6676b1f380458dd3bde62e7f62046565567a846b81fd37d6d13389a6e31d6804f02d06e3bb03fdfff6",
+        "id": "gAcnXXPN",
+        "version": "neoforge-26.4-2.2.1",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/gAcnXXPN/plasmovoice-neoforge-26.4-2.2.1.jar",
+        "sha512": "e90199da42c2d7d8569fa151b9bc9a88bf716a0a6267080c0f69faf824ec04cae1aad42adfea1bc0f30dc4ebd589c6eb051a4ec1c6998217dc5c7a19634b6f1a",
         "generation": 2
       },
       "clientLazoDiscsRequired": false,
-      "lazodiscsRelease": "1.0.9"
+      "lazodiscsRelease": "1.0.10",
+      "loaderVersion": "26.4.0.34-beta"
+    },
+    {
+      "platform": "neoforge",
+      "minecraft": "26.4.1",
+      "java": 25,
+      "voice": {
+        "id": "gAcnXXPN",
+        "version": "neoforge-26.4-2.2.1",
+        "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/gAcnXXPN/plasmovoice-neoforge-26.4-2.2.1.jar",
+        "sha512": "e90199da42c2d7d8569fa151b9bc9a88bf716a0a6267080c0f69faf824ec04cae1aad42adfea1bc0f30dc4ebd589c6eb051a4ec1c6998217dc5c7a19634b6f1a",
+        "generation": 2
+      },
+      "clientLazoDiscsRequired": false,
+      "lazodiscsRelease": "1.0.10",
+      "module": "26.4",
+      "loaderVersion": "26.4.1.3-beta"
     }
   ],
   "excluded": [
@@ -3059,9 +3092,19 @@
       "reason": "No LazoDiscs 26.4 distribution for this platform"
     },
     {
+      "platform": "paper",
+      "minecraft": "26.4.1",
+      "reason": "No LazoDiscs 26.4.1 distribution for this platform"
+    },
+    {
       "platform": "purpur",
       "minecraft": "26.4",
       "reason": "No LazoDiscs 26.4 distribution for this platform"
+    },
+    {
+      "platform": "purpur",
+      "minecraft": "26.4.1",
+      "reason": "No LazoDiscs 26.4.1 distribution for this platform"
     },
     {
       "platform": "spigot",
@@ -3069,14 +3112,29 @@
       "reason": "No LazoDiscs 26.4 distribution for this platform"
     },
     {
+      "platform": "spigot",
+      "minecraft": "26.4.1",
+      "reason": "No LazoDiscs 26.4.1 distribution for this platform"
+    },
+    {
       "platform": "folia",
       "minecraft": "26.4",
       "reason": "No LazoDiscs 26.4 distribution for this platform"
     },
     {
+      "platform": "folia",
+      "minecraft": "26.4.1",
+      "reason": "No LazoDiscs 26.4.1 distribution for this platform"
+    },
+    {
       "platform": "forge",
       "minecraft": "26.4",
       "reason": "No LazoDiscs 26.4 distribution for this platform"
+    },
+    {
+      "platform": "forge",
+      "minecraft": "26.4.1",
+      "reason": "No LazoDiscs 26.4.1 distribution for this platform"
     }
   ]
 }

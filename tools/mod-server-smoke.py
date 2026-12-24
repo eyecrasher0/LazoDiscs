@@ -32,7 +32,7 @@ def main():
     fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
     if (folder/'result.json').exists():
         (folder/'result.json').replace(folder/'result-previous.json')
-    module=ROOT/platform/mc;build=(module/'build.gradle').read_text()
+    module=ROOT/platform/target.get('module',mc);build=(module/'build.gradle').read_text()
     installer_java=args.installer_java or (str(Path(os.environ['JAVA_17_HOME'])/'bin/java')
         if platform=='forge' and os.environ.get('JAVA_17_HOME') else args.java)
     run=folder/'server';run.mkdir(exist_ok=True)
@@ -46,7 +46,7 @@ def main():
         if platform=='forge':
             version=re.search(r"net.minecraftforge:forge:([^']+)",build)[1];group='net/minecraftforge/forge';url=f'https://maven.minecraftforge.net/{group}/{version}/forge-{version}-installer.jar'
         else:
-            version=re.search(r"neoForge\s*\{.*?version\s*=\s*'([^']+)'",build,re.S)[1];group='net/neoforged/neoforge';url=f'https://maven.neoforged.net/releases/{group}/{version}/neoforge-{version}-installer.jar'
+            version=target.get('loaderVersion') or re.search(r"neoForge\s*\{.*?version\s*=\s*'([^']+)'",build,re.S)[1];group='net/neoforged/neoforge';url=f'https://maven.neoforged.net/releases/{group}/{version}/neoforge-{version}-installer.jar'
         installer=fetch(url,folder/('installer-'+version+'.jar'));marker=run/'libraries'/group/version/'unix_args.txt'
         command=[installer_java,'-jar',str(installer),'--installServer',str(run)]
         launch=['@'+str(marker)]
@@ -92,7 +92,7 @@ def main():
     cancelled_requested=threading.Event();cancelled_release=threading.Event();cancelled_responses=[]
     hopper_requested=threading.Event();hopper_release=threading.Event()
     cold_disc=str(uuid.uuid4());cancelled_disc=str(uuid.uuid4())
-    playlist=mc=='26.4'
+    playlist=mc in ('26.4','26.4.1')
     test_hopper=bool(variant)
     positive_paths=['/first.wav','/second.wav','/short.wav']
     if playlist:positive_paths.extend(('/playlistA.wav','/playlistB.wav','/playlistLoop.wav','/nativeHopper.wav'))

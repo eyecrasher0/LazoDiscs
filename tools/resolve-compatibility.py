@@ -16,7 +16,7 @@ def resolve():
     minecraft_versions=previous['requestedMinecraftVersions']
     previous_entries={(row['platform'],row['minecraft']):row for row in previous['entries']}
     release_exclusions={(row['platform'],row['minecraft']):row for row in previous['excluded']
-                        if row['reason']=='No LazoDiscs 26.4 distribution for this platform'}
+                        if row['reason'].startswith('No LazoDiscs 26.4')}
     voice=read('https://api.modrinth.com/v2/project/plasmo-voice/version')
     projects={name:read(f'https://fill.papermc.io/v3/projects/{name}') for name in ['paper','folia']}
     available={name:{v for group in project['versions'].values() for v in group} for name,project in projects.items()}
@@ -63,7 +63,7 @@ def resolve():
             if platform in ['paper','spigot','purpur'] and mc=='1.16.5': java=16
             entry={'platform':platform,'minecraft':mc,'java':java,'voice':{'id':row['id'],'version':row['version_number'],'generation':int(generation),'url':file['url'],'sha512':file['hashes']['sha512']},'clientLazoDiscsRequired':generation=='1'}
             existing=previous_entries.get(key,{})
-            for field in ('lazodiscsRelease','moreJukeboxVariants'):
+            for field in ('lazodiscsRelease','moreJukeboxVariants','module','loaderVersion'):
                 if field in existing:
                     entry[field]=existing[field]
             entries.append(entry)

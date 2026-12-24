@@ -229,7 +229,10 @@ public final class PlasmoVoiceBridge {
                     if (onFinished == null) return;
                     if (!finishedNotified.compareAndSet(false, true)) return;
                     try {
-                        level.getServer().execute(onFinished);
+                        // A full load queue reports the failure inside this start call. Running the
+                        // callback there would start the next disc recursively, so always queue it.
+                        var gameServer = level.getServer();
+                        gameServer.schedule(gameServer.wrapRunnable(onFinished));
                     } catch (Exception ignored) {
                     }
                 };
@@ -418,7 +421,10 @@ public final class PlasmoVoiceBridge {
                     if (onFinished == null) return;
                     if (!finishedNotified.compareAndSet(false, true)) return;
                     try {
-                        level.getServer().execute(onFinished);
+                        // A full load queue reports the failure inside this start call. Running the
+                        // callback there would start the next disc recursively, so always queue it.
+                        var gameServer = level.getServer();
+                        gameServer.schedule(gameServer.wrapRunnable(onFinished));
                     } catch (Exception ignored) {
                     }
                 };

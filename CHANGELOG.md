@@ -1,5 +1,19 @@
 # LazoDiscs Changelog
 
+## 1.0.10
+
+Builds for Minecraft 26.4 and 26.4.1 on Fabric and NeoForge. One JAR per loader works on both Minecraft versions. Version 1.0.9 or 1.0.8 remains current for other targets.
+
+- Support Minecraft 26.4.1.
+- Fabric: read `allowedDomains` written over several lines. It was read as an empty list, which allows every domain. Entries in single quotes now work too.
+- Fabric: hide the original song line, such as "C418 - Cat", on recorded discs. Record or erase existing discs again to update them.
+- NeoForge: read `allowPlaybackOnSablePlatforms` from `[playback]`, as documented. It was read from `[playback.playback]`; if you enabled it there, set it again.
+- NeoForge: stop pending audio loads when the server or singleplayer world closes.
+- Erasing a disc returns it to exactly the same item as an unused disc.
+- Queue the finish callback of backpack jukeboxes, so a full load queue cannot start the next discs recursively.
+
+Plasmo Voice 2.2.1 crashes the server on NeoForge 26.4.1.4-beta and 26.4.1.5-beta when a player joins, with or without LazoDiscs. Use NeoForge 26.4.1.3-beta until Plasmo Voice is updated.
+
 ## 1.0.9
 
 - Add Minecraft 26.4 builds for Fabric and NeoForge with Plasmo Voice 2.2.0.

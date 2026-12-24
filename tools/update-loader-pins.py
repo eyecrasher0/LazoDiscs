@@ -13,7 +13,7 @@ def main():
     entries=json.loads((ROOT/'compatibility.json').read_text())['entries']
     for row in entries:
         platform,mc=row['platform'],row['minecraft']
-        if platform not in ['forge','neoforge']:continue
+        if platform not in ['forge','neoforge'] or 'module' in row:continue
         path=ROOT/platform/mc/'build.gradle';source=path.read_text()
         if platform=='forge':
             chosen=promos.get(mc+'-latest',promos.get(mc+'-recommended'))

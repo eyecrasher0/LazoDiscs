@@ -27,7 +27,8 @@ def main():
     targets=[]
     for platform in ['fabric','forge','neoforge']:
         for entry in manifest['entries']:
-            if entry['platform']==platform:targets.append((platform,entry['minecraft'],ROOT/platform/entry['minecraft']))
+            # An entry with 'module' is served by the JAR of that other Minecraft version.
+            if entry['platform']==platform and 'module' not in entry:targets.append((platform,entry['minecraft'],ROOT/platform/entry['minecraft']))
     for mc in json.loads((ROOT/'paper/targets.json').read_text()):targets.append(('paper',mc,ROOT/'paper/26.3'))
     targets.append(('bukkit','26.3',ROOT/'bukkit/26.3'))
     targets.extend(('legacy-client',p.name,p) for p in sorted((ROOT/'legacy-client').iterdir()) if (p/'build.gradle').exists())
