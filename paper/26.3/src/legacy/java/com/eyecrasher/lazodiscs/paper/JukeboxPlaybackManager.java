@@ -115,7 +115,7 @@ public final class JukeboxPlaybackManager implements Listener {
                 event.getPlayer().getInventory().setItemInMainHand(remaining);
             else event.getPlayer().getInventory().setItemInOffHand(remaining);
         }
-        retireCompleted(Key.of(jukebox.getBlock()));
+        stop(key);
         if (event.getHand() == EquipmentSlot.HAND) {
             UUID player = event.getPlayer().getUniqueId();
             insertedThisTick.put(player, key);
@@ -175,8 +175,8 @@ public final class JukeboxPlaybackManager implements Listener {
             scheduleSync(block, sounds.expect(block));
         } else {
             sounds.forget(block);
-            Key key = Key.of(block);
-            if (active.containsKey(key) || completed.containsKey(key)) scheduleSync(block);
+            // Spigot temporarily empties the slot before the cancellable hopper transfer.
+            scheduleSync(block);
         }
     }
 
@@ -271,6 +271,7 @@ public final class JukeboxPlaybackManager implements Listener {
         stopAll();
     }
 
+    /** Jukebox Playlists calls this through reflection with the same signature as the modern adapter. */
     private void sync(Block block, boolean resume) {
         Key key = Key.of(block);
         if (!(block.getState() instanceof Jukebox jukebox)) {
@@ -280,7 +281,6 @@ public final class JukeboxPlaybackManager implements Listener {
         CustomDiscData disc = DiscDataUtil.read(jukebox.getRecord()).orElse(null);
         Entry old = active.get(key);
         if (disc == null) {
-            retireCompleted(key);
             stop(key);
             return;
         }
@@ -288,7 +288,6 @@ public final class JukeboxPlaybackManager implements Listener {
         Entry ended = completed.get(key);
         if (ended != null && disc.id().equals(ended.disc.id())) return;
         stop(key);
-        retireCompleted(key);
         if (!voice.isReady()) {
             stopVanilla(jukebox);
             return;
@@ -298,7 +297,8 @@ public final class JukeboxPlaybackManager implements Listener {
             stopVanilla(jukebox);
             Entry entry = new Entry(disc);
             entry.session =
-                    voice.create(block.getLocation(), disc, failure -> finish(key, entry, failure));
+                    voice.create(block.getLocation(), disc,
+                            (completed, failure) -> finish(key, entry, completed, failure));
             active.put(key, entry);
             entry.session.start();
         } catch (Exception | LinkageError error) {
@@ -310,7 +310,7 @@ public final class JukeboxPlaybackManager implements Listener {
         }
     }
 
-    private void finish(Key key, Entry expected, String failure) {
+    private void finish(Key key, Entry expected, boolean naturallyFinished, String failure) {
         if (!active.remove(key, expected)) return;
         completed.put(key, expected);
         Block block = key.loadedBlock();
@@ -320,7 +320,22 @@ public final class JukeboxPlaybackManager implements Listener {
                         .filter(expected.disc::equals)
                         .isPresent()) {
             stopVanilla(jukebox);
-            if (failure != null) notifyFailure(block.getLocation(), expected.disc, failure);
+            if (failure != null) {
+                notifyFailure(block.getLocation(), expected.disc, failure);
+            } else if (naturallyFinished) {
+                plugin.onRegion(block.getLocation(), HopperTransfer.replayDelay(block), () -> repeat(key, expected));
+            }
+        }
+    }
+
+    private void repeat(Key key, Entry expected) {
+        if (completed.get(key) != expected) return;
+        Block block = key.loadedBlock();
+        if (block != null && block.getState() instanceof Jukebox jukebox
+                && DiscDataUtil.read(jukebox.getRecord())
+                        .filter(disc -> disc.id().equals(expected.disc.id())).isPresent()) {
+            retireCompleted(key);
+            sync(block, true);
         }
     }
 
@@ -391,8 +406,7 @@ public final class JukeboxPlaybackManager implements Listener {
     private void stop(Key key) {
         Entry entry = active.remove(key);
         if (entry != null) entry.session.stop();
-        Entry ended = completed.get(key);
-        if (ended != null) ended.session.stop();
+        retireCompleted(key);
     }
 
     private void retireCompleted(Key key) {

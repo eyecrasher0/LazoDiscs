@@ -88,7 +88,10 @@ public final class LazoDiscs extends JavaPlugin {
         voice.unload();
     }
     public void onMain(Runnable action) { if (!stopping && isEnabled()) scheduler.global(() -> { if (!stopping) action.run(); }); }
-    public void onRegion(Location location, Runnable action) { if (!stopping && isEnabled()) scheduler.region(location, () -> { if (!stopping) action.run(); }); }
+    public void onRegion(Location location, Runnable action) { onRegion(location, 1, action); }
+    public void onRegion(Location location, long ticks, Runnable action) {
+        if (!stopping && isEnabled()) scheduler.region(location, ticks, () -> { if (!stopping) action.run(); });
+    }
     public void onLegacyRegion(Location location, Runnable action) {
         if (isEnabled() && !scheduler.isFolia() && Bukkit.isPrimaryThread()) action.run();
         else onRegion(location, action);

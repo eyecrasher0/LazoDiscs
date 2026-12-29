@@ -16,6 +16,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.WorldCreator;
 import org.bukkit.WorldType;
+import org.bukkit.block.Block;
 import org.bukkit.block.Hopper;
 import org.bukkit.block.Jukebox;
 import org.bukkit.inventory.ItemStack;
@@ -69,6 +70,9 @@ public final class PaperIntegration extends JavaPlugin {
         world = Bukkit.getWorlds().get(0);
         audio = System.getProperty("lazodiscs.testAudioUrl");
         check(audio != null && voice.isReady(), "Plasmo Voice source line initialized");
+        check(com.eyecrasher.lazodiscs.paper.JukeboxPlaybackManager.class
+                .getDeclaredMethod("sync", org.bukkit.block.Block.class, boolean.class) != null,
+                "Jukebox Playlists playback hook is available");
         check(
                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lazodisc burn " + audio),
                 "command registered with Paper");
@@ -104,7 +108,8 @@ public final class PaperIntegration extends JavaPlugin {
     private void legacyInteractions() {
         var manager =
                 (com.eyecrasher.lazodiscs.paper.JukeboxPlaybackManager) field(plugin, "playback");
-        var block = world.getBlockAt(8, 80, 8);
+        // Keep the ejected test disc away from the hopper fixture.
+        var block = world.getBlockAt(4, 80, 4);
         block.setType(Material.JUKEBOX);
         ItemStack[] held = {new ItemStack(Material.MUSIC_DISC_CAT)};
         var expected = disc(audio);
@@ -330,18 +335,19 @@ public final class PaperIntegration extends JavaPlugin {
     }
 
     private void hopperOrLegacyPlayback() throws Exception {
+        world.setChunkForceLoaded(0, 0, true);
         try {
             Jukebox.class.getMethod("getInventory");
         } catch (NoSuchMethodException oldVanilla) {
             legacyPlayback();
             return;
         }
-        world.setChunkForceLoaded(0, 0, true);
         world.getBlockAt(8, 80, 8).setType(Material.JUKEBOX);
         world.getBlockAt(8, 81, 8).setType(Material.HOPPER);
         world.getBlockAt(8, 79, 8).setType(Material.HOPPER);
         ItemStack item = new ItemStack(Material.MUSIC_DISC_CAT);
-        DiscDataUtil.write(item, disc(audio));
+        var expected = disc(audio);
+        DiscDataUtil.write(item, expected);
         ((Hopper) world.getBlockAt(8, 81, 8).getState()).getInventory().setItem(0, item);
         waitFor(
                 "native legacy hopper inserts and starts audio",
@@ -360,39 +366,49 @@ public final class PaperIntegration extends JavaPlugin {
                             () ->
                                     waitFor(
                                             "native legacy hopper extracts after completion",
-                                            () ->
-                                                    !((Hopper)
-                                                                    world.getBlockAt(8, 79, 8)
-                                                                            .getState())
-                                                            .getInventory()
-                                                            .isEmpty(),
+                                            () -> java.util.Arrays.stream(((Hopper)
+                                                            world.getBlockAt(8, 79, 8).getState())
+                                                            .getInventory().getContents())
+                                                    .anyMatch(extracted -> DiscDataUtil.read(extracted)
+                                                            .filter(expected::equals).isPresent()),
                                             160,
-                                            this::lateEjection));
+                                            () -> {
+                                                check(((Jukebox) world.getBlockAt(8, 80, 8).getState())
+                                                                .getRecord().getType().isAir(),
+                                                        "hopper extracted the recording from its original slot");
+                                                legacyPlayback();
+                                            }));
                 });
     }
 
     private void legacyPlayback() {
-        put(8, audio);
+        put(12, audio + "?signature=lazodiscs-fixture-signed-token");
+        var block = world.getBlockAt(12, 80, 12);
+        var recorded = DiscDataUtil.read(((Jukebox) block.getState()).getRecord()).orElseThrow();
         waitFor(
                 "legacy insertion starts positional source",
-                () -> activeCount() == 1,
+                () -> providedFrame(currentPlayback(block)),
                 100,
                 () -> {
                     check(sourceCount() == 1, "one Plasmo source for legacy jukebox");
+                    Object first = currentPlayback(block);
                     waitFor(
-                            "track completes and source is released",
-                            () -> activeCount() == 0 && sourceCount() == 0,
-                            180,
+                            "legacy recording starts a new session at EOF",
+                            () -> currentPlayback(block) != first && providedFrame(currentPlayback(block)),
+                            200,
                             () -> {
                                 check(
-                                        DiscDataUtil.read(
-                                                        ((Jukebox)
-                                                                        world.getBlockAt(8, 80, 8)
-                                                                                .getState())
-                                                                .getRecord())
-                                                .isPresent(),
-                                        "finished disc is retained");
-                                lateEjection();
+                                        DiscDataUtil.read(((Jukebox) block.getState()).getRecord())
+                                                .filter(recorded::equals).isPresent(),
+                                        "legacy replay keeps the same disc");
+                                check(sourceCount() == 1,
+                                        "only the repeated legacy recording sends audio");
+                                check(((Jukebox) block.getState()).eject(), "eject repeated legacy disc");
+                                later(20, () -> {
+                                    check(activeCount() == 0 && sourceCount() == 0,
+                                            "ejected legacy disc cannot start another replay");
+                                    lateEjection();
+                                });
                             });
                 });
     }
@@ -517,6 +533,21 @@ public final class PaperIntegration extends JavaPlugin {
 
     private int activeCount() {
         return ((Map<?, ?>) field(field(plugin, "playback"), "active")).size();
+    }
+
+    private Object currentPlayback(Block block) {
+        var active = (Map<?, ?>) field(field(plugin, "playback"), "active");
+        for (var entry : active.entrySet()) {
+            Object key = entry.getKey();
+            if (block.getX() == (int) field(key, "x") && block.getY() == (int) field(key, "y")
+                    && block.getZ() == (int) field(key, "z") && block.getWorld().getUID().equals(field(key, "world")))
+                return entry.getValue();
+        }
+        return null;
+    }
+
+    private boolean providedFrame(Object playback) {
+        return playback != null && (Boolean) field(field(playback, "session"), "providedFrame");
     }
 
     private int sourceCount() {

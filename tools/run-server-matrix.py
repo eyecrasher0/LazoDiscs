@@ -29,14 +29,21 @@ def main():
     p.add_argument('--jobs',type=int,default=2,choices=range(1,5));p.add_argument('--platform',nargs='+',default=['paper','purpur','folia'])
     p.add_argument('--versions',nargs='+');p.add_argument('--resume',action='store_true')
     args=p.parse_args();out=args.output_root.resolve();work=args.work_root.resolve()
-    release=out/'bukkit/26.3/libs/lazodiscs-bukkit-1.0.8.jar';fixture=release.with_name('lazodiscs-bukkit-integration.jar')
+    selected=[r for r in json.loads((ROOT/'compatibility.json').read_text())['entries']
+              if r['platform'] in args.platform
+              and (not args.versions or r['minecraft'] in args.versions)]
+    if args.versions and any(r.get('paperPluginOnly') for r in selected):
+        p.error('Requested Paper version requires the native plugin. Use paper/26.3/tools/integration.py.')
+    rows=[r for r in selected if not r.get('paperPluginOnly')]
+    if not rows:
+        p.error('No matching Bukkit targets. Use paper/26.3/tools/integration.py for native-only Paper targets.')
+    release=out/'bukkit/26.3/libs/lazodiscs-bukkit-1.0.11.jar';fixture=release.with_name('lazodiscs-bukkit-integration.jar')
     sha=hashlib.sha256(release.read_bytes()).hexdigest();fixture_sha=hashlib.sha256(fixture.read_bytes()).hexdigest()
     verifier_inputs={'harness_sha256':ROOT/'tools/server-integration.py',
                      'http_fixture_sha256':ROOT/'paper/26.3/tools/integration.py',
                      'config_sha256':ROOT/'bukkit/26.3/src/main/resources/config.yml'}
     verifier_inputs={key:hashlib.sha256(path.read_bytes()).hexdigest() for key,path in verifier_inputs.items()}
     server_pins=json.loads((ROOT/'server-builds.json').read_text())
-    rows=[r for r in json.loads((ROOT/'compatibility.json').read_text())['entries'] if r['platform'] in args.platform and (not args.versions or r['minecraft'] in args.versions)]
     def run(row):
         platform,mc=row['platform'],row['minecraft'];result=work/platform/mc/'result.json'
         if args.resume and result.exists():

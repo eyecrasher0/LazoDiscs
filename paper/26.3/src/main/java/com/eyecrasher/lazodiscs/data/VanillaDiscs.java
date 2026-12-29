@@ -1,6 +1,6 @@
 package com.eyecrasher.lazodiscs.data;
 
-/** Vanilla comparator outputs for Paper versions predating the song getter. */
+/** Vanilla comparator outputs for servers without access to the jukebox song registry. */
 public final class VanillaDiscs {
     private VanillaDiscs() {}
 
@@ -12,7 +12,7 @@ public final class VanillaDiscs {
             case "chirp" -> 4;
             case "far" -> 5;
             case "mall" -> 6;
-            case "mellohi" -> 7;
+            case "mellohi", "flurry" -> 7;
             case "stal", "bounce" -> 8;
             case "strad", "lava_chicken" -> 9;
             case "ward", "tears" -> 10;

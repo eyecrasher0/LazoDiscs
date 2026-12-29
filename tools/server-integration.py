@@ -21,6 +21,8 @@ def main():
     config_sha=hashlib.sha256((ROOT/'bukkit/26.3/src/main/resources/config.yml').read_bytes()).hexdigest()
     args = parser.parse_args()
     entry = next(r for r in json.loads((ROOT/'compatibility.json').read_text())['entries'] if (r['platform'],r['minecraft'])==(args.platform,args.minecraft))
+    if entry.get('paperPluginOnly'):
+        parser.error('Use paper/26.3/tools/integration.py for this native Paper target')
     key = f'{args.platform}/{args.minecraft}'
     cache = (args.work_root/key).resolve(); cache.mkdir(parents=True,exist_ok=True)
     if args.platform=='spigot':
@@ -33,7 +35,7 @@ def main():
     voice = entry['voice']; voice_jar = args.work_root.resolve()/'.voice'/(voice['sha512']+'.jar')
     voice_jar.parent.mkdir(parents=True,exist_ok=True)
     fixture_module.download(voice['url'], voice_jar, 'sha512', voice['sha512'])
-    release = args.output_root.resolve()/'bukkit/26.3/libs/lazodiscs-bukkit-1.0.8.jar'
+    release = args.output_root.resolve()/'bukkit/26.3/libs/lazodiscs-bukkit-1.0.11.jar'
     fixture = release.with_name('lazodiscs-bukkit-integration.jar')
     if not release.is_file() or not fixture.is_file(): raise RuntimeError('Build the Bukkit release and integrationPlugin first')
     fast_root=os.environ.get('LAZO_TEST_RUN_ROOT')
@@ -94,12 +96,15 @@ def main():
                 shutil.move(str(folder),str(cache/name)); folder.symlink_to(cache/name,target_is_directory=True)
         if code!=0 or not result.is_file(): raise RuntimeError(f'Server exit {code}, no fixture result: {run / "console.log"}')
         report=json.loads(result.read_text())
+        console=(run/'console.log').read_bytes()
+        if fixture_module.TEST_SIGNED_TOKEN in console:
+            raise AssertionError("Playback disclosed the fixture's signed URL token to the console")
         if hashlib.sha256(Path(__file__).read_bytes()).hexdigest()!=harness_sha or hashlib.sha256((ROOT/'paper/26.3/tools/integration.py').read_bytes()).hexdigest()!=http_sha:
             raise RuntimeError('Verifier inputs changed during integration; rerun')
         if hashlib.sha256(fixture.read_bytes()).hexdigest()!=tested_fixture_hash or hashlib.sha256((ROOT/'bukkit/26.3/src/main/resources/config.yml').read_bytes()).hexdigest()!=config_sha:
             raise RuntimeError('Fixture/config inputs changed during integration; rerun')
         if hashlib.sha256(release.read_bytes()).hexdigest()!=tested_hash: raise RuntimeError('Release JAR changed during integration')
-        report.update(harness_sha256=harness_sha,http_fixture_sha256=http_sha,config_sha256=config_sha,console_sha256=hashlib.sha256((run/'console.log').read_bytes()).hexdigest(),platform=args.platform,minecraft=args.minecraft,build=pin['build'],voice=voice['version'],jar_sha256=tested_hash,fixture_sha256=tested_fixture_hash,server_sha256=tested_server_hash,voice_sha512=tested_voice_hash,log=str(saved_run/'console.log'))
+        report.update(harness_sha256=harness_sha,http_fixture_sha256=http_sha,config_sha256=config_sha,console_sha256=hashlib.sha256(console).hexdigest(),platform=args.platform,minecraft=args.minecraft,build=pin['build'],voice=voice['version'],jar_sha256=tested_hash,fixture_sha256=tested_fixture_hash,server_sha256=tested_server_hash,voice_sha512=tested_voice_hash,log=str(saved_run/'console.log'))
         (cache/'result.json').write_text(json.dumps(report,indent=2)+'\n'); print(json.dumps(report,indent=2))
         if report['failure'] is not None: raise SystemExit(1)
     finally:

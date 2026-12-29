@@ -2,7 +2,18 @@
 
 ## 1.0.11
 
-Builds for every supported Fabric, Forge and NeoForge version, Minecraft 1.16.5 through 26.4.1. The Paper and Bukkit plugins stay at 1.0.9.
+### Server plugins
+
+- Add optional YouTube sign-in, as in the mods. Set `youtubeSignIn: true` in the `lavaplayer` section of `plugins/LazoDiscs/config.yml` and restart. It is off by default. [Setup](docs/plugin-compatibility-1.0.11.md#youtube-sign-in).
+- Update the YouTube library.
+- Support Minecraft 26.4.1 with a native Paper plugin, including the chest playlists built into the game. It also works on Purpur 26.4.1.
+- Work with [Jukebox Playlists](https://github.com/eyecrasher0/Jukebox-Playlists) again. In 1.0.9, a playlist stayed on the first LazoDiscs recording.
+- One Bukkit JAR covers every supported Spigot version up to 26.4.1.
+- Test with Plasmo Voice 2.2.2 on Paper, Purpur and Folia 1.21 and later. See [plugin compatibility](docs/plugin-compatibility-1.0.11.md).
+
+### Mods
+
+Builds for every supported Fabric, Forge and NeoForge version, Minecraft 1.16.5 through 26.4.1.
 
 - Add optional YouTube sign-in for servers that YouTube blocks with "requires sign-in". Set `youtubeSignIn = true` in `[lavaplayer]` and restart. The first YouTube track prints a page and a code to the console. Use a spare Google account, because YouTube may block accounts used this way. The account is used only when a track cannot be loaded without it. It is off by default.
 - Update the YouTube library.
@@ -26,9 +37,17 @@ Builds for Minecraft 26.4 and 26.4.1 on Fabric and NeoForge. One JAR per loader 
 - Erasing a disc returns it to exactly the same item as an unused disc.
 - Queue the finish callback of backpack jukeboxes, so a full load queue cannot start the next discs recursively.
 
-Plasmo Voice 2.2.1 crashes the server on NeoForge 26.4.1.4-beta and 26.4.1.5-beta when a player joins, with or without LazoDiscs. Use NeoForge 26.4.1.3-beta until Plasmo Voice is updated.
+Plasmo Voice 2.2.1 crashes the server on NeoForge 26.4.1.4-beta and 26.4.1.5-beta when a player joins, with or without LazoDiscs. Plasmo Voice 2.2.2 fixes this.
 
 ## 1.0.9
+
+### Server plugins
+
+- Repeat finished LazoDiscs recordings on the Paper and Bukkit plugins while the disc stays in the jukebox. Ejecting the disc stops playback. A hopper can still take it when the recording ends.
+- Add a native Minecraft 26.4 plugin for Paper Alpha and Plasmo Voice 2.2.0. Chest playlists advance after the recorded audio finishes and can mix custom recordings with vanilla discs.
+- Select the latest compatible stable Plasmo Voice server build for each supported plugin target. See [plugin compatibility](docs/plugin-compatibility-1.0.9.md).
+
+### Mods
 
 - Add Minecraft 26.4 builds for Fabric and NeoForge with Plasmo Voice 2.2.0.
 - Play LazoDiscs recordings in Minecraft 26.4 chest playlists. The jukebox advances when the recorded audio finishes.

@@ -36,10 +36,11 @@ class ReleaseVerificationTest(unittest.TestCase):
             build.ROOT = root
             target = root / 'bukkit/26.3'
             target.mkdir(parents=True)
+            (target / 'build.gradle').write_text("version = '1.0.11'\n")
             (root / 'paper').mkdir()
             (root / 'paper/targets.json').write_text('{}')
             (root / 'legacy-client').mkdir()
-            (root / 'compatibility.json').write_text('{"entries":[]}')
+            (root / 'compatibility.json').write_text('{"release":"1.0.8","entries":[]}')
             (root / 'tools/java').mkdir(parents=True)
             probe = root / 'tools/java/PackagedJsonSmoke.java'
             probe.write_text('disposable verifier input')
@@ -49,7 +50,7 @@ import sys
 from pathlib import Path
 out=Path(next(a.split('=',1)[1] for a in sys.argv if a.startswith('-PlazoOutputRoot=')))
 folder=out/'bukkit/26.3/libs';folder.mkdir(parents=True,exist_ok=True)
-(folder/'lazodiscs-bukkit-1.0.8.jar').write_bytes(b'disposable release archive')
+(folder/'lazodiscs-bukkit-1.0.11.jar').write_bytes(b'disposable release archive')
 (folder/'lazodiscs-bukkit-integration.jar').write_bytes(b'disposable integration archive')
 with (out/'invocations').open('a') as calls:calls.write('build\\n')
 ''')
@@ -57,7 +58,7 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
             out = root / 'output'
             fixture = out / 'bukkit/26.3/libs/lazodiscs-bukkit-integration.jar'
             argv = ['build-matrix', '--platform', 'bukkit', '--versions', '26.3', '--jobs', '1',
-                    '--output-root', str(out), '--resume']
+                    '--release', '1.0.11', '--output-root', str(out), '--resume']
 
             def run(expected_calls):
                 with patch('sys.argv', argv), contextlib.redirect_stdout(io.StringIO()):
@@ -65,7 +66,7 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
                 self.assertEqual(expected_calls, len((out / 'invocations').read_text().splitlines()))
                 receipt = json.loads((out / 'results/build/bukkit/26.3.json').read_text())
                 self.assertEqual(sha(fixture), receipt['fixture_sha256'])
-                self.assertEqual(receipt['sha256'], sha(out / 'release/lazodiscs-bukkit-1.0.8.jar'))
+                self.assertEqual(receipt['sha256'], sha(out / 'release/lazodiscs-bukkit-1.0.11.jar'))
 
             run(1)
             run(1)
@@ -107,7 +108,7 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
             root = Path(temp)
             matrix.ROOT = root
             out, work = root / 'output', root / 'servers'
-            release = out / 'bukkit/26.3/libs/lazodiscs-bukkit-1.0.8.jar'
+            release = out / 'bukkit/26.3/libs/lazodiscs-bukkit-1.0.11.jar'
             release.parent.mkdir(parents=True)
             release.write_bytes(b'release')
             fixture = release.with_name('lazodiscs-bukkit-integration.jar')
@@ -165,6 +166,18 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
             (server.parent/'console.log').write_text('replacement console with no pass evidence')
             run(6)
 
+    def test_bukkit_matrix_rejects_explicit_native_paper_targets(self):
+        matrix = module('native_only_matrix_test', 'tools/run-server-matrix.py')
+        for versions in (['26.4'], ['26.3', '26.4']):
+            with self.subTest(versions=versions):
+                argv = ['run-server-matrix', '--platform', 'paper', '--versions', *versions,
+                        '--java16', 'unused', '--java17', 'unused', '--java21', 'unused', '--java25', 'unused']
+                stderr = io.StringIO()
+                with patch('sys.argv', argv), contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as exit:
+                    matrix.main()
+                self.assertEqual(2, exit.exception.code)
+                self.assertIn('paper/26.3/tools/integration.py', stderr.getvalue())
+
     def test_transient_or_invalid_buildtools_metadata_never_overwrites_the_manifest(self):
         resolver=module('spigot_resolution_test','tools/resolve-compatibility.py')
         from urllib.error import HTTPError,URLError
@@ -173,7 +186,7 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
             (root/'compatibility-policy.json').write_text('{"voiceOverrides":{}}')
             manifest=root/'compatibility.json'
             official={'id':'legacy','version_number':'spigot-1.0.11','version_type':'release',
-                      'date_published':'2026-01-01','loaders':['paper'],'game_versions':['1.16.5'],
+                      'date_published':'2026-01-01','loaders':['paper','spigot','purpur'],'game_versions':['1.16.5'],
                       'files':[{'primary':True,'url':'https://cdn.modrinth.com/official.jar','hashes':{'sha512':'1'*128}}]}
             valid_refs = {key: digit * 40 for key, digit in zip(('BuildData', 'Bukkit', 'CraftBukkit', 'Spigot'), 'aB3d')}
             build_response = {'refs': valid_refs}
@@ -284,7 +297,7 @@ with (out/'invocations').open('a') as calls:calls.write('build\\n')
                 calls.append((version, generation))
                 folder = Path(command[command.index('--work-dir') + 1])
                 folder.mkdir(parents=True, exist_ok=True)
-                jar = root / 'paper' / version / f'libs/lazodiscs-paper-1.0.8+{version}.jar'
+                jar = root / 'paper' / version / f'libs/lazodiscs-paper-1.0.11+{version}.jar'
                 jar.parent.mkdir(parents=True, exist_ok=True)
                 jar.write_bytes(b'disposable candidate')
                 console = folder / 'console.log'

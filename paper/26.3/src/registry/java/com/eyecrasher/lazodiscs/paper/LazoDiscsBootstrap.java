@@ -28,12 +28,8 @@ public final class LazoDiscsBootstrap implements PluginBootstrap {
                                                                 "lazodiscs",
                                                                 "recording_" + output)),
                                                 builder ->
-                                                        builder.soundEvent(
-                                                                        TypedKey.create(
-                                                                                RegistryKey
-                                                                                        .SOUND_EVENT,
-                                                                                Key.key(
-                                                                                        "minecraft:intentionally_empty")))
+                                                        builder.soundEvent(sound -> sound.empty()
+                                                                        .location(Key.key("minecraft:intentionally_empty")))
                                                                 .description(Component.empty())
                                                                 .lengthInSeconds(7 * 24 * 60 * 60)
                                                                 .comparatorOutput(strength));

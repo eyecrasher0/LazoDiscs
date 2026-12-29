@@ -7,6 +7,7 @@ import com.eyecrasher.lazodiscs.data.CustomDiscData;
 import com.eyecrasher.lazodiscs.data.DiscDataUtil;
 import com.eyecrasher.lazodiscs.paper.JukeboxPlaybackManager;
 import com.eyecrasher.lazodiscs.voice.AudioLoadTask;
+import com.eyecrasher.lazodiscs.voice.LavaPcmFeeder;
 import com.eyecrasher.lazodiscs.voice.LazoDiscsVoiceAddon;
 import com.eyecrasher.lazodiscs.voice.LegacyAudioPacket;
 import com.eyecrasher.lazodiscs.voice.StreamingSession;
@@ -30,11 +31,13 @@ import org.bukkit.WorldCreator;
 import org.bukkit.WorldType;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.Hopper;
 import org.bukkit.block.Jukebox;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.permissions.PermissionDefault;
@@ -47,7 +50,8 @@ public final class BukkitIntegration extends JavaPlugin {
             Map.entry("music_disc_13", 1), Map.entry("music_disc_cat", 2),
             Map.entry("music_disc_blocks", 3), Map.entry("music_disc_chirp", 4),
             Map.entry("music_disc_far", 5), Map.entry("music_disc_mall", 6),
-            Map.entry("music_disc_mellohi", 7), Map.entry("music_disc_stal", 8),
+            Map.entry("music_disc_mellohi", 7), Map.entry("music_disc_flurry", 7),
+            Map.entry("music_disc_stal", 8),
             Map.entry("music_disc_bounce", 8), Map.entry("music_disc_strad", 9),
             Map.entry("music_disc_lava_chicken", 9), Map.entry("music_disc_ward", 10),
             Map.entry("music_disc_tears", 10), Map.entry("music_disc_11", 11),
@@ -93,6 +97,9 @@ public final class BukkitIntegration extends JavaPlugin {
 
     private void items() throws Exception {
         check(plugin.isEnabled(), "plugin enables on this server");
+        check(com.eyecrasher.lazodiscs.paper.JukeboxPlaybackManager.class
+                .getDeclaredMethod("sync", org.bukkit.block.Block.class, boolean.class) != null,
+                "Jukebox Playlists playback hook is available");
         check(Bukkit.getPluginManager().getPermission("lazodiscs.burn").getDefault() == PermissionDefault.OP, "burn permission defaults to op");
         check(Bukkit.getPluginManager().getPermission("lazodiscs.play").getDefault() == PermissionDefault.TRUE, "play permission defaults to everyone");
         int discs = 0;
@@ -132,15 +139,22 @@ public final class BukkitIntegration extends JavaPlugin {
         setupPlayer();
         legacySessionChecks();
         held = new ItemStack(Material.MUSIC_DISC_CAT);
-        DiscDataUtil.write(held, disc(audio));
+        CustomDiscData recorded = disc(audio + "?signature=lazodiscs-fixture-signed-token");
+        DiscDataUtil.write(held, recorded);
         var event = interaction(block);
         manager.checkPermission(event); manager.insert(event);
         check(event.isCancelled() && held.getAmount() == 0, "insertion consumes exactly one disc");
         check(DiscDataUtil.read(((Jukebox) block.getState()).getRecord()).isPresent(), "recording inserted into native jukebox");
         waitRegion("positional stream begins", () -> activeCount() == 1, 100, () -> {
-            Object active = ((Map<?,?>) field(manager, "active")).values().iterator().next();
+            Object active = currentPlayback();
             completedStream = field(field(active, "session"), "stream");
-            waitRegion("track finishes and removes audio source", () -> activeCount() == 0 && streamCount() == 0, 220, this::cancelLoad);
+            waitRegion("second session sends audio after EOF", () -> currentPlayback() != active
+                    && providedFrame(currentPlayback()), 220, () -> {
+                check(DiscDataUtil.read(((Jukebox) block.getState()).getRecord())
+                                .filter(recorded::equals).isPresent() && streamCount() == 1,
+                        "replay keeps the same disc and sends from one stream");
+                cancelLoad();
+            });
         });
     }
     private void persistedPolicy() throws Exception {
@@ -273,10 +287,55 @@ public final class BukkitIntegration extends JavaPlugin {
     }
     private void cancelLoad() {
         check(((Number) field(completedStream, "sequence")).longValue() >= 145, "HTTP WAV decoded and 150 Opus frames passed to Voice transport");
-        check(DiscDataUtil.read(((Jukebox) location.getBlock().getState()).getRecord()).isPresent(), "completion keeps the recorded item");
-        ((Jukebox) location.getBlock().getState()).eject();manager.validate();
-        waitRegion("ejection after EOF still retires the client tail", () -> ((AtomicBoolean) field(completedStream, "manualStop")).get(), 80, this::cancelPendingLoad);
+        check(((Jukebox) location.getBlock().getState()).eject(), "eject repeated disc");
+        manager.validate();
+        waitRegion("replay retires the previous client tail",
+                () -> ((AtomicBoolean) field(completedStream, "manualStop")).get(), 80, () ->
+                        scheduler.region(location, 20, () -> guarded(() -> {
+                            check(activeCount() == 0 && streamCount() == 0, "ejected disc cannot start another replay");
+                            checkHopperExtraction(location.getBlock());
+                        })));
     }
+
+    /** Alpha servers whose own hoppers misbehave; listed in docs/plugin-compatibility-1.0.11.md. */
+    private boolean brokenJukeboxHoppers() {
+        String version = Bukkit.getBukkitVersion();
+        // Paper 1.20.5 moves the disc on the second pull without an InventoryMoveItemEvent.
+        // Folia 1.19.4 never pulls from a jukebox.
+        return version.startsWith("1.20.5-") && Bukkit.getVersion().contains("Paper")
+                || version.startsWith("1.19.4-") && scheduler.isFolia();
+    }
+
+    private void checkHopperExtraction(Block block) {
+        if (!(block.getState() instanceof InventoryHolder) || brokenJukeboxHoppers()) {
+            cancelPendingLoad();
+            return;
+        }
+        insert(block, audio);
+        CustomDiscData recording = DiscDataUtil.read(((Jukebox) block.getState()).getRecord()).orElseThrow();
+        waitRegion("recording sends audio before the hopper is placed", () -> providedFrame(currentPlayback()), 100, () -> {
+            Object playing = currentPlayback();
+            Object stream = field(field(playing, "session"), "stream");
+            Block lower = block.getRelative(BlockFace.DOWN);
+            lower.setType(Material.HOPPER);
+            scheduler.region(block.getLocation(), 12, () -> guarded(() -> {
+                check(currentPlayback() == playing && ((Hopper) lower.getState()).getInventory().isEmpty(),
+                        "lower hopper cannot interrupt an active recording");
+                waitRegion("lower hopper extracts the recording at EOF", () ->
+                        DiscDataUtil.read(((Hopper) lower.getState()).getInventory().getItem(0))
+                                .filter(recording::equals).isPresent(), 160, () -> {
+                    check(((Number) field(stream, "sequence")).longValue() >= 145,
+                            "audio reached the end before hopper extraction");
+                    check(((Jukebox) block.getState()).getRecord().getType().isAir()
+                            && activeCount() == 0, "extracted recording cannot replay");
+                    ((Hopper) lower.getState()).getInventory().clear();
+                    lower.setType(Material.AIR);
+                    cancelPendingLoad();
+                });
+            }));
+        });
+    }
+
     private void cancelPendingLoad() {
         insert(location.getBlock(), audio.replace("test.wav", "held-cancel.wav"));
         waitRegion("cancel request is actually in flight", () -> control("cancel-started"), 80, () -> {
@@ -314,36 +373,39 @@ public final class BukkitIntegration extends JavaPlugin {
             return;
         }
         addOfficialLegacySession(Bukkit.getPluginManager().getPlugin("PlasmoVoice").getClass().getClassLoader());
-        insert(location.getBlock(), audio);
-        waitRegion("Voice1 jukebox reaches EOF and retires its active stream", () -> activeCount() == 0 && streamCount() == 0
-                && legacyReceived.stream().anyMatch(packet -> packet.kind == LegacyAudioPacket.END), 220, () -> {
-            var frame = legacyReceived.get(0);
-            var end = legacyReceived.get(legacyReceived.size() - 1);
-            check(frame.kind == LegacyAudioPacket.FRAME && frame.opus.length > 0
-                    && end.kind == LegacyAudioPacket.END && end.source.equals(frame.source)
-                    && legacyReceived.stream().noneMatch(packet -> packet.kind == LegacyAudioPacket.STOP),
-                    "Voice1 listener receives decoded audio then END from the same jukebox before disable");
-            shutdownWithActivePlayback(frame.source);
+        insert(jukebox(2), audio.replace("test.wav", "long.wav"));
+        waitRegion("Voice1 listener receives the longer recording", () -> !legacyReceived.isEmpty(), 100, () -> {
+            var playing = legacyReceived.get(0);
+            check(playing.kind == LegacyAudioPacket.FRAME && playing.opus.length > 0, "long recording sends audio");
+            insert(location.getBlock(), audio);
+            waitRegion("Voice1 listener receives the shorter recording", () -> otherVoiceFrame(playing.source) != null,
+                    100, () -> shutdownWithPendingLoad(jukebox(1), otherVoiceFrame(playing.source).source, playing.source));
         });
     }
-    private void shutdownWithActivePlayback(UUID completed) {
-        int received = legacyReceived.size();
-        insert(jukebox(2), audio);
-        waitRegion("Voice1 listener receives a frame from a second jukebox", () -> legacyReceived.size() > received, 100, () -> {
-            var frame = legacyReceived.get(received);
-            check(frame.kind == LegacyAudioPacket.FRAME && !frame.source.equals(completed)
-                    && activeCount() == 1 && streamCount() == 1, "Voice1 second jukebox is playing before holding another load");
-            shutdownWithPendingLoad(jukebox(1), completed, frame.source);
-        });
+    private LegacyAudioPacket otherVoiceFrame(UUID playing) {
+        for (var packet : legacyReceived)
+            if (packet.kind == LegacyAudioPacket.FRAME && packet.opus.length > 0 && !packet.source.equals(playing))
+                return packet;
+        return null;
     }
     private void shutdownWithPendingLoad(Block block, UUID completed, UUID playing) {
         insert(block, audio.replace("test.wav", "held-shutdown.wav"));
         waitRegion("shutdown request is actually in flight", () -> control("shutdown-started"), 80, () -> {
             Object stream = pendingStream();
             var load = (AudioLoadTask) field(stream, "load");
-            if (completed != null)
-                check(activeCount() == 2 && streamCount() == 2, "Voice1 playback remains active alongside the held load");
-            disableAndCheck(stream, load, completed, playing);
+            if (completed == null) {
+                disableAndCheck(stream, load, null, null);
+                return;
+            }
+            // Prepare the other jukeboxes before EOF so disable runs before replay.
+            waitRegion("short Voice1 recording reaches EOF while the long track and held load are active",
+                    () -> activeCount() == 2 && streamCount() == 2 && legacyReceived.stream().anyMatch(
+                            packet -> packet.source.equals(completed) && packet.kind == LegacyAudioPacket.END),
+                    220, () -> {
+                check(legacyReceived.stream().noneMatch(packet -> packet.source.equals(completed)
+                        && packet.kind == LegacyAudioPacket.STOP), "Voice1 finished tail remains live until disable");
+                disableAndCheck(stream, load, completed, playing);
+            });
         });
     }
     private void disableAndCheck(Object stream, AudioLoadTask load, UUID completed, UUID playing) {
@@ -378,6 +440,13 @@ public final class BukkitIntegration extends JavaPlugin {
     }
     private CustomDiscData disc(String url) { return new CustomDiscData(url, "Fixture", 64, 1, UUID.randomUUID()); }
     private int activeCount() { return ((Map<?,?>) field(manager, "active")).size(); }
+    private Object currentPlayback() { return ((Map<?,?>) field(manager, "active")).values().stream().findFirst().orElse(null); }
+    private boolean providedFrame(Object entry) {
+        if (entry == null) return false;
+        Object stream = field(field(entry, "session"), "stream");
+        return field(stream, "playback") instanceof LavaPcmFeeder.StreamingPlayback opened
+                && opened.track().getPosition() > 0;
+    }
     private int streamCount() { return ((Set<?>) field(StreamingSession.class, "ACTIVE")).size(); }
     private static Object field(Object target, String name) {
         try { Class<?> type = target instanceof Class<?> ? (Class<?>) target : target.getClass(); Field field = type.getDeclaredField(name); field.setAccessible(true); return field.get(target instanceof Class<?> ? null : target); }

@@ -7,7 +7,8 @@ def read(url):
     with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'LazoDiscs/1.0.8 (https://github.com/eyecrasher0/LazoDiscs)'}),timeout=40) as response:return json.load(response)
 def main():
     manifest=json.loads((ROOT/'compatibility.json').read_text())
-    targets={(r['platform'],r['minecraft']) for r in manifest['entries'] if r['platform'] in ['paper','purpur','folia']}
+    targets={(r['platform'],r['minecraft']) for r in manifest['entries']
+             if r['platform'] in ['paper','purpur','folia'] and not r.get('paperPluginOnly')}
     def resolve(pair):
         platform,mc=pair
         if platform=='purpur':

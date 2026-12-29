@@ -21,16 +21,11 @@ import wave
 
 MODULE = Path(__file__).resolve().parents[1]
 TARGETS = json.loads((MODULE.parent / 'targets.json').read_text())
-PV = {
-    "stable": (
-        "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
-        "d9e21e86e52454833f6c22e7f20268c585f5ddde3e8d78ed6480668aed478e021d4e9726baf1d56e755c425885403e011f1db434b3ae1049f9daed7c0da34014",
-    ),
-    "beta": (
-        "https://cdn.modrinth.com/data/1bZhdhsH/versions/IYnBidxv/PlasmoVoice-Paper-2.2.0-beta.4.jar",
-        "6c61d3a96c63db6bb889a87086d7d9bb9bbe11c02e9091e5546160009f717d0d54dfcaf3de36ffbcc14bfdb0642178c56af9dc502817192a86023f334410fcb6",
-    ),
-}
+TEST_SIGNED_TOKEN = b"lazodiscs-fixture-signed-token"
+VOICE_BETA_263 = (
+    "https://cdn.modrinth.com/data/1bZhdhsH/versions/IYnBidxv/PlasmoVoice-Paper-2.2.0-beta.4.jar",
+    "6c61d3a96c63db6bb889a87086d7d9bb9bbe11c02e9091e5546160009f717d0d54dfcaf3de36ffbcc14bfdb0642178c56af9dc502817192a86023f334410fcb6",
+)
 
 
 def download(url, destination, algorithm, digest):
@@ -52,19 +47,20 @@ def download(url, destination, algorithm, digest):
         temporary.unlink(missing_ok=True)
 
 
-def wav_fixture():
+def wav_fixture(seconds=3):
     stream = io.BytesIO()
     with wave.open(stream, "wb") as audio:
         audio.setnchannels(2)
         audio.setsampwidth(2)
         audio.setframerate(48000)
         audio.writeframes(b"".join(struct.pack("<hh", sample, sample) for sample in
-                                  (int(math.sin(i * 2 * math.pi * 440 / 48000) * 2000) for i in range(48000 * 3))))
+                                  (int(math.sin(i * 2 * math.pi * 440 / 48000) * 2000) for i in range(48000 * seconds))))
     return stream.getvalue()
 
 
 class AudioFixture(http.server.BaseHTTPRequestHandler):
     audio = wav_fixture()
+    long_audio = wav_fixture(15)
     shutdown_request = None
     controls = None
 
@@ -88,15 +84,16 @@ class AudioFixture(http.server.BaseHTTPRequestHandler):
             time.sleep(4)
         if self.path == "/stall.wav":
             time.sleep(20)
-        if self.path not in ("/test.wav", "/slow.wav", "/stall.wav", "/held-cancel.wav", "/held-shutdown.wav"):
+        if self.path not in ("/test.wav", "/long.wav", "/slow.wav", "/stall.wav", "/held-cancel.wav", "/held-shutdown.wav"):
             self.send_error(404)
             return
+        data = self.long_audio if self.path == "/long.wav" else self.audio
         try:
             self.send_response(200)
             self.send_header("Content-Type", "audio/wav")
-            self.send_header("Content-Length", str(len(self.audio)))
+            self.send_header("Content-Length", str(len(data)))
             self.end_headers()
-            self.wfile.write(self.audio)
+            self.wfile.write(data)
         except (BrokenPipeError, ConnectionResetError):
             # A retired/disabled client's connection may already be closed.
             pass
@@ -114,7 +111,8 @@ def main():
     parser.add_argument("--java", default=str(Path(os.environ["JAVA_HOME"]) / "bin/java") if "JAVA_HOME" in os.environ else "java")
     parser.add_argument("--work-dir", type=Path, default=None)
     parser.add_argument("--output-root", type=Path, help="External build-matrix output root")
-    parser.add_argument("--plasmo", choices=PV, default="stable")
+    parser.add_argument("--plasmo", choices=("stable", "beta"), default="stable")
+    parser.add_argument("--server-jar", type=Path, help="Test a Paper fork such as Purpur instead of the pinned Paper build")
     args = parser.parse_args()
     if args.plasmo == "beta" and args.minecraft != "26.3":
         parser.error("--plasmo beta supports only Minecraft 26.3")
@@ -122,11 +120,21 @@ def main():
     target = TARGETS[args.minecraft]
     cache = (args.work_dir or MODULE / "build" / args.minecraft / "integration").resolve()
     cache.mkdir(parents=True, exist_ok=True)
-    download(target["download"]["url"], cache / "paper.jar", "sha256", target["download"]["checksums"]["sha256"])
-    url, digest = PV[args.plasmo]
+    if args.server_jar:
+        server_digest = hashlib.sha256(args.server_jar.read_bytes()).hexdigest()
+        shutil.copy2(args.server_jar, cache / "paper.jar")
+    else:
+        server_digest = target["download"]["checksums"]["sha256"]
+        download(target["download"]["url"], cache / "paper.jar", "sha256", server_digest)
+    if args.plasmo == "beta":
+        url, digest = VOICE_BETA_263
+    else:
+        voice = next(row["voice"] for row in json.loads((MODULE.parents[1] / "compatibility.json").read_text())["entries"]
+                     if row["platform"] == "paper" and row["minecraft"] == args.minecraft)
+        url, digest = voice["url"], voice["sha512"]
     download(url, cache / f"pv-{args.plasmo}.jar", "sha512", digest)
     directory = args.output_root.resolve() / "paper" / args.minecraft if args.output_root else MODULE / "build" / args.minecraft
-    release = directory / f"libs/lazodiscs-paper-1.0.8+{args.minecraft}.jar"
+    release = directory / f"libs/lazodiscs-paper-1.0.11+{args.minecraft}.jar"
     fixture = directory / "libs/lazodiscs-paper-integration.jar"
     if not release.is_file() or not fixture.is_file():
         raise RuntimeError("Run ./gradlew build integrationPlugin first")
@@ -141,7 +149,7 @@ def main():
     voice_hash = hashlib.sha512((plugins / "PlasmoVoice.jar").read_bytes()).hexdigest()
     shutil.copy2(cache / "paper.jar", run / "paper.jar")
     server_hash = hashlib.sha256((run / "paper.jar").read_bytes()).hexdigest()
-    if server_hash != target["download"]["checksums"]["sha256"] or voice_hash != digest:
+    if server_hash != server_digest or voice_hash != digest:
         raise RuntimeError("Staged runtime JAR failed its pinned checksum")
     # Reuse Paper's downloaded vanilla server and libraries, never its worlds/configuration.
     for name in ("cache", "libraries", "versions"):
@@ -190,12 +198,15 @@ def main():
         if code != 0 or not result.exists():
             raise RuntimeError(f"Paper exited {code} without a test result; inspect {run / 'console.log'}")
         report = json.loads(result.read_text())
+        console = (run / "console.log").read_bytes()
+        if TEST_SIGNED_TOKEN in console:
+            raise AssertionError("Playback disclosed the fixture's signed URL token to the console")
         if hashlib.sha256(release.read_bytes()).hexdigest() != tested_hash:
             raise RuntimeError("Release JAR changed while its copied test instance was running")
         if hashlib.sha256(fixture.read_bytes()).hexdigest() != fixture_hash or hashlib.sha256(Path(__file__).read_bytes()).hexdigest() != harness_hash:
             raise RuntimeError("Fixture/verifier changed during integration; rerun")
         report.update(fixture_sha256=fixture_hash, harness_sha256=harness_hash, server_sha256=server_hash, config_sha256=config_hash,
-                      voice_sha512=voice_hash, console_sha256=hashlib.sha256((run / "console.log").read_bytes()).hexdigest(), paper=f"{args.minecraft}-{target['build']}", plasmo=args.plasmo, log=str(run / "console.log"), jar_sha256=tested_hash)
+                      voice_sha512=voice_hash, console_sha256=hashlib.sha256(console).hexdigest(), paper=args.server_jar.name if args.server_jar else f"{args.minecraft}-{target['build']}", plasmo=args.plasmo, log=str(run / "console.log"), jar_sha256=tested_hash)
         (cache / f"result-{args.plasmo}.json").write_text(json.dumps(report, indent=2) + "\n")
         print(json.dumps(report, indent=2))
         if report["failure"] is not None:

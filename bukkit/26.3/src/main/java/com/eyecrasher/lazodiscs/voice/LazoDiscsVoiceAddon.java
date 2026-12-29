@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -75,6 +76,10 @@ public final class LazoDiscsVoiceAddon implements Listener, PluginMessageListene
     public boolean hasLoadedAudio() { return loadedAudio; }
     public void markAudioUsed() { loadedAudio = true; }
     public Session create(Location location, CustomDiscData disc, Consumer<String> finished) {
+        return create(location, disc, (completed, failure) -> finished.accept(failure));
+    }
+
+    public Session create(Location location, CustomDiscData disc, BiConsumer<Boolean, String> finished) {
         Location center = location.clone().add(0.5, 0.5, 0.5);
         StreamingSession.Sink sink;
         if (!legacy) {
@@ -107,7 +112,8 @@ public final class LazoDiscsVoiceAddon implements Listener, PluginMessageListene
                         }, (player, bytes) -> player.sendPluginMessage(plugin, LegacyAudioPacket.CHANNEL, bytes));
                     });
         }
-        StreamingSession stream = new StreamingSession(sink, failure -> plugin.onRegion(location, () -> finished.accept(failure)));
+        StreamingSession stream = new StreamingSession(sink,
+                failure -> plugin.onRegion(location, () -> finished.accept(failure == null, failure)));
         return new Session(stream, disc);
     }
 
@@ -140,12 +146,15 @@ public final class LazoDiscsVoiceAddon implements Listener, PluginMessageListene
     public final class Session {
         private final StreamingSession stream;
         private final CustomDiscData disc;
-        Session(StreamingSession stream, CustomDiscData disc) { this.stream = stream; this.disc = disc; }
+        Session(StreamingSession stream, CustomDiscData disc) {
+            this.stream = stream;
+            this.disc = disc;
+        }
         public void start() { loadedAudio = true; stream.start(disc); }
         public void stop() { stream.close(); }
     }
 
-    @su.plo.voice.api.addon.annotation.Addon(id = "lazodiscs", scope = su.plo.voice.api.addon.AddonLoaderScope.SERVER, name = "LazoDiscs", version = "1.0.8", authors = {"EyeCrasher"})
+    @su.plo.voice.api.addon.annotation.Addon(id = "lazodiscs", scope = su.plo.voice.api.addon.AddonLoaderScope.SERVER, name = "LazoDiscs", version = "1.0.11", authors = {"EyeCrasher"})
     public static final class Addon implements su.plo.voice.api.addon.AddonInitializer {
         @su.plo.voice.api.addon.InjectPlasmoVoice
         @javax.inject.Inject
