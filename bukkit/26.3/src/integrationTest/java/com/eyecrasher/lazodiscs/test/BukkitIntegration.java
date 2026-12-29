@@ -297,17 +297,8 @@ public final class BukkitIntegration extends JavaPlugin {
                         })));
     }
 
-    /** Alpha servers whose own hoppers misbehave; listed in docs/plugin-compatibility-1.0.11.md. */
-    private boolean brokenJukeboxHoppers() {
-        String version = Bukkit.getBukkitVersion();
-        // Paper 1.20.5 moves the disc on the second pull without an InventoryMoveItemEvent.
-        // Folia 1.19.4 never pulls from a jukebox.
-        return version.startsWith("1.20.5-") && Bukkit.getVersion().contains("Paper")
-                || version.startsWith("1.19.4-") && scheduler.isFolia();
-    }
-
     private void checkHopperExtraction(Block block) {
-        if (!(block.getState() instanceof InventoryHolder) || brokenJukeboxHoppers()) {
+        if (!(block.getState() instanceof InventoryHolder)) {
             cancelPendingLoad();
             return;
         }

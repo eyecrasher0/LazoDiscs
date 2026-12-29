@@ -11,12 +11,6 @@ Paper 26.4 and 26.4.1 use Java 25. Chest playlists are part of Minecraft 26.4: p
 
 On other plugin targets, a recording repeats when its disc stays in the jukebox after playback. On Minecraft versions with jukebox hoppers, a lower hopper can still extract the disc when the track finishes.
 
-Known limits of other software:
-
-- **Spigot 1.21.11:** the newest build reports its version as "1.21.11 Unobfuscated". Plasmo Voice 2.1.17 does not start on it, and Plasmo Voice 2.2.2 supports only Paper and Folia. Use Paper for this version.
-- **Paper 1.20.5:** this alpha release lets a hopper below the jukebox take a disc while it is playing. Use Paper 1.20.6.
-- **Folia 1.19.4:** a hopper below the jukebox does not take discs. Recordings repeat normally.
-
 Use the Java version in [compatibility.json](../compatibility.json). The [1.0.11 mod guide](compatibility-1.0.11.md) covers Fabric, Forge and NeoForge.
 
 ## YouTube sign-in

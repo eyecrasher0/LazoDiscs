@@ -8,6 +8,9 @@
 - Update the YouTube library.
 - Support Minecraft 26.4.1 with a native Paper plugin, including the chest playlists built into the game. It also works on Purpur 26.4.1.
 - Work with [Jukebox Playlists](https://github.com/eyecrasher0/Jukebox-Playlists) again. In 1.0.9, a playlist stayed on the first LazoDiscs recording.
+- Spigot 1.21.11: start with recent Spigot builds. Plasmo Voice 2.1.17 did not start on them.
+- Paper 1.20.5: a hopper below the jukebox no longer takes a disc while it is playing.
+- Folia 1.19.4: a hopper below the jukebox takes the disc when the recording ends.
 - One Bukkit JAR covers every supported Spigot version up to 26.4.1.
 - Test with Plasmo Voice 2.2.2 on Paper, Purpur and Folia 1.21 and later. See [plugin compatibility](docs/plugin-compatibility-1.0.11.md).
 

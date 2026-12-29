@@ -156,6 +156,11 @@ public final class JukeboxPlaybackManager implements Listener {
         }
     }
 
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void keepHopperEvents(InventoryMoveItemEvent event) {
+        ServerQuirks.keepHopperEvents(event);
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void retainWhilePlaying(InventoryMoveItemEvent event) {
         if (event.getSource().getHolder() instanceof Jukebox jukebox
@@ -340,7 +345,7 @@ public final class JukeboxPlaybackManager implements Listener {
     }
 
     private void stopVanilla(Jukebox jukebox) {
-        jukebox.stopPlaying();
+        ServerQuirks.stopPlaying(jukebox);
         // CraftBukkit sends the version-appropriate stop event. A manual RECORD_PLAY(0)
         // starts song registry entry zero on modern clients instead of stopping it.
         // Keep neighboring hopper state synchronized after the native playing flag changes.

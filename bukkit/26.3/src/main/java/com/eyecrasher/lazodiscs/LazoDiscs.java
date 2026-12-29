@@ -1,6 +1,7 @@
 package com.eyecrasher.lazodiscs;
 
 import com.eyecrasher.lazodiscs.bukkit.Scheduling;
+import com.eyecrasher.lazodiscs.bukkit.SpigotVersionName;
 import com.eyecrasher.lazodiscs.command.LazoDiscsCommands;
 import com.eyecrasher.lazodiscs.config.LazoDiscsConfig;
 import com.eyecrasher.lazodiscs.paper.JukeboxPlaybackManager;
@@ -31,6 +32,7 @@ public final class LazoDiscs extends JavaPlugin {
     private CommandMap commandMap;
 
     @Override public void onLoad() {
+        SpigotVersionName.normalize();
         LazoDiscsConfig.load(this);
         LazoDiscsText.reload();
         voice.load();
